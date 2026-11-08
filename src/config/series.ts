@@ -5,7 +5,7 @@ export const series = {
   "agent-built": {
     title: "Agent-Built",
     description:
-      "How a coding agent built this site in an afternoon — and the contracts, authoring primitives, and repo-as-expert system that let it keep publishing.",
+      "How a coding agent built this site in an afternoon, and the contracts, primitives, and repo-as-expert setup that let it keep publishing without me hovering.",
     hero: {
       src: "series/agent-built.png",
       alt: "A cursor caret between built structures behind it and blueprint outlines ahead on a drafting grid",
@@ -14,7 +14,7 @@ export const series = {
   finances: {
     title: "Finances",
     description:
-      "Replaying one retirement plan across every start year since 1928: the simulator, the agent pipeline behind it, and 98 lives ending broke or on $5.8 million.",
+      "One retirement plan replayed from every start year since 1928: the simulator, the agent pipeline behind it, and 98 lives that end broke or on $5.8 million.",
     hero: {
       src: "series/finances.png",
       alt: "A tile grid of retirement start years since 1928, with one warm streak where the plan went broke",
@@ -23,7 +23,7 @@ export const series = {
   worldlock: {
     title: "WorldLock",
     description:
-      "A native Android AR app pinning city towers, the Earth and the live ISS to where they actually are — built by an agent-driven workflow, no IDE and no cable.",
+      "A native Android AR app that pins city towers, the Earth and the live ISS where they really are, built with an agent and no IDE, no cable.",
     hero: {
       src: "series/worldlock.png",
       alt: "A gridded globe with padlock markers projecting glowing towers, while the ISS rides a dashed orbit",
@@ -32,7 +32,7 @@ export const series = {
   "work-2001-2018": {
     title: "Work from 2001 to 2018",
     description:
-      "Seventeen years of screens, 2001 to 2018 — courtroom document maps, search results, TV ad dashboards — frozen as a static portfolio and reopened in 2026.",
+      "Seventeen years of my screens, from courtroom document maps to search results to TV ad dashboards, frozen as a static portfolio and reopened in 2026.",
     hero: {
       src: "series/work-2001-2018.png",
       alt: "A timeline from 2001 to 2018 of small chart-icon tiles, four highlighted as flagship products",
@@ -41,7 +41,7 @@ export const series = {
   "strudel-bench": {
     title: "Strudel Bench",
     description:
-      "A tour of strudel-bench, a language on top of Strudel: sections and axes, words that edit a song, the editor, mixing as a scene, one piece examined honestly.",
+      "A tour of strudel-bench, my language on top of Strudel: sections and axes, words that edit a song, the editor, mixing as a scene, and one piece picked apart.",
     hero: {
       src: "series/strudel-bench.png",
       alt: "Word pills feeding a stack of axis sliders that raise a strip of section blocks into an energy arc",
@@ -54,6 +54,15 @@ export const series = {
     hero: {
       src: "series/sierra-games.png",
       alt: "A blocky Sierra-style landscape with a loupe revealing one edge redrawn smooth on a fine 6x grid",
+    },
+  },
+  "video-knowledge": {
+    title: "Video Knowledge",
+    description:
+      "A fact-checker for YouTube and blogs: claims pulled from hundreds of videos, merged into one list, judged, and checked against studies, one topic at a time.",
+    hero: {
+      src: "series/video-knowledge.png",
+      alt: "Video cards converge on one claim card with a single verdict stamp beside a stack of studies",
     },
   },
 } as const satisfies SeriesRegistry;

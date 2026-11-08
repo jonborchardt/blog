@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="720" viewBox="0 0 640 720" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="pipe-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
+    <!-- a terminal window: script -->
+    <g id="pipe-term">
+      <rect width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+      <path d="M6 7 L11 10 L6 13" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+      <line x1="13" y1="14" x2="20" y2="14" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.5"/>
+    </g>
+    <!-- a brief sheet: agent -->
+    <g id="pipe-sheet">
+      <path d="M0 0 H18 L26 8 V26 H0 Z" fill="#fafcfe" stroke="#006a90" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="5" y1="12" x2="21" y2="12" stroke="#006a90" stroke-width="1.5"/>
+      <line x1="5" y1="17" x2="21" y2="17" stroke="#006a90" stroke-width="1.5"/>
+      <line x1="5" y1="22" x2="15" y2="22" stroke="#006a90" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <!-- lane headers -->
+  <text x="150" y="24" fill="currentColor" font-weight="600" text-anchor="middle">scripts keep the store valid</text>
+  <text x="490" y="24" fill="currentColor" font-weight="600" text-anchor="middle">agents read and judge</text>
+  <line x1="320" y1="34" x2="320" y2="700" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+
+  <!-- 1 fetch -->
+  <rect x="20" y="44" width="260" height="76" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="32" y="56"/>
+  <text x="68" y="71" fill="currentColor" font-weight="600">fetch videos.txt, blogs.txt</text>
+  <text x="32" y="94" fill="currentColor" fill-opacity="0.85" font-size="12">captions and article text, one record per source</text>
+  <text x="32" y="110" fill="currentColor" fill-opacity="0.75" font-size="11">no captions: recorded, not counted</text>
+
+  <!-- 2 slice -->
+  <path d="M150 120 L150 146" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="20" y="148" width="260" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="32" y="160"/>
+  <text x="68" y="175" fill="currentColor" font-weight="600">next: list what to extract</text>
+  <text x="32" y="198" fill="currentColor" fill-opacity="0.85" font-size="12">hand-split into ~400k-character groups</text>
+
+  <!-- 3 extract agents -->
+  <path d="M280 178 L358 178" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="368" y="160" width="252" height="110" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <rect x="362" y="154" width="252" height="110" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="374" y="166"/>
+  <text x="410" y="178" fill="#11171d" font-weight="600">one agent per group</text>
+  <text x="410" y="194" fill="#11171d" font-size="12">brief: extract.md</text>
+  <text x="374" y="218" fill="#11171d" font-size="12">4 to 12 claims per source, each with a</text>
+  <text x="374" y="234" fill="#11171d" font-size="12">quote; new ones also get guess + tag</text>
+  <text x="374" y="254" fill="#555f69" font-size="11">writes one JSON file, runs nothing</text>
+
+  <!-- 4 merge + record -->
+  <path d="M362 232 L300 232 L300 300 L150 300 L150 316" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="20" y="318" width="260" height="120" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="32" y="330"/>
+  <text x="68" y="345" fill="currentColor" font-weight="600">merge-claims, then record</text>
+  <text x="32" y="368" fill="currentColor" fill-opacity="0.85" font-size="12">two agents invented the same claim:</text>
+  <text x="32" y="384" fill="currentColor" fill-opacity="0.85" font-size="12">point one at the other, then record</text>
+  <text x="32" y="406" fill="currentColor" fill-opacity="0.75" font-size="11">rejects unknown ids, missing confidence,</text>
+  <text x="32" y="421" fill="currentColor" fill-opacity="0.75" font-size="11">near-duplicate claims; validates the store</text>
+
+  <!-- 5 sources agents -->
+  <path d="M150 438 L150 462" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="20" y="464" width="260" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="32" y="476"/>
+  <text x="68" y="491" fill="currentColor" font-weight="600">pdftotext sources/*.pdf</text>
+  <text x="32" y="514" fill="currentColor" fill-opacity="0.85" font-size="12">the .txt is committed, the PDF is not</text>
+
+  <path d="M280 494 L358 494" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="368" y="450" width="252" height="110" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <rect x="362" y="444" width="252" height="110" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="374" y="456"/>
+  <text x="410" y="468" fill="#11171d" font-weight="600">one agent per few documents</text>
+  <text x="410" y="484" fill="#11171d" font-size="12">brief: sources.md + claims list</text>
+  <text x="374" y="508" fill="#11171d" font-size="12">a verdict only where a passage bears</text>
+  <text x="374" y="524" fill="#11171d" font-size="12">on the claim as stated, citing lines</text>
+  <text x="374" y="544" fill="#555f69" font-size="11">writes one JSON file, runs nothing</text>
+
+  <!-- 6 record-sources, report, build -->
+  <path d="M362 530 L300 530 L300 590 L150 590 L150 606" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="20" y="608" width="260" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="32" y="620"/>
+  <text x="68" y="635" fill="currentColor" font-weight="600">record-sources, report, build</text>
+  <text x="32" y="658" fill="currentColor" fill-opacity="0.85" font-size="12">one verdict per claim per document,</text>
+  <text x="32" y="674" fill="currentColor" fill-opacity="0.85" font-size="12">latest wins; report.json is committed</text>
+  <text x="32" y="694" fill="currentColor" fill-opacity="0.75" font-size="11">CI builds the site from the committed files</text>
+
+  <!-- later additions rule -->
+  <text x="362" y="600" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">later: new claims against all documents,</text>
+  <text x="362" y="617" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">new documents against all claims;</text>
+  <text x="362" y="634" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">old pairs are never re-checked</text>
+  <text x="362" y="664" fill="currentColor" fill-opacity="0.75" font-size="11">changed minds: supersede old-id new-id</text>
+  <text x="362" y="680" fill="currentColor" fill-opacity="0.75" font-size="11">the old source stays listed, stops counting</text>
+</svg>

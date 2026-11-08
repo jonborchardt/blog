@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>Video cards converge on one claim card with a single verdict stamp beside a stack of studies</title>
+  <defs>
+    <g id="vid">
+      <rect width="150" height="92" rx="10" fill="#fafcfe" stroke="#d9dfe3" stroke-width="3"/>
+      <rect x="12" y="12" width="126" height="48" rx="6" fill="#deeef5"/>
+      <path d="M66 24 L90 36 L66 48 Z" fill="#006a90"/>
+      <rect x="12" y="70" width="80" height="8" rx="4" fill="#d9dfe3"/>
+      <rect x="100" y="70" width="38" height="8" rx="4" fill="#d9dfe3"/>
+    </g>
+    <g id="doc">
+      <path d="M0 0 H112 L140 28 V180 H0 Z" fill="#fafcfe" stroke="#555f69" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M112 0 V28 H140" fill="none" stroke="#555f69" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="18" y="52" width="100" height="7" rx="3.5" fill="#d9dfe3"/>
+      <rect x="18" y="72" width="104" height="7" rx="3.5" fill="#d9dfe3"/>
+      <rect x="18" y="92" width="84" height="7" rx="3.5" fill="#d9dfe3"/>
+      <rect x="18" y="112" width="104" height="7" rx="3.5" fill="#d9dfe3"/>
+      <rect x="18" y="132" width="66" height="7" rx="3.5" fill="#d9dfe3"/>
+    </g>
+    <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fafcfe" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fafcfe" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fafcfe" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fafcfe" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- flank continuation: more videos on the far left, more papers on the far right -->
+  <use href="#vid" x="60" y="60"/>
+  <use href="#vid" x="130" y="200"/>
+  <use href="#vid" x="60" y="340"/>
+  <use href="#vid" x="150" y="460"/>
+  <use href="#doc" x="1300" y="110"/>
+  <use href="#doc" x="1350" y="330"/>
+
+  <!-- fan-in lines from videos to the claim card -->
+  <g fill="none" stroke="#006a90" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.7">
+    <path d="M490 96 C 560 96, 560 250, 620 250"/>
+    <path d="M490 236 C 560 236, 560 290, 620 290"/>
+    <path d="M490 376 C 560 376, 560 320, 620 320"/>
+    <path d="M490 516 C 560 516, 560 350, 620 350"/>
+  </g>
+  <!-- the videos that make the claim -->
+  <use href="#vid" x="340" y="50"/>
+  <use href="#vid" x="340" y="190"/>
+  <use href="#vid" x="340" y="330"/>
+  <use href="#vid" x="340" y="470"/>
+
+  <!-- the one claim card -->
+  <rect x="620" y="180" width="300" height="240" rx="18" fill="#deeef5" stroke="#006a90" stroke-width="5"/>
+  <text x="650" y="228" font-family="IBM Plex Sans" font-size="22" font-weight="700" fill="#555f69" letter-spacing="2">CLAIM</text>
+  <rect x="650" y="252" width="240" height="12" rx="6" fill="#006a90" opacity="0.9"/>
+  <rect x="650" y="280" width="200" height="12" rx="6" fill="#006a90" opacity="0.6"/>
+  <rect x="650" y="308" width="224" height="12" rx="6" fill="#006a90" opacity="0.6"/>
+  <rect x="650" y="336" width="150" height="12" rx="6" fill="#006a90" opacity="0.6"/>
+  <!-- verdict stamp -->
+  <g transform="translate(878 392) rotate(-12)">
+    <circle r="54" fill="#f0b35a" stroke="#11171d" stroke-width="5"/>
+    <circle r="42" fill="none" stroke="#11171d" stroke-width="3"/>
+    <path d="M-20 2 L-6 16 L22 -16" fill="none" stroke="#11171d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- study papers on the right, feeding the verdict -->
+  <path d="M1000 300 C 960 300, 960 392, 936 392" fill="none" stroke="#555f69" stroke-width="4" stroke-linecap="round"/>
+  <use href="#doc" x="1030" y="130"/>
+  <use href="#doc" x="1050" y="310"/>
+  <text x="1030" y="110" font-family="IBM Plex Sans" font-size="22" font-weight="700" fill="#555f69" letter-spacing="2">STUDIES</text>
+
+  <rect x="0" y="0" width="330" height="600" fill="url(#fadeL)"/>
+  <rect x="1200" y="0" width="300" height="600" fill="url(#fadeR)"/>
+</svg>

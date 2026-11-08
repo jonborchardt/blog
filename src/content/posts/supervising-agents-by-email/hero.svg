@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A terminal on an empty desk sends an envelope along a dotted route to a phone; a reply stamped OK returns through a narrow gate</title>
+  <defs>
+    <g id="env">
+      <rect x="-48" y="-32" width="96" height="64" rx="5" fill="#fafcfe" stroke="#006a90" stroke-width="4"/>
+      <path d="M-46 -29 L0 8 L46 -29" fill="none" stroke="#006a90" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- flanks: the route continues, faint -->
+  <g opacity="0.45" fill="none" stroke="#d9dfe3" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round">
+    <path d="M0 120 C120 90 220 150 300 130"/>
+    <path d="M0 470 C110 500 210 440 300 470"/>
+    <path d="M1200 130 C1290 95 1400 160 1500 120"/>
+    <path d="M1200 470 C1300 505 1400 440 1500 480"/>
+  </g>
+  <g opacity="0.35">
+    <use href="#env" x="110" y="108" transform="scale(1)"/>
+    <use href="#env" x="1400" y="490"/>
+  </g>
+
+  <!-- desk -->
+  <rect x="300" y="470" width="360" height="14" rx="4" fill="#555f69"/>
+  <rect x="328" y="484" width="12" height="80" fill="#555f69"/>
+  <rect x="620" y="484" width="12" height="80" fill="#555f69"/>
+
+  <!-- terminal -->
+  <rect x="340" y="180" width="280" height="210" rx="12" fill="#11171d"/>
+  <rect x="370" y="218" width="120" height="12" rx="3" fill="#deeef5"/>
+  <rect x="370" y="248" width="190" height="12" rx="3" fill="#deeef5" opacity="0.7"/>
+  <rect x="370" y="278" width="150" height="12" rx="3" fill="#deeef5" opacity="0.7"/>
+  <rect x="370" y="316" width="22" height="26" fill="#f0b35a"/>
+  <rect x="460" y="390" width="40" height="52" fill="#555f69"/>
+  <rect x="410" y="442" width="140" height="28" rx="5" fill="#555f69"/>
+
+  <!-- empty chair -->
+  <path d="M250 300 L250 450 L320 450" fill="none" stroke="#d9dfe3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290 450 L290 560" fill="none" stroke="#d9dfe3" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- phone -->
+  <rect x="940" y="130" width="190" height="370" rx="26" fill="#11171d"/>
+  <rect x="956" y="160" width="158" height="310" rx="8" fill="#deeef5"/>
+  <rect x="976" y="190" width="118" height="12" rx="3" fill="#006a90"/>
+  <rect x="976" y="218" width="84" height="12" rx="3" fill="#006a90" opacity="0.5"/>
+  <rect x="976" y="246" width="102" height="12" rx="3" fill="#006a90" opacity="0.5"/>
+
+  <!-- outbound route -->
+  <path d="M625 200 C720 110 850 110 950 190" fill="none" stroke="#006a90" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <use href="#env" x="785" y="128"/>
+
+  <!-- return route, through the gate -->
+  <path d="M950 400 C880 460 830 460 780 440" fill="none" stroke="#006a90" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <path d="M700 420 C680 412 650 400 625 370" fill="none" stroke="#006a90" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
+
+  <!-- gate -->
+  <rect x="716" y="330" width="16" height="170" rx="4" fill="#11171d"/>
+  <rect x="716" y="330" width="60" height="16" rx="4" fill="#f0b35a"/>
+
+  <!-- stamped reply -->
+  <g transform="translate(850 440)">
+    <use href="#env"/>
+    <circle cx="0" cy="4" r="30" fill="#f0b35a" stroke="#11171d" stroke-width="3"/>
+    <text x="0" y="16" text-anchor="middle" font-family="IBM Plex Sans" font-size="32" font-weight="700" fill="#11171d">OK</text>
+  </g>
+</svg>

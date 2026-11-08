@@ -4,7 +4,7 @@ import type { SiteConfig } from "./types";
 export const site: SiteConfig = {
   name: "Always Shippable",
   description:
-    "Thoughts on building always shippable systems, moving fast without breaking things, and making complex work simple and enjoyable.",
+    "I build things that stay shippable: coding agents, simulators, music tools, and twenty years of screens. Here's how each one works, with the receipts.",
   disclaimer: "Views are my own and do not represent my employer.",
   url: "https://jonborchardt.github.io",
   locale: "en-US",
