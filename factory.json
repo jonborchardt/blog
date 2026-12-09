@@ -1,0 +1,31 @@
+{
+  "verification": {
+    "commands": [
+      {
+        "id": "typecheck",
+        "command": "npm",
+        "args": ["run", "typecheck"]
+      },
+      {
+        "id": "lint",
+        "command": "npm",
+        "args": ["run", "lint"]
+      },
+      {
+        "id": "format",
+        "command": "npm",
+        "args": ["run", "format:check"]
+      },
+      {
+        "id": "test",
+        "command": "npm",
+        "args": ["run", "test"]
+      },
+      {
+        "id": "build",
+        "command": "npm",
+        "args": ["run", "build"]
+      }
+    ]
+  }
+}
