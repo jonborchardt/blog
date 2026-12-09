@@ -2,29 +2,31 @@
 
 Thoughts on building always shippable systems, moving fast without breaking things, and making complex work simple and enjoyable.
 
-Personal site of Jonathan Borchardt: technical blog, portfolio and resume (the latter two are stubs for now). Static site built with Astro, published to GitHub Pages at <https://jonborchardt.github.io/blog/>.
+Personal site of Jonathan Borchardt: technical blog, plus a museum of preserved 2001-2018 demos. Static site built with Astro, published to GitHub Pages at <https://jonborchardt.github.io/blog/>.
 
 ## Requirements
 
 - Node 22.12+ (`.nvmrc` pins 24; `nvm use`)
 - npm 9.6+
-- Chromium for Playwright: `npx playwright install chromium` — used by e2e **and by `npm run build`** (Mermaid diagrams render at build time)
+- Java 11+ on `PATH`: `npm run build` runs the W3C Nu markup validator (`vnu-jar`) over the built HTML
+- Chromium for Playwright: `npx playwright install chromium`, used only by `npm run test:e2e` and the screenshot helpers (`e2e/shots.mjs`, `scripts/svg-shot.mjs`)
 
 ## Commands
 
-| Command             | What it does                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| `npm install`       | install dependencies                                                                              |
-| `npm run dev`       | dev server at <http://localhost:4321/blog/> (drafts and `/admin/` on)                             |
-| `npm run build`     | production build to `dist/`                                                                       |
-| `npm run preview`   | serve `dist/` locally                                                                             |
-| `npm run typecheck` | `astro check` (strict TypeScript across `.astro`/`.ts`/`.tsx`)                                    |
-| `npm run lint`      | ESLint                                                                                            |
-| `npm run format`    | Prettier (write) — `format:check` to verify                                                       |
-| `npm test`          | Vitest unit tests                                                                                 |
-| `npm run test:e2e`  | Playwright + axe against a production build on port 4322 (`npx playwright install chromium` once) |
-| `npm run new-post`  | scaffold a draft post: `npm run new-post -- <slug> [--title "…"] [--series <id>] [--tags a,b]`    |
-| `npm run validate`  | typecheck + lint + format:check + unit tests                                                      |
+| Command               | What it does                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| `npm install`         | install dependencies                                                                              |
+| `npm run dev`         | dev server at <http://localhost:4321/blog/> (drafts and `/admin/` on)                             |
+| `npm run build`       | production build to `dist/` (offline: `SKIP_EXTERNAL_LINKS=1 npm run build`)                      |
+| `npm run preview`     | serve `dist/` locally                                                                             |
+| `npm run typecheck`   | `astro check` (strict TypeScript across `.astro`/`.ts`/`.tsx`)                                    |
+| `npm run lint`        | ESLint                                                                                            |
+| `npm run format`      | Prettier (write) — `format:check` to verify                                                       |
+| `npm test`            | Vitest unit tests                                                                                 |
+| `npm run test:e2e`    | Playwright + axe against a production build on port 4322 (`npx playwright install chromium` once) |
+| `npm run new-post`    | scaffold a draft post: `npm run new-post -- <slug> [--title "…"] [--series <id>] [--tags a,b]`    |
+| `npm run render-hero` | render a hero: `npm run render-hero -- <slug>` or `-- series/<id>` (`hero.svg` to 1500x600 PNG)   |
+| `npm run validate`    | typecheck + lint + format:check + unit tests                                                      |
 
 ## Branding
 
@@ -43,27 +45,35 @@ Every post without a bespoke `ogImage` gets a generated 1200×630 card at `/og/<
 - **MDX** for posts. **Tailwind 4 + shadcn/ui (Radix)** for styling; light/dark/system theme with a persisted override.
 - **Content**: `src/content/posts/<slug>/index.mdx` with colocated assets and components. Frontmatter is validated by the schema in `src/content.config.ts` against typed registries in `src/config/series.ts` and `src/config/tags.ts`. Cross-post checks (duplicate/reserved slugs, duplicate series order) fail the build.
 - **Drafts** (`draft: true`) render only in `npm run dev`.
-- **Routes**: `/`, `/all-posts/`, `/<slug>/`, `/series/`, `/series/<id>/`, `/portfolio/`, `/resume/`, `/rss.xml`, `/robots.txt`, `/sitemap-index.xml`, `/search-index.json`, `/og/<slug>.png`, custom 404; `/admin/` exists in dev only.
+- **Routes**: `/`, `/all-posts/`, `/<slug>/`, `/<slug>/index.md`, `/series/`, `/series/<id>/`, `/about/`, `/legal/`, `/museum/` (static, from `public/museum/`), `/llms.txt`, `/rss.xml`, `/robots.txt`, `/sitemap-index.xml`, `/search-index.json`, `/og/<slug>.png`, custom 404; `/admin/` exists in dev only.
 - **Base path**: `astro.config.mjs` sets `site` and `base: "/blog"`; links are built with `href()` from `src/lib/url.ts` so nothing hardcodes `/blog/`.
 
 ```
 src/
+  assets/        logo, portrait, hero placeholder, series heroes, diagrams, OG card fonts
   config/        site, author, series, tags (typed registries)
   content/posts/ one directory per post
   components/    blog/ (shared MDX primitives), ui/ (shadcn), site chrome
+  dev/           dev-only admin (config writer + Vite plugin); never imported by pages
+  integrations/  check-dist (runs the dist checks after astro build)
   layouts/       BaseLayout (head/meta/JSON-LD/theme), PageLayout (MDX pages)
   lib/           posts (loading + validation), url, seo, og cards, search core, dist checks
   pages/         routes
   styles/        global.css (Tailwind + design tokens)
-e2e/             Playwright specs: smoke, article, primitives, seo, archive, budget, keyboard
+public/museum/   preserved 2001-2018 demos, served verbatim (lobby: index.html)
+e2e/             Playwright specs: smoke, article, primitives, seo, archive, budget, keyboard, museum
                  (+ shots.mjs: screenshots of a preview; WIDTHS=360,768 env selects viewports)
-.claude/skills/  agent workflows: write-post, create-series, create-visual, review-post, publish-post
-scripts/         new-post scaffold, config regeneration
+.claude/skills/  agent workflows: write-post, create-series, create-hero, create-visual, review-post,
+                 publish-post, wrapup
+scripts/         new-post scaffold, config regeneration, render-hero (SVG to PNG),
+                 svg-shot (light/dark screenshot of one SVG)
 ```
+
+Unit tests are colocated `*.test.ts(x)` files under `src/` and `scripts/`.
 
 ## Validation
 
-`npm run build` fails on invalid content, and says how to fix it: frontmatter schema violations, unknown series/tags, duplicate or reserved slugs, duplicate series order, and — after the HTML is emitted (`check-dist`) — broken internal links or `#fragments`, links not under the base, images without alt/width/height, pages missing title/description/canonical/og:image, and any admin output. `npm run validate` covers types, lint, formatting and unit tests; `npm run test:e2e` runs axe and behaviour tests against a production preview.
+`npm run build` fails on invalid content, and says how to fix it: frontmatter schema violations (title 60 characters max, description 40-160), unknown series/tags, duplicate or reserved slugs, duplicate series order, a hero that is not 2.5:1, and, after the HTML is emitted (`check-dist`): broken internal links or `#fragments`, links not under the base, images without alt/width/height, audio clips that do not resolve or play buttons without an accessible name, pages missing title/description/canonical/og:image, any admin output, W3C markup errors (Nu validator), and external links that return HTTP 404/410 (other failures only warn; skip with `SKIP_EXTERNAL_LINKS=1`). `npm run validate` covers types, lint, formatting and unit tests; `npm run test:e2e` runs axe and behaviour tests against a production preview.
 
 ## Local admin (dev only)
 
@@ -75,7 +85,9 @@ Lighthouse (mobile preset, production preview, 2026-08-17): home, prose post, in
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs typecheck, lint, format check, unit tests, build, and e2e on every push/PR, then deploys `dist/` to GitHub Pages on `main`. In the repository settings set **Pages → Source → GitHub Actions**. No secrets required.
+`.github/workflows/deploy.yml` (job `build`) runs typecheck, lint, format check, unit tests, build, and e2e on every push to `main`, every pull request, and manual dispatch, then deploys `dist/` to GitHub Pages from `main`. In the repository settings set **Pages → Source → GitHub Actions**. No secrets required.
+
+The repository is run by orch. `factory.json` lists the checks a job must pass (`typecheck`, `lint`, `format:check`, `test`, `build`). `main` is protected by the "main protection" ruleset: the required status check is `build` (the CI job above), with no direct push, no force-push, and no deletion, so every change lands through a pull request.
 
 ## Agents
 
