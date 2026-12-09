@@ -62,14 +62,10 @@ src/
   styles/        global.css (Tailwind + design tokens)
 public/museum/   preserved 2001-2018 demos, served verbatim (lobby: index.html)
 e2e/             Playwright specs: smoke, article, primitives, seo, archive, budget, keyboard, museum
-                 (+ shots.mjs: screenshots of a preview; WIDTHS=360,768 env selects viewports)
 .claude/skills/  agent workflows: write-post, create-series, create-hero, create-visual, review-post,
                  publish-post, wrapup
-scripts/         new-post scaffold, config regeneration, render-hero (SVG to PNG),
-                 svg-shot (light/dark screenshot of one SVG)
+scripts/         new-post, config regeneration, hero and SVG rendering (render-hero, svg-shot)
 ```
-
-Unit tests are colocated `*.test.ts(x)` files under `src/` and `scripts/`.
 
 ## Validation
 
@@ -87,7 +83,7 @@ Lighthouse (mobile preset, production preview, 2026-08-17): home, prose post, in
 
 `.github/workflows/deploy.yml` (job `build`) runs typecheck, lint, format check, unit tests, build, and e2e on every push to `main`, every pull request, and manual dispatch, then deploys `dist/` to GitHub Pages from `main`. In the repository settings set **Pages → Source → GitHub Actions**. No secrets required.
 
-The repository is run by orch. `factory.json` lists the checks a job must pass (`typecheck`, `lint`, `format:check`, `test`, `build`). `main` is protected by the "main protection" ruleset: the required status check is `build` (the CI job above), with no direct push, no force-push, and no deletion, so every change lands through a pull request.
+The repository is run by orch. `factory.json` lists the checks a job must pass. `main` is protected by the "main protection" ruleset: the required status check is `build` (the CI job above), with no direct push, no force-push, and no deletion, so every change lands through a pull request.
 
 ## Agents
 
