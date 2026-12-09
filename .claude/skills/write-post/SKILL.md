@@ -29,9 +29,57 @@ An additional call is justified only when genuinely needed: the expert flagged a
 
 ## Voice
 
-Write like the person who built the thing, not like a narrator introducing it. The patterns below
-read as machine-written. Cut them on sight, in a new draft and in a revision, and in frontmatter
-`description` and `VizFigure` `summary` text too.
+Friendly and authoritative. The author built the thing, knows it cold, and is glad you came by to
+hear about it. Write the way that person talks to a sharp colleague over coffee: plain spoken
+English, first person, contractions on, and every claim backed by something the reader can check.
+This applies to post prose, frontmatter `description`, captions, `VizFigure` `summary` text, series
+descriptions and site pages alike.
+
+**Sound like a person.** Say "I" when it was you: what you built, what you chose, what you got
+wrong, what you'd do again. Use contractions everywhere speech would ("it's", "doesn't", "I'd").
+Pick the short word. Let a little pleasure show when something worked ("I use it constantly", "this
+is the part I like"), and a little regret when it didn't. Warmth is a sentence that notices the
+reader, not an exclamation mark: "If you've ever lost a day to this, the next section is for you."
+
+**Stay authoritative.** Warmth never softens a fact. State what the system does in the present
+tense, name the mechanism, show the number, quote the rule verbatim, link the source. Hedge only
+where the claim is actually uncertain, and then hedge specifically ("at last count", "on one
+machine, for a week") rather than vaguely ("may", "somewhat", "arguably"). When you're guessing,
+say "I think" and move on.
+
+**Evidence density stays high.** A paragraph that makes a claim carries its receipt: a figure, a
+quote, a snippet, a dated screenshot, a link. If you can't produce one, either go get it or drop the
+claim.
+
+**Open warm and specific; close for real.** The first lines say what the reader is looking at and
+why they'd care, in the author's own words, without a wind-up. The last lines land somewhere: what
+you'd tell a friend to do with it, what you're keeping or dropping, what's next. Never end on a list
+of limits or a trailing figure; never end with a summary of what the reader just read.
+
+**American spelling.** color, center, organized, labeled, gray, meter. Code identifiers keep their
+own spelling.
+
+**Length follows the ideas.** A post is exactly as long as the ideas that earn their place, and no
+longer. Before drafting, list the ideas the post exists to deliver. Each one gets the space it needs
+to be understood and believed, with its evidence, and not a sentence more. An idea that doesn't
+earn its place gets cut, never padded around to make the post feel substantial. A very short post is
+fine. The longer a post gets, the more each additional idea has to justify being there instead of in
+its own post; when the list is long and the ideas stand on their own, split into two posts rather
+than one long one. As a smell test, a draft past about 2,000 words should make you re-check the
+list. Section headings follow the same rule: a section exists because an idea needs it, not to give
+the table of contents a shape.
+
+An exemplar paragraph, in this voice:
+
+> I gave the agent my inbox. When I walk away from a session now, I tell it to switch to
+> unattended operation and ask me by mail for anything it can't decide alone. The question shows
+> up on my phone with three options and a recommendation, I type `A`, and the session picks the
+> work back up. It's a week old and running on one machine, so I'm not claiming more than that.
+> But it's carried real questions and one real release, and I'm keeping it.
+
+### Cut on sight
+
+The patterns below read as machine-written. Cut them in a new draft and in a revision.
 
 **Never pre-announce.** Do not tell the reader what is coming and how to feel about it and then show
 it. Show it.
@@ -41,7 +89,7 @@ it. Show it.
 | "And here is the rule that makes the holes trustworthy rather than embarrassing:" | the rule                              |
 | "And here is the bug that proves it"                                              | the mechanism, in plain present tense |
 | "The interesting part of that grid is the empty cells."                           | "The empty cells are on purpose."     |
-| "And then there is the line that summarises a piece better than any paragraph."   | "The last line it prints is the arc:" |
+| "And then there is the line that summarizes a piece better than any paragraph."   | "The last line it prints is the arc:" |
 | "Which brings me to the mechanism I like best."                                   | the mechanism                         |
 
 **No counted teasers.** "Three ideas carry the whole thing." "It has four faces." "Two honest
@@ -70,10 +118,10 @@ public site cannot do" opens with what it cannot do, not with everything that wo
 **Never announce your own honesty.** "I want to be clear-eyed about this, because the piece is
 better than my ability to defend it and overselling it would cost more than the honesty does." "This
 post is the honest version." "The tool is honest about its proxies, and so should this post be."
-"The honest footnote is…" Claiming candour is not candour, and a reader who is about to be told the
+"The honest footnote is…" Claiming candor is not candor, and a reader who is about to be told the
 limits does not need warming up for it. Delete the announcement and state the limit: the section
 heading ("What it cannot do") plus the limits themselves do the whole job. Same for congratulating
-the work on its restraint ("the tool says so rather than pretending") where the behaviour alone
+the work on its restraint ("the tool says so rather than pretending") where the behavior alone
 would carry it.
 
 **No imagined authorities.** "A trained listener would say it is…" "A trained ear hears parallel
@@ -114,7 +162,7 @@ step beyond copying files"), deploy plumbing, the commit message that fixed a bu
 before-and-after numbers. A bug is worth space only when the reader will hit it; the rule that came
 out of it is worth one sentence.
 
-**Show the artefact you are describing.** If the sentence says four lines become thirty-seven, print
+**Show the artifact you are describing.** If the sentence says four lines become thirty-seven, print
 the four and print the thirty-seven. A transformation the reader cannot see is a claim.
 
 **Retire the tic phrasings.** "X is not a defect to be fixed; it is the shape of the problem."
@@ -144,7 +192,7 @@ matters": at most one per post, and only where you would defend it out loud.
      | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
      | walks a data flow, pipeline, or type/unit boundary (A → B → C, "only here does X become Y")                    | pictorial SVG with the boundary marked (rail line, funnel, gates…)    |
      | describes states/modes and what moves between them (first fix, retries, gates, pause/resume)                   | pictorial SVG of the states as stations/scenes with labeled moves     |
-     | makes a quantitative claim ("grows with", "~7 digits", "jitters by metres", numbers a reader must reconstruct) | static SVG chart of the real function/values, `VizFigure` with `data` |
+     | makes a quantitative claim ("grows with", "~7 digits", "jitters by meters", numbers a reader must reconstruct) | static SVG chart of the real function/values, `VizFigure` with `data` |
      | explains a spatial or geometric idea (mesh vs ray-cast, coordinate frames, layouts)                            | bespoke schematic SVG, no data table                                  |
      | compares two approaches side by side                                                                           | two-panel SVG or `Comparison`                                         |
    - Reject candidates that restate an adjacent screenshot, list, or stat line ("8 files, 1 dep" is a sentence, not a chart).

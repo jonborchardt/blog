@@ -1,0 +1,45 @@
+---
+title: "The Opposite of /btw: Agents That Ask Me by Email"
+description: "/btw lets me interrupt an agent with a side question. I wanted the reverse: it emails me, I reply from my phone, and it keeps working."
+publishedAt: 2026-11-04
+series: agent-built
+seriesOrder: 6
+tags: [ai-assisted-coding, engineering, developer-tools]
+authority: 'F:\github\video-knowledge'
+hero:
+  src: ./hero.png
+  alt: "A terminal on an empty desk sends an envelope along a dotted route to a phone; a reply stamped OK returns through a narrow gate"
+draft: true
+---
+
+Claude Code has `/btw`. Mid-task, I can ask the agent a side question without derailing what it's doing, get an answer, and let it carry on. I use it constantly, and it made me want the reverse: the agent hits something it can't decide alone, asks me, and keeps working on everything else while I get around to answering.
+
+The problem is where I am when that happens. Long runs outlast my time at the keyboard, and a terminal prompt waits for nobody. So I gave the agent my inbox. When I walk away from a session now, I type this:
+
+> I'm leaving now. Switch this session to unattended operation and use `mail ask` for any questions or decisions that require my input. Do not wait for me at the terminal.
+>
+> You have my authorization to proceed with the release sequence we just agreed on:...
+
+From then on the session reaches me by email, and I answer from my phone.
+
+## What it feels like
+
+I'm at dinner. My phone shows a mail with a subject line, a short account of where things stand, three options and a recommendation. I type `A` and put the phone away. The session, which asked the question in the background and went on with whatever didn't depend on it, wakes up with my answer and carries on.
+
+If I don't reply for a day, nothing is lost. The question is a mail, so it waits on a server somewhere; the session's timer gives up but the question doesn't. If the session has died by the time I answer, the next one I start finds the answer waiting and picks the work up from there. I haven't built a dashboard, a bot or a server for this. The agent sends mail and polls a mailbox, and I reply.
+
+That's the whole trick, and it's the part I like best: the agent now has a `/btw` pointed at me.
+
+## The one rule I wouldn't drop
+
+A reply to a question is words. The agent reads them, thinks, and gets on with it. A reply that ships something is a verb, and the two must never be the same mail.
+
+So "shall I also publish the other one?" "sure" does nothing. When the agent reaches something that's hard to take back, it sends a different kind of mail: one that describes exactly what would ship and says what a reply can do. A program checks that reply, not a model. `OK` on its own line ships; "OK, but hold off" ships nothing and comes back to me as a question. The approval is tied to a fingerprint of the exact build, so an `OK` typed against last night's mail can never release this morning's. I can't tell from my phone that the build changed an hour ago. The fingerprint can.
+
+Even the second sentence of my prompt is words. No code reads "you have my authorization". If the agreed steps include a real release, the agent still has to send the request mail and wait for the `OK`.
+
+## What's rough
+
+Email vouches for nobody. The system trusts the From header, and anyone who can forge one and has seen the request could approve it. For one person shipping their own work I've written that down as a known gap and moved on; for anything with stakes, I'd check the provider's authentication results and sign what I mean to verify. Polling means a few minutes of lag, and a mail in the spam folder looks exactly like a question I chose not to answer.
+
+It's a trial, a few days old, on one machine. It's carried real questions and one real release, and I'm keeping it. If you run long agent sessions and own an inbox, you already have everything this needs.

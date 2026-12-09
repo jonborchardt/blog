@@ -1,0 +1,133 @@
+---
+title: Evidence belongs to the claim, not the video
+description: "A YouTube and blog fact-checker: claims extracted once, judged by a capped AI guess and then by studies, with every source scored on the claims it makes."
+publishedAt: 2026-10-17
+series: video-knowledge
+seriesOrder: 1
+tags: [llm, ai-assisted-coding, engineering]
+authority: 'F:\github\video-knowledge'
+hero:
+  src: ./hero.png
+  alt: "Claim card over a confidence ruler: the AI guess pushed back to the 0.5 wall, a study dot past it"
+draft: true
+---
+
+import Aside from "@/components/blog/Aside.astro";
+import Callout from "@/components/blog/Callout.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import ClaimViz from "./claim-viz.svg";
+import TierViz from "./tier-viz.svg";
+import PipelineViz from "./pipeline-viz.svg";
+import MixChart from "./mix-chart.svg";
+
+YouTube knows what I'm interested in, so every day it hands me a confident twenty-minute video about AI coding tools, or day trading, or what tariffs do to prices. The good ones and the bad ones have the same thumbnails and the same production quality. The only way I've found to tell them apart is to read the studies myself.
+
+[Video knowledge](https://jonborchardt.github.io/video-knowledge/) does that reading for me. It pulls the claims out of hundreds of videos and blog posts, merges them into one list per topic, judges each claim, checks it against studies, data releases and reports, and scores every source on the claims it makes. The site is static, every study verdict links to the lines it rests on, and the [repo](https://github.com/jonborchardt/video-knowledge) is public.
+
+It grew out of [the retirement-video pipeline](/simulator-watches-retirement-youtube/) in my simulator, where a video's claims became experiment rows the engine could run. The general version has no simulator to settle anything, so it needed a different arbiter, and the decision that made it work isn't a model. It's where the evidence lives.
+
+## One claim, many sources, one verdict
+
+A video isn't the unit of truth; a claim is. Each source gets reduced to the four to twelve distinct, testable claims a viewer would walk away believing, each with a verbatim quote of at most 25 words. Before an agent creates a claim it reads the whole catalog for the topic and reuses an existing claim whenever the meaning matches, however the video worded it. The same claim from twenty videos is one record with twenty sources behind it, and a source that argues against a claim is recorded as denying it.
+
+A verdict is recorded once, on the claim. Every source that makes the claim inherits it, including a source added next month. Adding a source never re-judges anything, and scoring a source costs nothing extra: its score is an average over verdicts that already exist.
+
+"Developers overestimate how much AI tools speed them up" was asserted by 21 sources at last count. Five verdicts sit on it: the METR 2025 trial (right, 0.80), the AI guess (right), a Copilot trial that cut the other way (wrong, 0.45), the METR 2026 update (partly, 0.35) and an Anthropic internal study (unknown). The strongest decides, the rest show as context, and all 21 sources carry "very likely right".
+
+<VizFigure
+  name="Evidence attached to one claim rather than to its sources"
+  summary="Twenty-one source cards converge on a single claim card; five verdicts hang off the claim, the METR 2025 trial at 0.80 deciding and the rest shown as context, and a dashed source added later inherits the same verdict without any re-judging."
+>
+  <ClaimViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The METR trial is also the single most quotable thing in the corpus. Developers forecast a 24 percent speedup, afterwards estimated 20 percent, and were measured 19 percent slower on their own mature repositories. The videos repeat the prediction. The claim carries the result.
+
+## The AI guess counts for at most half
+
+Every claim gets a verdict the moment it's created: the extracting agent's guess from general knowledge, with a one-line reason and a confidence. Agents like to write 0.6 to 0.8. The store keeps the number and ignores anything above 0.5. Here's the whole rule, from the engine library:
+
+```ts
+export const PRIOR_CAP = 0.5;
+export const weight = (v: VerdictRecord): number =>
+  v.method === "prior" ? Math.min(v.confidence ?? 0, PRIOR_CAP) : (v.confidence ?? 0);
+```
+
+The deciding verdict on a claim is chosen in order: a judgment (right, wrong, partly) beats unknown or untestable; then the higher weight; on equal weight the stronger method, a study over a guess; then the later date. So a study at 0.5 overrides any guess, a study at 0.3 is kept and shown as context under the guess, and an inconclusive study never erases a judgment.
+
+<VizFigure
+  name="The two-tier verdict rule on three real claims"
+  summary="On a confidence axis with a wall at 0.5, a study at 0.60 overrides an AI guess at 0.45, a guess recorded at 0.80 is pulled back to the wall and still beats a study at 0.30, and a study at exactly 0.50 wins a tie because the stronger method decides."
+>
+  <TierViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The site makes the tier visible. Verdicts are labeled by band, "almost certainly" from 0.9, "very likely" from 0.75, "probably" from 0.6, and anything under 0.6 is "leans" with a dashed border, so a guess never looks settled. No AI-decided claim can show above 50 percent, and a test asserts it.
+
+The agent is also told how to guess: judge the claim as worded, not the kindest reading; a sweeping scope ("anyone", "always", "replaces most") that base rates contradict is wrong, not partly; self-reported and vendor numbers are unknown until independently measured; lean neither skeptical nor promotional.
+
+## Agents read, scripts keep the store valid
+
+The agents never touch the store. An extracting agent gets a written brief, a slice of transcripts of about 400 thousand characters and the topic's full claim catalog, writes one JSON file, and runs nothing else. A checking agent gets the same brief shape, a few documents and the claims list, and records a verdict only where a passage really bears on a claim as stated, citing the line range in the committed text of the document.
+
+Everything between those files and the published page is a script: fetching captions and articles, merging the duplicate claims that parallel agents invent independently, recording batches and study verdicts, writing the report. The recorder rejects an unknown claim id, a judgment without a confidence, a verdict on a claim the source doesn't assert, and a new claim that's a near-duplicate of an existing one, and it validates the whole store after every batch. The rule in the repo's instructions is one line: never hand-edit the store.
+
+<VizFigure
+  name="The pipeline from URL lists to the published site"
+  summary="Scripts fetch, list, merge, record and report; agents sit at two points only, extracting claims with AI guesses and checking claims against documents, and each writes one JSON file that a script validates before anything reaches the store."
+>
+  <PipelineViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+<Aside>
+  The engine is a small TypeScript library in another repository. Its agent contract is copied into video-knowledge as `.claude/skills/watcher/SKILL.md`, and the two briefs the agents actually receive live in `scripts/briefs/`.
+</Aside>
+
+## A claim is worded to be judged
+
+Canonical claim text is one line, mechanism-level, with no numbers that belong to one source: "Weight returns after stopping the drug", not "Two-thirds regained within a year of stopping". A new claim is rejected as a near-duplicate when its overlap with an existing claim in the topic scores 0.6 or more on a stemmed-word Jaccard measure, halved when exactly one of the two texts is negated. The comment above that function calls it a word-overlap heuristic and names embeddings as the upgrade for the day agents start creating duplicates it should have caught.
+
+Claims about a changing condition carry a bracketed period, and the same sentence in another period is a different claim. "Gasoline is cheaper now than it was under the previous administration" exists four times in the inflation topic: right in 2025, right in December 2025, right in early 2026, and wrong in spring 2026, when the Iran war put prices well above the previous administration's average. The verdict applies to one claim, in one period, against one body of evidence, and not to the person who said it.
+
+## Scoring the sources
+
+A source's score is the mean, over its assertions, of right counted as 1, partly as 0.5 and wrong as minus 1, with the sign flipped when the source denies the claim. Unknown and untestable claims are left out, and the mean is bucketed into four labels: mostly wrong, mixed, mostly right, right. A separate novelty score rewards being right about something few others say: each correct assertion earns the claim's confidence divided by the number of sources taking the same stance, so one lucky claim can't outrank many. The top AI-coding source at the time of writing, a Stanford talk by METR's Joel Becker, owes most of its novelty to a claim nobody else makes: that randomized uplift studies are getting harder to run because the developers who expect the most benefit refuse to work without AI.
+
+When a speaker reverses an earlier position in a later source, the old source stays listed but its stances stop counting, while any evidence recorded on it still counts for the claim.
+
+## Four topics so far
+
+AI tools and coding, get-rich-quick schemes, inflation and tariffs in 2026, and software practices: a little over five hundred sources and seventeen hundred claims as of mid-October 2026, checked against 73 studies, data releases and reports.
+
+<VizFigure
+  name="Verdict mix and study coverage per topic, mid-October 2026"
+  summary="Partly is the largest verdict in AI coding and software practices, wrong is large only in get-rich-quick and inflation, and the share of claims a study decides ranges from 8 percent in get-rich-quick to 42 percent in inflation, where official data series settle factual claims cheaply."
+  data={{
+    caption: "Claims per topic by effective verdict, and study coverage, 2026-10-16",
+    columns: ["Topic", "Claims", "Right", "Partly", "Wrong", "Untestable", "Unknown", "Any study document", "Study decides"],
+    rows: [
+      ["AI tools and coding", 385, 155, 188, 16, 17, 9, 138, 54],
+      ["Get rich quick", 708, 290, 247, 134, 27, 10, 149, 59],
+      ["Inflation, gas and tariffs 2026", 252, 132, 61, 46, 0, 13, 120, 107],
+      ["Software practices", 413, 97, 259, 5, 40, 12, 172, 59],
+    ],
+  }}
+>
+  <MixChart class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The studies corrected the guess in both directions. Of the 66 claims where a study overturned the AI guess at that count, 30 moved from right to partly, 19 from partly to right, 16 moved toward wrong and one from wrong to partly. The commonest correction was "true, but narrower than claimed", and the debunkers overreach too: "Becoming consistently profitable at day trading takes years, so keep a day job" was guessed right at 0.8; the Brazilian day-trader panel finds no learning at all, and the claim is now partly at 0.5.
+
+## What it can't do
+
+Two-thirds of all claims rest on the AI guess alone. Coverage is uneven in a way that reflects the evidence rather than the method: official data series decide 42 percent of the inflation claims, while get-rich-quick pitches are about hypothetical individuals and few datasets exist, so 8 percent are decided there. A missing study verdict means unchecked, not unsupported.
+
+"Study" is broad. The documents include randomized trials and field studies, but also statistics releases, central-bank staff reports, regulator complaints, a vendor engineering post and an internal company study. The confidence on each verdict is how strongly that document settles the claim as stated, given its design and sample, not the publisher's reputation.
+
+The AI guess isn't evidence. It's a capped starting point that a study can overturn, and the site says so on every claim it decides.
+
+I built this because I was tired of taking a thumbnail's word for it, and the feature I use most is the plain one: open a source's page, see which of its claims a study has actually settled, and weigh the rest accordingly. The verdicts update as evidence is added, so a page is worth a second look.
+
+<Callout variant="note" title="What comes next in this series">
+  One post per topic: what the AI-coding videos get right, who gets rich from get-rich-quick, the 2026 inflation claims against the BLS and EIA series, and which software practices the evidence actually backs. Send a topic and a list of URLs and it becomes a page.
+</Callout>

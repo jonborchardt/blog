@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="clmv-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
+    <g id="clmv-src">
+      <rect width="34" height="24" rx="4" fill="#deeef5" stroke="#006a90" stroke-width="1"/>
+      <path d="M14 7 L22 12 L14 17 Z" fill="#006a90"/>
+    </g>
+  </defs>
+
+  <!-- 21 sources -->
+  <text x="20" y="34" fill="currentColor" font-weight="600">21 sources assert it</text>
+  <g>
+    <use href="#clmv-src" x="20" y="48"/><use href="#clmv-src" x="60" y="48"/><use href="#clmv-src" x="100" y="48"/><use href="#clmv-src" x="140" y="48"/><use href="#clmv-src" x="180" y="48"/><use href="#clmv-src" x="220" y="48"/><use href="#clmv-src" x="260" y="48"/>
+    <use href="#clmv-src" x="20" y="82"/><use href="#clmv-src" x="60" y="82"/><use href="#clmv-src" x="100" y="82"/><use href="#clmv-src" x="140" y="82"/><use href="#clmv-src" x="180" y="82"/><use href="#clmv-src" x="220" y="82"/><use href="#clmv-src" x="260" y="82"/>
+    <use href="#clmv-src" x="20" y="116"/><use href="#clmv-src" x="60" y="116"/><use href="#clmv-src" x="100" y="116"/><use href="#clmv-src" x="140" y="116"/><use href="#clmv-src" x="180" y="116"/><use href="#clmv-src" x="220" y="116"/><use href="#clmv-src" x="260" y="116"/>
+  </g>
+  <!-- converge -->
+  <g fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <path d="M298 60 C 318 60, 318 100, 338 100" marker-end="url(#clmv-fg)"/>
+    <path d="M298 94 C 318 94, 318 100, 338 100"/>
+    <path d="M298 128 C 318 128, 318 100, 338 100"/>
+  </g>
+
+  <!-- the claim card -->
+  <rect x="340" y="40" width="280" height="130" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="356" y="64" fill="#11171d" font-weight="600">Developers overestimate how</text>
+  <text x="356" y="82" fill="#11171d" font-weight="600">much AI tools speed them up</text>
+  <rect x="356" y="96" width="126" height="22" rx="4" fill="#006a90"/>
+  <text x="419" y="111" fill="#fafcfe" text-anchor="middle" font-size="11" font-weight="600">VERY LIKELY RIGHT</text>
+  <text x="356" y="140" fill="#555f69" font-size="12">asserted 21, denied 0</text>
+  <text x="356" y="157" fill="#555f69" font-size="12">decided by study: METR 2025 RCT (+3 more)</text>
+
+  <!-- spine from the claim to its verdicts -->
+  <line x1="600" y1="170" x2="600" y2="196" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <line x1="352" y1="196" x2="608" y2="196" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="352" y="188" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">verdicts on the claim, strongest first</text>
+
+  <!-- verdict rows -->
+  <g font-size="12">
+    <rect x="340" y="206" width="280" height="30" rx="5" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+    <text x="352" y="225" fill="#11171d" font-weight="600">METR 2025 RCT</text>
+    <text x="486" y="225" fill="#11171d">right 0.80</text>
+    <text x="608" y="225" fill="#006a90" text-anchor="end" font-weight="600">decides</text>
+
+    <rect x="340" y="244" width="280" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="4 3"/>
+    <text x="352" y="258" fill="currentColor">AI guess</text>
+    <text x="486" y="258" fill="currentColor">right 0.70</text>
+    <text x="486" y="270" fill="currentColor" fill-opacity="0.75" font-size="11">counts as 0.50</text>
+    <text x="608" y="263" fill="currentColor" fill-opacity="0.85" text-anchor="end">capped</text>
+
+    <rect x="340" y="282" width="280" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+    <text x="352" y="301" fill="currentColor">Copilot RCT (Peng)</text>
+    <text x="486" y="301" fill="currentColor">wrong 0.45</text>
+    <text x="608" y="301" fill="currentColor" fill-opacity="0.85" text-anchor="end">context</text>
+
+    <rect x="340" y="320" width="280" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+    <text x="352" y="339" fill="currentColor">METR 2026 update</text>
+    <text x="486" y="339" fill="currentColor">partly 0.35</text>
+    <text x="608" y="339" fill="currentColor" fill-opacity="0.85" text-anchor="end">context</text>
+
+    <rect x="340" y="358" width="280" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+    <text x="352" y="377" fill="currentColor">Anthropic internal study</text>
+    <text x="486" y="377" fill="currentColor">unknown</text>
+    <text x="608" y="377" fill="currentColor" fill-opacity="0.85" text-anchor="end">context</text>
+  </g>
+  <text x="340" y="412" fill="currentColor" fill-opacity="0.75" font-size="11">an unknown never beats a judgment</text>
+
+  <!-- a later source -->
+  <rect x="20" y="250" width="236" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="5 4"/>
+  <use href="#clmv-src" x="32" y="266"/>
+  <text x="76" y="272" fill="currentColor" font-weight="600">source added next month</text>
+  <text x="76" y="290" fill="currentColor" fill-opacity="0.85" font-size="12">asserts the same claim</text>
+  <path d="M256 278 C 300 278, 305 180, 338 160" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#clmv-fg)"/>
+  <text x="20" y="340" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">inherits the verdict;</text>
+  <text x="20" y="357" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">nothing is re-judged</text>
+</svg>

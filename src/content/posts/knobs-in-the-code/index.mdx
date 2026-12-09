@@ -47,20 +47,6 @@ That is the whole design. The two posts before this one
 covered [the language](/a-language-on-top-of-strudel/) the page edits and
 [the words](/say-darker/) it accepts; this one is about the mouse.
 
-## The page, top to bottom
-
-- **The song header and transport.** Pick a song, press play. Pause remembers the cycle; stop
-  forgets it. A readout shows the section, bar and chord under the playhead, and a small scope shows
-  the peak in dBFS, held for a second, red at clipping. Space plays and pauses outside text fields.
-- **The Mix card**, which is most of the page and most of this post: a song pane, an arrangement
-  strip, a section pane, a harmony strip, an axes grid, a materials list and a phrase row.
-- **The song source**, a code editor over the whole file, with a checkbox that puts a widget after
-  every literal the language knows.
-- **The expanded Strudel**, read-only, regenerated a third of a second after each edit: the plain
-  Strudel the file reduces to, with the lines your last edit changed flashing.
-- **Change comments** and **Why it sounds this way**: listening notes pinned to the transport, and
-  the recorded reason behind every past change.
-
 ## Controls on the literals
 
 <Figure width="wide" zoom caption="The signal section of arrival with the controls box ticked, captured from the live page on 2026-09-19. A number field follows the bar count, a menu follows the role, chord buttons follow the progression, and a slider follows every axis value.">
@@ -134,31 +120,15 @@ The card shows one section at a time: the one under the playhead, or the one you
 
 **The arrangement strip** is a block per section, as wide as the section is long, with one row per
 part shaded by how dense and how loud it is. Click a block to scrub to it. Pin it and it loops on
-its own, and play starts there. Each block has buttons to move it earlier or later, duplicate it,
-rename it, or remove it, and a lightning pick that applies one of the arrangement verbs from the
-previous post to the whole section. The gap between two blocks carries the transition: a riser of
-so many bars at the end of this section, a hit sample on the downbeat of the next, and a dropout or
-a filter sweep over the last bars.
-
-**The harmony strip** shows the section's key and one button per bar with the chord's name over its
-numeral. Each is a pick. A progression written with a hand-held `@n` repeat is shown read-only here,
-because one bar in a picker cannot stand for a written repeat count.
+its own, and play starts there.
 
 **The axes grid** is a slider per axis per part, with an empty cell wherever that kind of part has no
 implementation for that axis. An axis whose value is a signal is drawn as a lane instead, the actual
 curve sampled across the section's bars, and clicking it opens the same shape pick every continuous
 axis has: constant, ramp up, ramp down, wobble, drift, pulse, swell, each written centred on the
-current value. Under every row an event strip draws the part's onsets across the bars, with a
-playhead sweeping over it while that section sounds.
+current value.
 
-**Materials** is one row per part for everything that is not an axis. A drum part shows its template
-as a pick, or, once you have chosen to write it out, as a step grid you click through rest, hit,
-accent and ghost, plus a sound pick per voice with a play button that auditions the voice alone. A
-bass or melody shows its note string with a piano roll under it that writes the string for you, a
-seed stepper for the generated line when there is no written one, a patch pick, and the follow
-checkbox. A pad shows its arpeggio. A sample part shows the file's waveform with the region and the
-slice lines on it, drag to move a break, click to add one, a button per slice to hear it, and a
-tempo guess with two buttons: write this part's bar count, or set the song's tempo. Every row ends
+**Materials** is one row per part for everything that is not an axis. Every row ends
 with a level slider, the volume control the axes deliberately lack, and a dB slot that the measure
 button fills.
 
@@ -398,18 +368,10 @@ That works because of a rule in the request builder:
 A note landing in the first bar of a section quotes the *previous* section's source too. Because what
 bothered you probably started before you noticed it.
 
-## What the public site cannot do
-
-The same page is deployed on GitHub Pages with no server behind it, and four things there need the
-local one, because they touch disk: saving to the song file, the change comments card, importing a
-sample file, and the Samples workshop page where a pack's named regions are defined. Saving goes to
-the browser's local storage instead. And the page wants a desktop window: under about 60rem it shows
-a warning row rather than hiding anything, because the Mix card does not fit.
-
-Everything else above still works online, because it all runs in the browser anyway: play, the Mix
-card, Verify, measure, the MP3 export (rendered offline in the browser, one cycle at a time, and
-encoded there too), the Strudel export, and the Link button, which packs the whole song into the URL
-with the browser's own compression API so nobody needs a paste bin.
+Everything above still works on the public GitHub Pages deploy, because it all runs in the browser
+anyway: play, the Mix card, Verify, measure, the MP3 export (rendered offline in the browser, one
+cycle at a time, and encoded there too), the Strudel export, and the Link button, which packs the
+whole song into the URL with the browser's own compression API so nobody needs a paste bin.
 
 <StrudelEmbed
   song="demo.strudel"

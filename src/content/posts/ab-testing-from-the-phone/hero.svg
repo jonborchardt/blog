@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A phone showing two variant buttons, A and B, with a thumb pressing B while a laptop beside it deletes the losing branch</title>
+  <defs>
+    <g id="cell"><rect width="120" height="44" rx="8" fill="#deeef5" stroke="#006a90" stroke-opacity="0.35" stroke-width="2"/></g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- ledger rows continuing into the flanks -->
+  <g opacity="0.55">
+    <use href="#cell" x="30" y="60"/><use href="#cell" x="160" y="60"/>
+    <use href="#cell" x="30" y="124"/><use href="#cell" x="160" y="124"/>
+    <use href="#cell" x="30" y="188"/><use href="#cell" x="160" y="188"/>
+    <use href="#cell" x="30" y="252"/><use href="#cell" x="160" y="252"/>
+    <use href="#cell" x="30" y="316"/><use href="#cell" x="160" y="316"/>
+    <use href="#cell" x="30" y="380"/><use href="#cell" x="160" y="380"/>
+    <use href="#cell" x="30" y="444"/><use href="#cell" x="160" y="444"/>
+    <use href="#cell" x="30" y="508"/><use href="#cell" x="160" y="508"/>
+    <use href="#cell" x="1220" y="60"/><use href="#cell" x="1350" y="60"/>
+    <use href="#cell" x="1220" y="124"/><use href="#cell" x="1350" y="124"/>
+    <use href="#cell" x="1220" y="188"/><use href="#cell" x="1350" y="188"/>
+    <use href="#cell" x="1220" y="252"/><use href="#cell" x="1350" y="252"/>
+    <use href="#cell" x="1220" y="316"/><use href="#cell" x="1350" y="316"/>
+    <use href="#cell" x="1220" y="380"/><use href="#cell" x="1350" y="380"/>
+    <use href="#cell" x="1220" y="444"/><use href="#cell" x="1350" y="444"/>
+    <use href="#cell" x="1220" y="508"/><use href="#cell" x="1350" y="508"/>
+    <rect x="160" y="188" width="120" height="44" rx="8" fill="#f0b35a" opacity="0.7"/>
+    <rect x="1220" y="380" width="120" height="44" rx="8" fill="#f0b35a" opacity="0.7"/>
+    <rect x="30" y="444" width="120" height="44" rx="8" fill="#f0b35a" opacity="0.7"/>
+  </g>
+
+  <!-- laptop: a branch, the losing arm crossed out -->
+  <rect x="340" y="170" width="340" height="230" rx="12" fill="#fafcfe" stroke="#006a90" stroke-width="4"/>
+  <path d="M310 420 L340 400 H680 L710 420 Z" fill="#deeef5" stroke="#006a90" stroke-width="4"/>
+  <circle cx="400" cy="285" r="14" fill="#006a90"/>
+  <path d="M414 285 C470 285 480 225 540 225 H620" fill="none" stroke="#555f69" stroke-width="6" stroke-dasharray="14 10" opacity="0.5"/>
+  <path d="M414 285 C470 285 480 345 540 345 H620" fill="none" stroke="#006a90" stroke-width="6"/>
+  <circle cx="630" cy="225" r="12" fill="#fafcfe" stroke="#555f69" stroke-width="4" opacity="0.6"/>
+  <circle cx="630" cy="345" r="14" fill="#f0b35a" stroke="#11171d" stroke-width="3"/>
+  <path d="M560 200 L600 250 M600 200 L560 250" stroke="#11171d" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- signal between them -->
+  <path d="M740 250 q20 20 0 40 M765 235 q35 35 0 70" fill="none" stroke="#006a90" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- phone with A and B -->
+  <rect x="820" y="60" width="270" height="480" rx="40" fill="#fafcfe" stroke="#006a90" stroke-width="5"/>
+  <rect x="920" y="80" width="70" height="10" rx="5" fill="#d9dfe3"/>
+  <rect x="850" y="130" width="210" height="60" rx="10" fill="#d9dfe3" opacity="0.7"/>
+  <rect x="850" y="210" width="210" height="18" rx="9" fill="#d9dfe3" opacity="0.7"/>
+  <rect x="850" y="244" width="150" height="18" rx="9" fill="#d9dfe3" opacity="0.7"/>
+  <rect x="850" y="320" width="98" height="80" rx="12" fill="#deeef5" stroke="#006a90" stroke-width="3"/>
+  <rect x="962" y="320" width="98" height="80" rx="12" fill="#f0b35a" stroke="#11171d" stroke-width="3"/>
+  <text x="899" y="374" font-family="IBM Plex Sans" font-size="40" font-weight="600" fill="#006a90" text-anchor="middle">A</text>
+  <text x="1011" y="374" font-family="IBM Plex Sans" font-size="40" font-weight="600" fill="#11171d" text-anchor="middle">B</text>
+  <circle cx="1050" cy="428" r="46" fill="none" stroke="#f0b35a" stroke-width="4" opacity="0.8"/>
+  <circle cx="1050" cy="428" r="64" fill="none" stroke="#f0b35a" stroke-width="3" opacity="0.4"/>
+  <g transform="translate(14 26)">
+  <path d="M1012 392 C1010 370 1050 366 1058 392 L1080 500 C1086 540 1020 548 1012 510 Z" fill="#deeef5" stroke="#555f69" stroke-width="4"/>
+  <path d="M1016 400 C1022 386 1046 386 1052 400" fill="none" stroke="#555f69" stroke-width="3" opacity="0.6"/></g>
+  <rect x="850" y="440" width="140" height="14" rx="7" fill="#d9dfe3" opacity="0.7"/>
+  <rect x="850" y="466" width="100" height="14" rx="7" fill="#d9dfe3" opacity="0.7"/>
+</svg>
