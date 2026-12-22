@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="432" viewBox="0 0 640 432" font-family="system-ui, sans-serif" font-size="13">
+  <text x="10" y="20" font-size="12" fill="currentColor" fill-opacity="0.75">FRAME CHANGE JUST AFTER AN ONSET, AGAINST THE AVERAGE FRAME</text>
+  <rect x="10" y="34" width="14" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="30" y="45" font-size="12" fill="currentColor">as first built</text>
+  <rect x="200" y="34" width="14" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="220" y="45" font-size="12" fill="currentColor">after the rewrite</text>
+  <rect x="390" y="34" width="14" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="410" y="45" font-size="12" fill="currentColor">after the last fixes</text>
+  <line x1="78.0" y1="70" x2="78.0" y2="402" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="78.0" y="418" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.8">1.0x</text>
+  <line x1="206.0" y1="70" x2="206.0" y2="402" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="206.0" y="418" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.8">1.2x</text>
+  <line x1="334.0" y1="70" x2="334.0" y2="402" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="334.0" y="418" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.8">1.4x</text>
+  <line x1="462.0" y1="70" x2="462.0" y2="402" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="462.0" y="418" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.8">1.6x</text>
+  <line x1="590.0" y1="70" x2="590.0" y2="402" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" />
+  <text x="590.0" y="418" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.8">1.8x</text>
+  <text x="84" y="418" font-size="11" fill="currentColor" fill-opacity="0.8" dx="14">= invisible</text>
+  <text x="68" y="104" text-anchor="end" fill="currentColor">kick</text>
+  <rect x="78" y="78" width="166.4" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="250.4" y="89" font-size="11" fill="currentColor" fill-opacity="0.85">1.26x</text>
+  <rect x="78" y="94" width="332.8" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="416.8" y="105" font-size="11" fill="currentColor" fill-opacity="0.85">1.52x</text>
+  <rect x="78" y="110" width="249.6" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="333.6" y="121" font-size="11" fill="currentColor" fill-opacity="0.85">1.39x</text>
+  <text x="68" y="168" text-anchor="end" fill="currentColor">snare</text>
+  <rect x="78" y="142" width="83.2" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="167.2" y="153" font-size="11" fill="currentColor" fill-opacity="0.85">1.13x</text>
+  <rect x="78" y="158" width="422.4" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="506.4" y="169" font-size="11" fill="currentColor" fill-opacity="0.85">1.66x</text>
+  <rect x="78" y="174" width="179.2" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="263.2" y="185" font-size="11" fill="currentColor" fill-opacity="0.85">1.28x</text>
+  <text x="68" y="232" text-anchor="end" fill="currentColor">hat</text>
+  <rect x="78" y="206" width="25.6" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="109.6" y="217" font-size="11" fill="currentColor" fill-opacity="0.85">1.04x</text>
+  <rect x="78" y="222" width="102.4" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="186.4" y="233" font-size="11" fill="currentColor" fill-opacity="0.85">1.16x</text>
+  <rect x="78" y="238" width="44.8" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="128.8" y="249" font-size="11" fill="currentColor" fill-opacity="0.85">1.07x</text>
+  <text x="68" y="296" text-anchor="end" fill="currentColor">bass</text>
+  <rect x="78" y="270" width="83.2" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="167.2" y="281" font-size="11" fill="currentColor" fill-opacity="0.85">1.13x</text>
+  <rect x="78" y="286" width="192.0" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="276.0" y="297" font-size="11" fill="currentColor" fill-opacity="0.85">1.30x</text>
+  <rect x="78" y="302" width="102.4" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="186.4" y="313" font-size="11" fill="currentColor" fill-opacity="0.85">1.16x</text>
+  <text x="68" y="360" text-anchor="end" fill="currentColor">melody</text>
+  <rect x="78" y="334" width="89.6" height="13" fill="none" stroke="currentColor" stroke-opacity="0.7" />
+  <text x="173.6" y="345" font-size="11" fill="currentColor" fill-opacity="0.85">1.14x</text>
+  <rect x="78" y="350" width="172.8" height="13" fill="#006a90" stroke="#006a90" stroke-opacity="1" />
+  <text x="256.8" y="361" font-size="11" fill="currentColor" fill-opacity="0.85">1.27x</text>
+  <rect x="78" y="366" width="44.8" height="13" fill="#f0b35a" stroke="#11171d" stroke-opacity="1" />
+  <text x="128.8" y="377" font-size="11" fill="currentColor" fill-opacity="0.85">1.07x</text>
+</svg>
