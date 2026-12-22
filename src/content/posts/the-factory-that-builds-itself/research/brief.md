@@ -286,6 +286,24 @@ Decision filenames use local dates, so "2026-11-25" is 11-26 in UTC.
 - **What will go stale.** The line numbers (`run.ts` is over 3,000 lines), every `orch metrics` total (two controller runs were open during the read), and the 426 / 366 / 323 / 311 counts move on the next merge. Date-stamp them "as of 2026-12-21".
 - **Public-repo hygiene.** Raw `orch metrics` and event output contain other repositories' names and local paths. Paste only the excerpts above.
 
+## Validation pass, 2026-12-21 (evening, local)
+
+A second expert pass, read-only in the authority repository, checked the finished draft. Every quote, the `handOff` excerpt, the three decision file names, the Pacific-time timeline and the 16 hand-off rows were confirmed. Corrections:
+
+1. **`main` moved late on 2026-12-21 local.** Two more factory PRs merged that evening, so the counts are now 368 of 428 (86.0%), 313 of 325 since 2026-11-22 (96.3%) and 958 of 962 commits with the trailer. The 366 / 426 / 311 / 323 / 952 / 956 figures are true for all of 2026-12-20 (`main` did not move between 2026-12-17 and the evening of 12-21), so the post dates them "as of December 20". The recovery numbers and the hand-off table are unchanged as of 12-21. The first post in the series states the same counts "as of December 21" and needs the same date.
+2. **The four `limit-wait` interruptions were outage waits, not usage-limit waits.** `limit-wait` covers waits of kind limit, rate, outage or probe; all four rows are coded outage.
+3. **A job's tests are not "no say in the verdict".** The checks run the worktree's tests, and changed tests, test configuration and package manifests are labeled as sensitive changes for the reviewers (not blocked). The first figure's file box now reads `src/` only, and the scripts paragraph says so.
+4. **Three of the 12 hand-offs with a known job set had no job in flight.** "Lost work" counts a stage that was interrupted and redone.
+5. **Nesting depth of three is read from the session log**, not observed live.
+6. **The excerpt needed `const clock = o.clock ?? Date.now;`** or `clock()` is undefined in it.
+
+Left for the author (not changed in the post):
+
+- "at least two of them had to" (PRs #419, #420): nothing in orch forbids a factory job proposing a policy change that a person accepts (ticket 0270 did exactly that), and PR #420 raised the product's timeout cap, not only orch's own policy.
+- Ticket 0523: the quoted stop was a policy-acceptance stop; the key did not ship in that job's PR but in follow-up tickets.
+- Factory jobs had already merged two PRs into orch before the rule was written; the record's "several jobs" includes those.
+- The `orch metrics` line in the post is cut before "; most commands to continue: 2".
+
 ## G. Visuals
 
 1. **Who judges what.** Two columns.
