@@ -17,7 +17,7 @@ import WhoJudgesViz from "./who-judges-viz.svg";
 import StallTimeline from "./stall-timeline.svg";
 import HandoffGaps from "./handoff-gaps.svg";
 
-[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket from a backlog to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Most of the tickets it works are its own. As of December 20, 366 of the 426 pull requests merged into orch's `main` came from one of its own factory jobs, so on most days the program that checks the work is also the work. This post is about why that's safe, the few files where it could still go wrong, and the problem self-hosting really caused, which was restarts.
+[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket from a backlog to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Most of the tickets it works are its own. About six in seven of the pull requests merged into orch's `main` so far came from one of its own factory jobs, so on most days the program that checks the work is also the work. This post is about why that's safe, the few files where it could still go wrong, and the problem self-hosting really caused, which was restarts.
 
 ## I banned the factory from its own repository for 44 hours
 
@@ -54,7 +54,7 @@ The branch had code that understood the key. The build judging the branch had ne
   name="Which build judges an orch job that edits orch"
   summary="The installed orch, its agent prompts and its skill are built from main in the primary checkout, and that build decides every gate for a job. The job edits a separate worktree on its own branch. Its source runs only as the thing under test; a change to factory.json or to a CI workflow stops for a person; a script the policy runs is named in the review. The verification policy is read from the merge base, a commit on main."
 >
-  <WhoJudgesViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <WhoJudgesViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 ## The files where a job could still reach its judge
@@ -114,7 +114,7 @@ I filed ticket 0181 at 1:14:48 pm, half a minute after the third resume. Its rea
     ],
   }}
 >
-  <StallTimeline class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <StallTimeline class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 The fix does what I'd been doing by hand. In the [decision record's](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-26-rebuilt-controller-hands-off.md) words, "The child is exactly that command, so it changes nothing a person's `orch resume` would not."
@@ -147,15 +147,11 @@ The new build's `orch resume` starts as a foreground child, takes the lock, and 
 
 The session log that times these starts on November 29, so any hand-off in the three days before that isn't in it. From then through December 16 it holds 16. The gap between the old run ending and the new one starting ran from 1.8 to 6.9 seconds, with a median of 2.8. The three I typed by hand took 11, 21 and 58 minutes.
 
-For 12 of the 16, the log also knows which jobs were in flight (in three of them, none), and no work was lost in any of them. For the four earliest that isn't recorded. Across every kind of interruption (rebuilds, stops, and the controller's own waits, which so far were all for a service outage), `orch metrics` prints the same thing with its denominator:
-
-```text
-lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
-```
+For all but the four earliest, the log also knows which jobs were in flight (in a few of them, none), and no work was lost in any of those. For the four earliest that isn't recorded. Across every kind of interruption (rebuilds, stops, and the controller's own waits, which so far were all for a service outage), `orch metrics` prints the same thing with its denominator: no lost work and no duplicated jobs in the interruptions where it is known, which is four in five of them.
 
 <VizFigure
   name="Seconds from the old controller stopping to the new build resuming, for 16 recorded hand-offs"
-  summary="Fifteen of the 16 hand-offs between November 29 and December 16, 2026 took between 1.8 and 3.1 seconds, clustering tightly around the 2.8 second median. One, on December 9, took 6.9 seconds. No work was lost in the 12 where that is recorded; for the four earliest it was not recorded."
+  summary="Fifteen of the 16 hand-offs between November 29 and December 16, 2026 took between 1.8 and 3.1 seconds, clustering tightly around the 2.8 second median. One, on December 9, took 6.9 seconds. No work was lost in any hand-off where that is recorded; for the four earliest it was not recorded."
   data={{
     caption: "Hand-offs after a rebuild, from orch's session log as of December 21, 2026",
     columns: ["Old run stopped (PST)", "Gap (seconds)", "Lost work"],
@@ -179,11 +175,11 @@ lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
     ],
   }}
 >
-  <HandoffGaps class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <HandoffGaps class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
-Over the whole history to December 20, 366 of 426 PR merges on orch's `main` (85.9%) came from factory job branches. Since November 22 it's 311 of 323 (96.3%). The other PRs weren't typed by hand: 952 of the repository's 956 non-merge commits carry a Claude co-author line, so the split is between the factory's stages and a Claude Code session working outside them, and it says nothing about which code is better.
+Over the whole history to December 20, about six in seven PR merges on orch's `main` came from factory job branches. Since November 22 it's nearly all of them. The other PRs weren't typed by hand: all but a handful of the repository's non-merge commits carry a Claude co-author line, so the split is between the factory's stages and a Claude Code session working outside them, and it says nothing about which code is better.
 
-Twelve PRs since November 22 came from outside the factory, and at least two of them had to. [PR #419](https://github.com/jonborchardt/orch/pull/419) and [PR #420](https://github.com/jonborchardt/orch/pull/420) raised verification timeouts for orch itself, after a job hit one and escalated, because loosening the policy that's judging it isn't a job's call.
+Twelve PRs since November 22 came from outside the factory, and two of them I did outside it on purpose. [PR #419](https://github.com/jonborchardt/orch/pull/419) and [PR #420](https://github.com/jonborchardt/orch/pull/420) raised verification timeouts for orch itself, after a job hit one and escalated, because loosening the policy that's judging it isn't a job's call.
 
 If you're wondering whether to point your own agent pipeline at its own repository, here's what I'd pass on. Install the judge from your main branch, somewhere the jobs don't work. Then list the files in a job's tree that still help decide its verdict, and for each one either stop for a person or make the reviewers name it. That part took me a couple of decision records. The part that cost real hours was old code meeting a new build, so look there first, and when you find your version of it, file the ticket and let the factory have it.
