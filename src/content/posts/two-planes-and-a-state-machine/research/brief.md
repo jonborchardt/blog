@@ -305,6 +305,50 @@ recorded. The event is "Evidence only: nothing decides from it".
   canonical order in the docs is the `local` default.
 - Counts of tests and decision records grow; state the mechanism, not the tally.
 
+## Validation pass (2026-12-21, on the finished draft)
+
+An expert subagent read the draft and both diagrams against the code, read-only, at the same
+commit (`8e49be1`; `origin/main` was six commits ahead, none touching anything the post cites).
+Every verbatim quote, both code excerpts, the budgets, the per-stage artifacts, the two variants,
+the exit codes, the refusal messages, the ownership error and the `needs-human` sentence were
+confirmed. Corrected in the post:
+
+- `resume` goes back to the origin or a named stage only from `needs-human`. For `interrupted` or
+  `failed` the job stays in its stage and only the status becomes `pending`. `--to` is optional
+  and defaults to the origin (table row, diagram label and figure summary reworded).
+- The lease is columns on the job row, not rows of its own ("all live in that one file").
+- "Nothing is written into the repository" is about orch's state: a job still creates a branch and
+  worktree metadata in the repository's `.git` and pushes a branch ("None of it is written").
+- Not every write to a job goes through `mutate`: the claim issues the token, and a few metadata
+  writes skip the owner check by design. True of every workflow move ("Every move a job makes").
+- A refused `complete` leaves stage and status alone but is itself recorded through `mutate`, so
+  the row's revision and lease do change ("the job doesn't move", not "the row doesn't change").
+- The plan block is from a started job (`Status: running`), not a just-created one (`pending`),
+  and the printer also emits `Title:`, `Repo:`, `PR:` and a trailing `Details:` line (the post
+  now says the job has started and the output is trimmed).
+- Only `job.resumed`, `job.cancelled` and `policy.authorized` events carry a `source` ("Some
+  events").
+- The controller does no agent stage's work but does drive `ci` itself (reworded so the two
+  statements agree); the session also issues `rework` (added to the list).
+- The 30 minute lease and the two CI repairs are defaults, like the three review rounds (hedged).
+
+Nuances left out of the post on purpose, for future edits:
+
+- `complete` is not always "next stage, pending": `ci` goes to `completed`/`completed`, and
+  `review` can go to `build` or `needs-human`. At the last round, CHANGES with zero blocking
+  findings goes on to `approve`.
+- Simplify needs `round-N/simplify-review.md` before `round-N/simplify.md`; review needs every
+  always-on reviewer recorded on one head; pr needs an approval and acceptance items.
+- From `approve`, `rework` is refused unless `decision.md` says `REWORK-BUILD` or `REWORK-SPEC`;
+  only `REWORK-SPEC` goes to `spec`. A moved-base rework is legal from `approve`, `pr` and `ci`
+  and does not spend a CI repair. A rework or a human resume raises `maxRounds`, so "three
+  rounds" counts review-driven rounds.
+- A refused `artifact add`, `review record` or `transition complete` renews the lease too, through
+  the `gate.refused` write.
+- `completed` can also be reached when a person merged before the checks finished, or accepted
+  delivery of a PR with no checks.
+- The dashboard claims under a one minute lease.
+
 ## Proposed visuals
 
 1. Two planes (conceptual, two-panel): left, the execution plane (a Claude Code session, its
