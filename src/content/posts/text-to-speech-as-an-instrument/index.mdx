@@ -27,7 +27,7 @@ import fourWord from "./audio/four-word.mp3";
 import fourNumeral from "./audio/four-numeral.mp3";
 
 strudel-bench is [my language on top of Strudel](/a-language-on-top-of-strudel/), the live-coding
-music language, and a song in it is one text file. At last count six of those songs talk. A voice
+music language, and a song in it is one text file. At last count six of those songs have a voice in them. A voice
 reviews evidence over minimal techno. A woman reads the levels of hell like an official directory.
 Four parents give a day's worth of instructions over a brass band. Nobody was recorded. Each line
 was typed, synthesized once, and after that the song file handles it the way it handles a bass
@@ -39,7 +39,7 @@ line. This is the first line of [eleven forty-two](/song-eleven-forty-two/):
   clips={[{ src: elevenSparse, label: "eleven forty-two, opening, with the voice" }]}
 />
 
-These songs keep the rule I use for
+The rule for a voice is the one I use for
 [borrowed sounds](/a-sound-store-an-agent-can-shop/): the song is written first, the voice is one
 line over it, and with the voice muted the song still stands.
 
@@ -71,12 +71,12 @@ with the text, the voice, and the second every word starts and ends.
 How a line is read is part of the request. `--voice` picks the reader, `--rate` and `--pitch`
 nudge it, and `--style` asks for a manner: the levels of hell are read in a style called
 `serious`, and every voice in the whispered song below uses `whispering`. A pause is typed into
-the text as `[250ms]`. Adding `--dry` prints the exact document that would be sent, and what it
+the text as `[250ms]`. Adding `--dry` prints the exact document that would be sent, and an estimate of what it
 would cost, without sending it.
 
 The wav is committed with the song, because Azure doesn't return the same audio for the same text
-twice. While I was building this, that one line came back 2.05 seconds long once and 2.30 the
-next time. That's a single observation, so it says the audio can differ, not how often, but it settled
+twice. While I was building this, that one line came back 2.05 seconds long once and 2.30
+another time. That's a single observation, so it says the audio can differ, not how often, but it settled
 the design: a clip I like is kept, never regenerated. `say` keeps two kinds of change apart. Text,
 voice and reading style are the synthesis, and changing them is a new request. Tempo, word cutting
 and padding are musical settings, and changing those rewrites the definitions from the recorded
@@ -113,7 +113,7 @@ raw: { level: .9, position: .3,
   pattern: seq(w(6), R, R, R, w(0), R, w(0), R, w(2), R, R, R, w(5), R, w(1), R) },
 ```
 
-`W` is what `say --words` printed: each word's region as a fraction of the file, padded 10 ms
+`W` is what `say` printed: each word's region as a fraction of the file, padded 10 ms
 before and 20 ms after, never across a neighbor. In the verse the phrase starts on the bar and the
 words fall where the reader put them. In the drop each word is its own hit, so the bar can say
 "hold" twice and put "longer" first.
@@ -123,7 +123,7 @@ words fall where the reader put them. In the drop each word is its own hit, so t
     name="One spoken clip cut at its words and placed on sixteen steps"
     summary="The waveform of a 2.3 second reading of hold the line a little while longer, with a bracket under each of its seven words at the times the speech service reported. Below it, one bar of sixteen steps holds six hits in a different order: longer on step 1, hold on steps 5 and 7, line on step 9, while on step 13 and the on step 15. The words a and little are not used."
   >
-    <WordsViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <WordsViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
@@ -137,8 +137,7 @@ words fall where the reader put them. In the drop each word is its own hit, so t
 />
 
 Nothing is stretched or repitched in either one. Measured on renders, a word played this way
-matches the same region of the source wav (a correlation of 0.9998 to 1.0000) and lands 4.0 ms
-after its grid time, which is where a 909 kick on the same step lands. Words sit with the kit.
+matches the same region of the source wav, and it lands with the kit.
 
 A word cut from a running phrase does carry its neighbors' edges, because the phrase was spoken in
 one breath. For a line I mean to chop up, I write the pauses into the text:
@@ -161,16 +160,16 @@ piano, so no two pauses are the same length.
 <Figure caption="The first level, six bars. The bars show the spoken part of each clip, drawn to scale.">
   <VizFigure
     name="Four spoken lines placed by hand across six bars"
-    summary="A timeline of six bars at one beat a second. Level one starts on beat 0 and lasts under a second. The coffee line starts on beat 4 and runs a little over two seconds. Not enough to send it back starts on beat 9, and Just enough to notice on beat 12.5. The gaps between lines shrink from about three seconds to two, and the last two bars have no voice, only the piano."
+    summary="A timeline of six bars at one beat a second. Level one starts on beat 0 and lasts under a second. The coffee line starts on beat 4 and runs a little over two seconds. Not enough to send it back starts on beat 9, and Just enough to notice on beat 12.5. The gaps between lines shrink from about three seconds to two, and the last two bars have no voice: the piano answers there."
   >
-    <BeatsViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <BeatsViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
 <SoundBite
   label="There's More Than Two Levels of Hell: the first level"
   note="Five bars, twenty seconds."
-  clips={[{ src: hellLevel1, label: "levels of hell, level one, voice and piano" }]}
+  clips={[{ src: hellLevel1, label: "levels of hell, level one, with the voice" }]}
 />
 
 eleven forty-two needs less: a clip, once, on one sixteenth of one bar of a section. It also
@@ -193,12 +192,12 @@ list into bars.
 
 A voice part takes the same `level`, `position` and effects as a bass or a trumpet, and I check
 its level under the mix with [the same measurement](/mixing-as-a-scene/#measuring-whether-it-worked)
-as everything else. Clips come back from the service at uneven loudness, so the pack's recorded
-measurements become a gain per clip, and the part's level applies after that.
+as everything else. Clips come back from the service at uneven loudness, so several of these songs
+carry a gain per clip, worked out from measured loudness, and the part's level applies after that.
 
 A voice also gets a chain, the way an instrument does.
-[Someone Is at Your Door](/song-someone-is-at-your-door/) is whispered, and its voices go through
-four of them:
+[Someone Is at Your Door](/song-someone-is-at-your-door/) is whispered, and its song file
+defines four of them (the song uses three, and nothing calls `C` at the moment):
 
 ```js
 // the narrator dry and centred; the echo far and delayed; the low-right one plain; the distant one band-limited, wandering
@@ -235,13 +234,14 @@ repo's history, you can hear both:
   ]}
 />
 
-That 150 ms tail lives in one song file. `say` still pads 20 ms by default, so it's a lesson the
-song learned and the tool hasn't.
+That 150 ms tail lives in one song file. `say` still ends a whole phrase where the service says
+its last word ends, and pads a cut word by 20 ms, so it's a lesson the song learned and the tool
+hasn't.
 
 ## It doesn't sing
 
 `--pitch` nudges a voice, it doesn't set a note, and a word isn't a syllable. One song chants
-anyway. In [tongues](/song-tongues/), every syllable is cut at a measured onset and sped up or
+anyway. In [tongues](/song-tongues/), syllables are cut at measured onsets and sped up or
 down to the nearest note of C minor pentatonic, from a table of each syllable's measured pitch.
 That's a workaround, and I haven't turned it into a tool.
 

@@ -187,6 +187,61 @@ Rendered with `npm run headless` and `npm run snippets` (manifest in `audio/clip
 Converted straight from committed wavs with `scripts/mp3.mjs`: `holdline` (the clip as synthesized),
 `four-numeral` (`qfour.wav` at head) and `four-word` (`qfour.wav` at `7bf095d^`).
 
+## Validation pass, 2026-12-21 (head `1b52e54`, clean tree)
+
+The expert re-read the finished draft against the repository. Everything not listed here was
+confirmed as written.
+
+Corrected in the post:
+
+- **Correlation 0.9998 to 1.0000 and "4.0 ms after grid time, like a 909 kick"**: no committed file
+  or test carries these figures (they are from the uncommitted spec), and the committed worked
+  example uses a LinnDrum kit, not a 909. The post now says only what the committed `CLAUDE.md`
+  says: "the rendered word matches the source waveform, and lands with the kit." An offline
+  re-check of an old local render gave correlations of 0.9996 to 1.0000 and a 4.00 ms lag on all
+  six drop hits, so the claim is sound; the exact numbers stay out until something committed
+  reproduces them.
+- **2.05 s and 2.30 s** are in the committed `utter/CLAUDE.md`. "The next time" was not supported
+  (the 2.05 s clip was never committed), so it reads "another time".
+- **The 18 s close callback** is in the committed `utter/CLAUDE.md`: one measurement, SDK 1.53 on
+  Node 24, and 18 s is the OS giving up, not a property of the SDK.
+- **Padding, re-checked in code**: `PAD = { lead: 10, tail: 20 }` in `scripts/say.mjs` applies to
+  per-word regions only (flags `--pad-lead`, `--pad-tail`). The whole-phrase region `say` writes
+  runs from the first word's start to the last word's end with no padding. The 150 ms tail is
+  still in one song file only (all 104 regions of world-behind-the-image); no other song and not
+  the tool has it.
+- **`W` is printed on every `say` run**; `--words` only adds the `<name>-words` definition.
+- **`--dry`** prints an estimate of the cost (list price), not a quote.
+- **someone-at-your-door defines four chains and uses three**: `C` is defined and never called.
+  The first four bars of section `door` use `A`, `B` and `D`.
+- **Gain per clip is per song and hand-written**, not a tool feature: eleven-forty-two from the
+  pack's `meta.json`, world-behind-the-image to an even -16 dB rms, levels-of-hell a table for 19
+  clips from the rms of their voiced blocks, tongues per syllable. the-next-thing sets gain per
+  voice; someone-at-your-door has none.
+- **Muted-song rule**: stated in the skill and `CLAUDE.md` as the rule, and kept explicitly by
+  eleven-forty-two and the worked example. tongues breaks it on purpose ("Mute the voices and
+  little is left: that is the point of this one"), so the post states the rule without claiming
+  every song keeps it.
+- **tongues**: not every syllable is retuned from the table (the four call phrases stay as spoken,
+  and a token can carry a written note). No voice speaks a line in it, so the opening says six
+  songs "have a voice in them", not "talk".
+- **Bars 5 and 6 of `level1`** have no voice, but they carry upright bass, left-hand shells and the
+  kit as well as the piano's answer. The figure summary and the clip label no longer say "only the
+  piano" or "voice and piano".
+
+Left for the author:
+
+- The "scene" story continues past `7d50d3b`: `4f992bd` re-synthesized the clip with a typed pause
+  ("Into the [120ms] scene.") and lightened the hook's bit-crush, then `5fda1c8` changed the chorus
+  to "into the image". At head no clip says "scene".
+- Nothing in the repository ties the "4 billion parameters" line to a named model; the naming is
+  the author's.
+- A region plays its full length whatever the step length, so a long word overlaps the next hit
+  unless the part is cut (`.cut(1)`). The post does not mention it.
+- The song post for tongues says cutting speech into notes is this post's subject; this post gives
+  it three sentences. The song post for someone-at-your-door says four voice parts became one part
+  with one reverb, which reads oddly beside "four chains".
+
 ## Left out on purpose
 
 Song stories (what the lines say, mix histories, how each song came about) belong to the songs' own

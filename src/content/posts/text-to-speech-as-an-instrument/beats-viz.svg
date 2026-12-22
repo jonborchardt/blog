@@ -1,40 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="190" viewBox="0 0 640 190" font-family="system-ui, sans-serif" font-size="13">
-  <!-- level1 of levels-of-hell: 6 bars at 60 bpm, so one beat is one second. x = 20 + beat * 25 -->
-  <g fill="currentColor" font-size="12">
-    <text x="20" y="20">Level one.</text>
-    <text x="122" y="44">The coffee is always a little too cold.</text>
-    <text x="247" y="68">Not enough to send it back.</text>
-    <text x="334" y="92">Just enough to notice.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="206" viewBox="0 0 360 206" font-family="system-ui, sans-serif" font-size="13">
+  <!-- level1 of levels-of-hell: 6 bars at 60 bpm, so one beat is one second. x = 16 + beat * 13.667 -->
+  <g fill="currentColor">
+    <text x="16" y="20">Level one.</text>
+    <text x="70.7" y="44">The coffee is always a little too cold.</text>
+    <text x="139" y="68">Not enough to send it back.</text>
+    <text x="186.8" y="92">Just enough to notice.</text>
   </g>
   <g stroke="currentColor" stroke-opacity="0.45" fill="none">
-    <path d="M22 26v80M122 50v56M247 74v32M334 98v8"/>
+    <path d="M17.2 26v88M72 50v64M140 74v40M188 98v16"/>
   </g>
 
   <!-- the spoken part of each clip, first word's start to last word's end -->
   <g fill="#deeef5" stroke="#006a90">
-    <rect x="22.2" y="106" width="17.8" height="22" rx="3"/>
-    <rect x="122.5" y="106" width="57.8" height="22" rx="3"/>
-    <rect x="246.9" y="106" width="36.5" height="22" rx="3"/>
-    <rect x="334.7" y="106" width="29.7" height="22" rx="3"/>
+    <rect x="17.2" y="114" width="9.7" height="22" rx="3"/>
+    <rect x="72" y="114" width="31.6" height="22" rx="3"/>
+    <rect x="140" y="114" width="20" height="22" rx="3"/>
+    <rect x="188" y="114" width="16.2" height="22" rx="3"/>
+  </g>
+  <g fill="currentColor" opacity="0.75" text-anchor="end">
+    <text x="344" y="121">piano answers,</text>
+    <text x="344" y="137">no voice</text>
   </g>
 
   <!-- the grid: a tick per beat, a taller line per bar -->
-  <line x1="20" y1="140" x2="620" y2="140" stroke="currentColor" stroke-opacity="0.6"/>
-  <path d="M45 140v5M70 140v5M95 140v5M145 140v5M170 140v5M195 140v5M245 140v5M270 140v5M295 140v5M345 140v5M370 140v5M395 140v5M445 140v5M470 140v5M495 140v5M545 140v5M570 140v5M595 140v5" stroke="currentColor" stroke-opacity="0.5" fill="none"/>
-  <path d="M20 132v18M120 132v18M220 132v18M320 132v18M420 132v18M520 132v18M620 132v18" stroke="currentColor" stroke-opacity="0.7" fill="none"/>
-  <g fill="currentColor" opacity="0.8" font-size="12">
-    <text x="24" y="166">bar 1</text>
-    <text x="124" y="166">bar 2</text>
-    <text x="224" y="166">bar 3</text>
-    <text x="324" y="166">bar 4</text>
-    <text x="424" y="166">bar 5</text>
-    <text x="524" y="166">bar 6</text>
+  <line x1="16" y1="150" x2="344" y2="150" stroke="currentColor" stroke-opacity="0.6"/>
+  <path d="M29.7 150v5M43.3 150v5M57 150v5M84.3 150v5M98 150v5M111.7 150v5M139 150v5M152.7 150v5M166.3 150v5M193.7 150v5M207.3 150v5M221 150v5M248.3 150v5M262 150v5M275.7 150v5M303 150v5M316.7 150v5M330.3 150v5" stroke="currentColor" stroke-opacity="0.5" fill="none"/>
+  <path d="M16 142v18M70.7 142v18M125.3 142v18M180 142v18M234.7 142v18M289.3 142v18M344 142v18" stroke="currentColor" stroke-opacity="0.7" fill="none"/>
+  <g fill="currentColor" opacity="0.8">
+    <text x="20" y="176">bar 1</text>
+    <text x="74.7" y="176">bar 2</text>
+    <text x="129.3" y="176">bar 3</text>
+    <text x="184" y="176">bar 4</text>
+    <text x="238.7" y="176">bar 5</text>
+    <text x="293.3" y="176">bar 6</text>
   </g>
-  <g fill="currentColor" opacity="0.8" font-size="12" text-anchor="middle">
-    <text x="22" y="184" text-anchor="start">beat 0</text>
-    <text x="122" y="184">4</text>
-    <text x="247" y="184">9</text>
-    <text x="334" y="184">12.5</text>
+  <g fill="currentColor" opacity="0.8" text-anchor="middle">
+    <text x="16" y="196" text-anchor="start">beat 0</text>
+    <text x="70.7" y="196">4</text>
+    <text x="139" y="196">9</text>
+    <text x="186.8" y="196">12.5</text>
   </g>
-  <text x="620" y="118" fill="currentColor" opacity="0.75" font-size="12" text-anchor="end">piano answers, no voice</text>
 </svg>
