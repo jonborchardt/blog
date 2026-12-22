@@ -513,3 +513,12 @@ Caveats recorded, not changed in the post:
 - With no upper bound the count was 81 refusals on 33 of 134 jobs at the time of this pass. Keep the dated window in every mention.
 
 Cross-post: no fact is told two ways across the series. The sibling posts that mention the pre-review pass add that it has since narrowed to a fast check; this post does not.
+
+## Follow-up edits (2026-12-22)
+
+The author's decisions after review, applied to the post. No new expert pass; each rests on a caveat recorded above.
+
+- The pre-review pass now says it has "since narrowed to one fast check", matching the sibling posts (the cross-post note above is superseded on that point).
+- The six "review file not found" refusals are described as what the message says (a verdict recorded with no review file where it was expected), not as a reviewer replying instead of writing the file.
+- The list of what the count leaves out now names `orch gh ci` alongside push and PR creation.
+- Fewer numbers: "on 31 of 124 jobs" became "on a quarter of the jobs" (31 of 124 is exactly 25%), in the prose and in the chart's data caption. The 78 refusals, their breakdown by kind, the dated window, the 24-row split (15 enforced, 9 cooperative), ticket 0488's timeline, the seven reproductions and 3 of 28 are the post's evidence and stay.
