@@ -780,3 +780,31 @@ Durations 180.2 s and 175.0 s (run 808). If post 3 is to own this figure, skip i
 - **The decision record the job wrote is in the repository:** `docs/decisions/2026-12-05-readiness-reports-three-facts.md`.
 
 Key paths (relative to the orch repository): `README.md`, `CLAUDE.md`, `docs/overview.md`, `docs/workflow.md`, `docs/operations.md`, `src/core/workflow.ts`, `src/core/roles.ts`, `agents/`, `factory.json`. Job artifacts live outside the repository, under the user data directory at `jobs/job-2e3aa97b/artifacts/`.
+
+---
+
+## J. Validation pass on the finished draft (2026-12-21, evening PST)
+
+Read-only pass against local `main` (`8e49be1`), PR #296, the job's artifacts and events, and the commands re-run. Corrections applied to the post unless marked.
+
+Corrected:
+
+1. **The simplifier's accepted finding.** The simplifier suggested one constant; the builder replaced the table with one small private function (`round-1/simplify.md`, Applied). The post now says "one small function".
+2. **The mail is a status report, not the merge receipt.** It carries the merge commit and a time line (`src/ops/mail.ts`). This supersedes qualifier G.13's "it mailed me the receipt"; the post says "a status report".
+3. **The receipt is written after the merge and the write can be refused** (recorded as `receipt.failed`, retried with `orch job receipt`; `src/ops/merge.ts`). Wording is now "after every merge it makes, orch writes a receipt", not "every merge ends with a receipt".
+4. **The regression pair.** It runs only when the repository's policy has a `regression` block (opt-in; orch's has one). The red side is the changed test files from HEAD against the base commit's source, not a plain base checkout, which is why both sides count 234 tests. The post now says "orch's policy asks for it" and "against the base commit's source".
+5. **`pr`, `ci` and `completed` have no subagent, but the coordinating session still calls orch there.** "orch alone" was wrong as a label; in 0370 both sessions span a `pr` pass. Figure and summary now say "no subagent".
+6. **The receipt excerpt** also cuts "Test coverage changes" and the "Reviews" line; the lead-in now lists all four cuts.
+7. **Model draw.** The hash decides only where a role has a pool; the default is one fixed model per role (`poolFor`, `src/core/roles.ts`). The post now says so.
+8. **Bounds are defaults** (`maxRounds: 3`, `maxCiRepairs: 2`), configurable. The post now says "by default".
+
+Not changed, to know:
+
+- **Headline numbers moved the same evening** (a controller was still finishing jobs): 496 finished (473 completed, 23 cancelled); orch's own repository 381; a second repository 99; eight more 16; creation to merge median 1.5 h, P90 9.2 h (437 of 473); unattended 338 of 424 (79.7%); factory PR merges 366 of 426 on the local checkout. The post keeps its "as of December 21" snapshot because sibling posts quote the same snapshot; refresh all of them together before publishing.
+- **"Used to be an A" is still inferred** (B.7).
+- **"No daemon"** is true of the controller; `orch ui` and the opt-in recovery worker are long-running.
+- **"The other 60 were Claude Code sessions too"** rests on commit co-author trailers, not a per-PR measurement.
+- **The challenger being on a different model** is recorded for this run, not enforced.
+- The first commit is November 12 in PST (November 13 UTC).
+
+Confirmed verbatim: every README and `CLAUDE.md` quote, the ticket body, the spec, challenger, `build.md`, correctness-review and `decision.md` quotes, the receipt lines, and today's `orch init --check` grade block (the stale advice line still prints). The timeline figure's bars and data rows match the events to within 0.05 minutes.
