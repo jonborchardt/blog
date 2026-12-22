@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" font-family="system-ui, sans-serif" font-size="13">
+  <!-- x: 31.11 px per day from Nov 29 00:00 UTC at x=50; y: 21.25 px per second, 0 s at y=200 -->
+  <g stroke="currentColor" stroke-opacity="0.15" stroke-width="1">
+    <line x1="50" y1="157.5" x2="610" y2="157.5"/>
+    <line x1="50" y1="115" x2="610" y2="115"/>
+    <line x1="50" y1="72.5" x2="610" y2="72.5"/>
+    <line x1="50" y1="30" x2="610" y2="30"/>
+  </g>
+  <line x1="50" y1="200" x2="610" y2="200" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g fill="currentColor" fill-opacity="0.8" text-anchor="end" font-size="12">
+    <text x="42" y="204">0 s</text>
+    <text x="42" y="162">2 s</text>
+    <text x="42" y="119">4 s</text>
+    <text x="42" y="77">6 s</text>
+    <text x="42" y="34">8 s</text>
+  </g>
+  <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <line x1="50" y1="200" x2="50" y2="206"/>
+    <line x1="267.8" y1="200" x2="267.8" y2="206"/>
+    <line x1="485.5" y1="200" x2="485.5" y2="206"/>
+  </g>
+  <g fill="currentColor" fill-opacity="0.8" font-size="12">
+    <text x="50" y="222">Nov 29</text>
+    <text x="267.8" y="222" text-anchor="middle">Dec 6</text>
+    <text x="485.5" y="222" text-anchor="middle">Dec 13</text>
+  </g>
+  <text x="610" y="242" fill="currentColor" fill-opacity="0.8" text-anchor="end" font-size="12">date of the rebuild, 2026 (UTC)</text>
+
+  <!-- median -->
+  <line x1="50" y1="140.5" x2="610" y2="140.5" stroke="#f0b35a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="56" y="131" fill="currentColor" font-size="12">median 2.8 s</text>
+
+  <!-- job set not recorded -->
+  <g fill="none" stroke="#006a90" stroke-width="2">
+    <circle cx="78.9" cy="151.1" r="5"/>
+    <circle cx="112.8" cy="146.9" r="5"/>
+    <circle cx="257.8" cy="159.6" r="5"/>
+    <circle cx="270.3" cy="140.5" r="5"/>
+  </g>
+  <!-- no work lost -->
+  <g fill="#006a90" fill-opacity="0.8" stroke="#006a90" stroke-width="1">
+    <circle cx="299.8" cy="136.3" r="5"/>
+    <circle cx="306" cy="140.5" r="5"/>
+    <circle cx="319.7" cy="134.1" r="5"/>
+    <circle cx="357.4" cy="146.9" r="5"/>
+    <circle cx="358.3" cy="151.1" r="5"/>
+    <circle cx="360.2" cy="161.8" r="5"/>
+    <circle cx="371.1" cy="140.5" r="5"/>
+    <circle cx="393.8" cy="53.4" r="5"/>
+    <circle cx="506.4" cy="153.3" r="5"/>
+    <circle cx="518.2" cy="138.4" r="5"/>
+    <circle cx="536.6" cy="138.4" r="5"/>
+    <circle cx="590.1" cy="140.5" r="5"/>
+  </g>
+  <text x="383" y="58" fill="currentColor" text-anchor="end" font-size="12">6.9 s</text>
+
+  <!-- legend -->
+  <circle cx="446" cy="52" r="5" fill="#006a90" fill-opacity="0.8" stroke="#006a90" stroke-width="1"/>
+  <text x="458" y="56" fill="currentColor" fill-opacity="0.9" font-size="12">no work lost (12)</text>
+  <circle cx="446" cy="72" r="5" fill="none" stroke="#006a90" stroke-width="2"/>
+  <text x="458" y="76" fill="currentColor" fill-opacity="0.9" font-size="12">loss not recorded (4)</text>
+</svg>

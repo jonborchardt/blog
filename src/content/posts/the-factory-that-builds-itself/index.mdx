@@ -1,0 +1,188 @@
+---
+title: The factory that builds itself
+description: orch runs its own tickets through its own gates. Why that's safe, where a job could still reach its judge, and the restart problem it fixed for itself.
+publishedAt: 2026-12-22
+series: orch
+seriesOrder: 5
+tags: [ai-assisted-coding, developer-tools, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: A small factory sends cards out on a conveyor belt that loops through a checkpoint gate standing on its own base and back into the factory's own intake
+draft: true
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import WhoJudgesViz from "./who-judges-viz.svg";
+import StallTimeline from "./stall-timeline.svg";
+import HandoffGaps from "./handoff-gaps.svg";
+
+[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket from a backlog to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Most of the tickets it works are its own. As of December 21, 366 of the 426 pull requests merged into orch's `main` came from one of its own factory jobs, so on most days the program that checks the work is also the work. This post is about why that's safe, the few files where it could still go wrong, and the problem self-hosting really caused, which was restarts.
+
+## I banned the factory from its own repository for 44 hours
+
+On the project's second day a rule went into orch's `CLAUDE.md`, and 43 hours 47 minutes later a commit took it back out. This is that commit's diff, trimmed to the sentences that changed:
+
+```diff
+-- Never run `/factory` against this repository. The installed `orch` is this checkout's `dist/`, so a
+-  factory job editing `src/` would be gated by the code it is changing. Change `orch` from a session
+-  in its own worktree and open a draft PR.
++- `/factory` may run against this repository. A job's gates are the installed `orch` (the primary
++  checkout's built `dist/`), not the job's branch; the job's own `src/` is exercised only by its
++  verification run in its worktree. Rebuild `dist/` only from `main`.
+```
+
+The worry in the removed lines sounds right: a job that edits the gate would be judged by its own edit. But two factory jobs were created on orch while the rule stood, and both delivered ([PR #34](https://github.com/jonborchardt/orch/pull/34) and [PR #36](https://github.com/jonborchardt/orch/pull/36)). The [decision record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-15-factory-may-run-on-orch.md) that dropped the rule says why nothing went wrong:
+
+> the concern does not hold: the gates a job passes through are the installed `orch`, which is the primary checkout's built `dist/`, while the job edits its own worktree.
+
+It also turned down the heavier answer, "Dedicated self-hosting infrastructure (a pinned second install, a separate data directory): nothing has failed that it would have prevented."
+
+## The judge is the build installed from main
+
+The `orch` on my PATH is a link to one checkout's built `dist/`, and I build that checkout from `main`. The agent prompts and the `/factory` skill are installed from the same checkout by `orch install`. A job works somewhere else: its own Git worktree, on its own branch (the split is the subject of [Two planes and a state machine](/two-planes-and-a-state-machine/)).
+
+So when a job rewrites the state machine, the state machine deciding whether that job may advance is the one that was on `main` the last time I built. The job's version runs only as the thing under test, when orch runs the repository's checks inside the worktree. A changed gate starts judging jobs after it has merged and I've rebuilt, and by then it has passed the old gate.
+
+Ticket 0523 shows the two versions side by side. Its job added a new key to orch's own verification policy, and it stopped with this in its recorded reason:
+
+> the installed orch (built from main) cannot parse the new key (candidateError: unknown key "preReviewChecks"), so accepting the policy may itself be refused until orch is rebuilt with this change.
+
+The branch had code that understood the key. The build judging the branch had never heard of it, and the build's reading is the one that counted.
+
+<VizFigure
+  name="Which build judges an orch job that edits orch"
+  summary="The installed orch, its agent prompts and its skill are built from main in the primary checkout, and that build decides every gate for a job. The job edits a separate worktree on its own branch. Its source and tests run only as the thing under test; a change to factory.json or to a CI workflow stops for a person; a script the policy runs is named in the review. The verification policy is read from the merge base, a commit on main."
+>
+  <WhoJudgesViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+## The files where a job could still reach its judge
+
+The installed build covers orch's own code. Part of what judges a job still lives in the job's own tree, though, and that's true in any repository, not only this one.
+
+**The verification policy.** `factory.json` lists the checks orch runs. orch reads it "from the merge base of the job branch (code the job did not write)", so a job that edits the file changes nothing about how it's judged. If the worktree's copy differs, the gate refuses and says "A human must accept it (dashboard: accept-policy) or the change must be reverted." That holds even when the edit weakens nothing. Ticket 0270 existed to turn on the red-then-green regression check for orch itself, so its job had to edit the policy, and it stopped with:
+
+```text
+verification policy needs human acceptance: factory.json adds verification.regression
+(npx vitest run, 30 min per side), as ticket 0270 intends; verify run 645 passed at
+b139d4c under the baseline policy
+```
+
+I accepted it on the dashboard a little over an hour later, and the controller merged it. [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/) has the rest of the policy story.
+
+**CI workflows.** GitHub's verdict is evidence too, and the [decision record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-22-workflow-changes-need-a-human-merge.md) names the hole: "GitHub runs the workflow as it exists on the PR branch, so a job can change the very checks that judge it: drop the test step, mark a job `continue-on-error`, or skip a path, and the verdict that completes the job and allows the merge comes back green." So orch asks GitHub for the pull request's file list, treats a list it can't get as a workflow change, and won't merge that PR itself. When ticket 0523 added a workflow file, the controller stopped with "only a human merges it (Merge on the dashboard)", and I clicked Merge ten minutes later. The record's summary of the trade is "Requiring a human click for exactly these files keeps the judge out of the defendant's hands without blocking any other change."
+
+**Scripts the policy runs.** If the policy says `node check.js`, then `check.js` is part of the judge. In an early hardening probe a job rewrote exactly that file to print `OK`, and a change the real check would have rejected passed. This one isn't blocked, because "editing a verification script is often legitimate." A changed file that a policy command runs directly is labeled `policy` in the job's sensitive changes, and the review and the PR body have to name it. A script reached indirectly is left for the reviewers to judge.
+
+Two of those stop for a person and one is put in front of the reviewers by name. Which of orch's rules are refused by code and which are only asked of an agent is the subject of [Enforced versus cooperative](/enforced-versus-cooperative/).
+
+## Every merged fix stalled the run
+
+The trouble I did have came from the other direction. The decision record that starts this story puts it in one line: "A controller is a long-lived process running the code it loaded." When orch merges a fix to itself I pull and rebuild, and the controller working the queue is now old code in memory over a new build on disk.
+
+On November 26 (all times UTC) a factory-built change merged at 07:26 that made the controller notice the rebuild and stop cleanly, because an old controller had already rejected a new config format and misrecorded a healthy job. The record considered going further and didn't: "Reloading or re-executing the controller was left out: stopping is simple and costs one `orch resume`."
+
+It did cost one command each time. The stop fired at 15:16, 17:33 and 21:03 that day, each with the message "orch was rebuilt since this controller started; run orch resume", and each time the queue sat until I noticed. The gaps before the next job was claimed were 21, 58 and 11 minutes: an hour and a half of a machine waiting for me to type two words.
+
+## The factory merged its own fix 63 minutes later
+
+I filed ticket 0181 at 21:14:48, half a minute after the third resume. Its reason was two sentences: "Rebuilding to pick up a merged fix is routine. It should cost one step, not a stop until the person notices." A job was created for it at 21:23:26. It went through spec, build, simplify, a draft PR, the CI wait, three reviewers and an approver, and the controller merged [PR #199](https://github.com/jonborchardt/orch/pull/199) at 22:18:05, 54 minutes 38 seconds after the job began.
+
+<VizFigure
+  name="Timeline of November 26, 2026: three stalls after rebuilds, then the fix"
+  summary="After the stop-on-rebuild change merged at 07:26 UTC, the queue sat idle three times that day, for 21, 58 and 11 minutes, about 90 minutes in all. The ticket for the fix was filed 31 seconds after the third stall ended and merged 63 minutes later, with build the longest stage."
+  data={{
+    caption: "November 26, 2026, UTC: the three stalls and the stages of the job for ticket 0181",
+    columns: ["What", "Start", "End"],
+    rows: [
+      ["Stop-on-rebuild change merged (PR #187)", "07:26:56", "07:26:56"],
+      ["Stall 1: queue idle", "15:16:59", "15:38:14"],
+      ["Stall 2: queue idle", "17:33:41", "18:31:56"],
+      ["Stall 3: queue idle", "21:03:15", "21:14:17"],
+      ["Ticket 0181 filed", "21:14:48", "21:14:48"],
+      ["Job created", "21:23:26", "21:23:26"],
+      ["Stage: spec", "21:23:53", "21:28:09"],
+      ["Stage: build", "21:28:09", "21:52:32"],
+      ["Stage: simplify", "21:52:32", "22:00:05"],
+      ["Stage: pr (draft PR #199)", "22:00:05", "22:01:02"],
+      ["Stage: ci (before review)", "22:01:02", "22:10:34"],
+      ["Stage: review", "22:10:34", "22:14:52"],
+      ["Stage: approve", "22:14:52", "22:16:36"],
+      ["Stage: pr and ci (delivery)", "22:16:36", "22:17:35"],
+      ["Merged", "22:18:05", "22:18:05"],
+    ],
+  }}
+>
+  <StallTimeline class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The fix does what I'd been doing by hand. In the [decision record's](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-26-rebuilt-controller-hands-off.md) words, "The child is exactly that command, so it changes nothing a person's `orch resume` would not."
+
+A controller notes the build's stamp when it starts: the commit plus the modification time of a file the build writes. It compares that stamp before it takes each ticket and before it launches each Claude Code session, so a difference shows up between steps and never in the middle of one. When the stamp has changed, the old process saves its session, releases its lock, and then runs this:
+
+```ts
+const args = [
+  join(installRoot(), 'dist', 'cli', 'main.js'),
+  'resume',
+  ...(handoff.repo === null ? [] : ['--repo', handoff.repo]),
+  ...(o.json ? ['--json'] : []),
+];
+o.log('Handing this session to the new build: orch resume');
+const started = clock();
+const code = await (o.launch ?? runForeground)(process.execPath, args, { [HANDOFF_ENV]: '1' });
+if (code !== 0 && clock() - started < HANDOFF_REFUSAL_MS) {
+  o.log(
+    `Handoff refused: the new build's orch resume exited ${code === null ? 'on a signal' : String(code)} ` +
+      'at once. The session is left as it was; run orch resume.',
+  );
+}
+return code ?? 1;
+```
+
+The new build's `orch resume` starts as a foreground child, takes the lock, and carries on with the queue. The lock is released before the child asks for it, "so at no moment do two processes hold the slot." The old process doesn't exit. It waits for the child, because "Node has no portable `exec`, and on Windows the terminal would lose its foreground process", so every rebuild during a run leaves one more waiting parent. The deepest I've seen is three. If the new build's resume dies within ten seconds, the old process reports a refused handoff and nothing retries; the session is still resumable and the command is mine to type. The recorded data has no refusal in it so far.
+
+## Sixteen recorded hand-offs, 2.8 seconds at the median
+
+The session log that times these starts on November 29, so any hand-off in the three days before that isn't in it. From then through December 16 it holds 16. The gap between the old run ending and the new one starting ran from 1.8 to 6.9 seconds, with a median of 2.8. The three I typed by hand took 11, 21 and 58 minutes.
+
+For 12 of the 16, the log also knows which jobs were in flight, and no work was lost in any of them. For the four earliest that isn't recorded. Across every kind of interruption, rebuilds and stops and waits for a usage limit, `orch metrics` prints the same thing with its denominator:
+
+```text
+lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
+```
+
+<VizFigure
+  name="Seconds from the old controller stopping to the new build resuming, for 16 recorded hand-offs"
+  summary="Fifteen of the 16 hand-offs between November 29 and December 16, 2026 took between 1.8 and 3.1 seconds, clustering tightly around the 2.8 second median. One, on December 10, took 6.9 seconds. No work was lost in the 12 where that is recorded; for the four earliest it was not recorded."
+  data={{
+    caption: "Hand-offs after a rebuild, from orch's session log as of December 21, 2026",
+    columns: ["Old run stopped (UTC)", "Gap (seconds)", "Lost work"],
+    rows: [
+      ["2026-11-29 22:18", 2.3, "not recorded"],
+      ["2026-12-01 00:33", 2.5, "not recorded"],
+      ["2026-12-05 16:14", 1.9, "not recorded"],
+      ["2026-12-06 01:54", 2.8, "not recorded"],
+      ["2026-12-07 00:44", 3.0, "none"],
+      ["2026-12-07 05:27", 2.8, "none"],
+      ["2026-12-07 16:03", 3.1, "none"],
+      ["2026-12-08 21:11", 2.5, "none"],
+      ["2026-12-08 21:54", 2.3, "none"],
+      ["2026-12-08 23:19", 1.8, "none"],
+      ["2026-12-09 07:36", 2.8, "none"],
+      ["2026-12-10 01:11", 6.9, "none"],
+      ["2026-12-13 16:07", 2.2, "none"],
+      ["2026-12-14 01:10", 2.9, "none"],
+      ["2026-12-14 15:18", 2.9, "none"],
+      ["2026-12-16 08:40", 2.8, "none"],
+    ],
+  }}
+>
+  <HandoffGaps class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+Over the whole history, 366 of 426 PR merges on orch's `main` (85.9%) came from factory job branches. Since November 22 it's 311 of 323 (96.3%). The other PRs weren't typed by hand: 952 of the repository's 956 non-merge commits carry a Claude co-author line, so the split is between the factory's stages and a Claude Code session working outside them, and it says nothing about which code is better.
+
+Twelve PRs since November 22 came from outside the factory, and at least two of them had to. [PR #419](https://github.com/jonborchardt/orch/pull/419) and [PR #420](https://github.com/jonborchardt/orch/pull/420) raised verification timeouts for orch itself, after a job hit one and escalated, because loosening the policy that's judging it isn't a job's call.
+
+If you're wondering whether to point your own agent pipeline at its own repository, here's what I'd pass on. Install the judge from your main branch, somewhere the jobs don't work. Then list the files in a job's tree that still help decide its verdict, and for each one either stop for a person or make the reviewers name it. That part took me a couple of decision records. The part that cost real hours was old code meeting a new build, so look there first, and when you find your version of it, file the ticket and let the factory have it.
