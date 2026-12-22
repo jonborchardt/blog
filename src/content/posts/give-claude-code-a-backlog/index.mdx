@@ -16,7 +16,7 @@ import VizFigure from "@/components/blog/VizFigure.astro";
 import RunTimeline from "./run-timeline.svg";
 import StagesViz from "./stages-viz.svg";
 
-[orch](https://github.com/jonborchardt/orch) is a command-line program I wrote that takes a ticket from a backlog to a merged pull request. Claude Code sessions do the writing and the judging. Everything else, which step comes next, whether the checks really passed, which commit is allowed to merge, is decided by ordinary tested TypeScript. It runs on my own machine against my own GitHub repositories, and its README opens with the pitch I've borrowed for the title: "Give Claude Code a backlog. Get verified merges."
+[orch](https://github.com/jonborchardt/orch) is a command-line program I wrote that takes a ticket from a backlog to a merged pull request. Claude Code sessions do the writing and the judging. Everything else (which step comes next, whether the checks really passed, which commit is allowed to merge) is decided by ordinary tested TypeScript. It runs on my own machine against my own GitHub repositories, and its README opens with the pitch I've borrowed for the title: "Give Claude Code a backlog. Get verified merges."
 
 ## One ticket: filed at 9:02 pm, merged at 7:51 am
 
@@ -26,7 +26,7 @@ orch has a readiness grade, A to D, that tells you whether a repository's checks
 >
 > Grade A currently overstates what a repository's checks prove, which matters most when deciding whether to enable auto-merge.
 
-It sat in the queue overnight. At 6:55:28 the next morning orch created a job for it, and at 7:51:36 the fix was merged: 56 minutes and 8 seconds, as [PR #296](https://github.com/jonborchardt/orch/pull/296), 187 lines added and 33 removed across 10 files. Two headless Claude Code sessions did the work in 42 minutes 26 seconds of session time between them. A spec was written and challenged, the code was built, six reviewers passed it in one round, and an approver signed off. The record's "Human decisions" line reads "None." My part was filing the ticket and having a controller running. Then it mailed me the receipt.
+It sat in the queue overnight. At 6:55:28 the next morning orch created a job for it, and at 7:51:36 the fix was merged: 56 minutes and 8 seconds, as [PR #296](https://github.com/jonborchardt/orch/pull/296), 187 lines added and 33 removed across 10 files. Two headless Claude Code sessions did the work in 42 minutes 26 seconds of session time between them. A spec was written and challenged, the code was built, six reviewers passed it in one round, and an approver signed off. The record's "Human decisions" line reads "None." My part was filing the ticket and having a controller running. Then it mailed me a status report.
 
 The fix marked orch's own repository down. Run `orch init --check` there today and the grade that used to be an A prints like this:
 
@@ -71,7 +71,7 @@ grade     B (3/4)
     ],
   }}
 >
-  <RunTimeline class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <RunTimeline class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 ## What it promises, and to whom
@@ -82,7 +82,7 @@ The README's first paragraph is the whole promise:
 >
 > Unattended, not unchecked.
 
-It's built for a narrow reader, and the README says who: "a solo developer with GitHub repositories, Claude Code signed in, a backlog of tractable tickets, and checks they trust." That last clause carries weight. orch doesn't make your tests good. In its own words, "The evidence is only as good as the repository's checks and its GitHub settings."
+It's built for a narrow reader, and the README says who: "a solo developer with GitHub repositories, Claude Code signed in, a backlog of tractable tickets, and checks they trust." orch doesn't make your tests good. In its own words, "The evidence is only as good as the repository's checks and its GitHub settings."
 
 Merging is off until you ask for it: "auto-merge is off for every repository until you turn it on for that repository in your own user config." Without it, orch works a ticket up to a ready PR with CI passing and stops there. The merge is yours.
 
@@ -107,7 +107,7 @@ The control plane is the `orch` command. Each call opens one SQLite file in my u
 
 The execution plane is Claude Code: a coordinating session, its subagents, and one isolated Git worktree per job. A session changes a job's state only by calling `orch`, and each call re-checks that the move is legal. An artifact a session writes counts for nothing until orch has registered it against the current commit.
 
-That's all I'll say here, because the architecture has its own post: [Two planes and a state machine](/two-planes-and-a-state-machine/).
+The architecture has its own post: [Two planes and a state machine](/two-planes-and-a-state-machine/).
 
 ## Eight stages, and eleven agents in a full run
 
@@ -115,18 +115,18 @@ A full job moves through eight stages, `spec` to `completed`, and can't leave on
 
 <VizFigure
   name="The eight stages of a full orch job, who acts in each, and what orch requires before the next"
-  summary="Agents act in the first five stages (spec, build, simplify, review, approve) and orch acts alone in the last three (pr, ci, completed). Every stage has a requirement orch checks before the job may move on, and the merge happens after the last stage."
+  summary="Agents act in the first five stages (spec, build, simplify, review, approve). The last three (pr, ci, completed) have no subagent: orch pushes, reads GitHub's verdict and marks the PR ready. Every stage but the last has a requirement orch checks before the job may move on, and the merge happens after the last stage."
 >
-  <StagesViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <StagesViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 Eleven agents can act in a full run: a spec writer and a spec challenger, a builder, a simplifier, three reviewers that always run (security, correctness, code quality), three that run only when the diff touches rendered UI (UI design, UX, accessibility), and an approver. The repository defines a twelfth, a fast builder, which works alone on an opt-in short path for small changes and never appears in a full job.
 
-A few details the picture leaves out. The code's stage list has a ninth entry, `needs-human`, where a job waits when something needs a person. The loops are bounded: three review rounds and two CI repairs, then it escalates. The merge is not a stage. A job is `completed` when its PR is ready and GitHub's required checks pass; merging is a separate, recorded operation after that. And each role's model is drawn by code from a hash of the job id and the role, which is what made [A reviewer that never objects](/a-reviewer-that-never-objects/) possible.
+The code's stage list has a ninth entry, `needs-human`, where a job waits when something needs a person. The loops are bounded: three review rounds and two CI repairs by default, then it escalates. The merge is not a stage. A job is `completed` when its PR is ready and GitHub's required checks pass; merging is a separate, recorded operation after that. And where a role has a pool of models to choose from, code draws one from a hash of the job id and the role, which is what made [A reviewer that never objects](/a-reviewer-that-never-objects/) possible.
 
 ## Ticket 0370, stage by stage
 
-One thing differs from the picture. orch's own `factory.json` says `"authority": "ci"`: GitHub, not my machine, is the authority for the full test suite. Under that setting the draft PR and the CI wait come before the reviewers, so the run went spec, build, simplify, pr, ci, review, approve, then pr and ci again to deliver. (The repository has since narrowed that first wait to a fast check. This is the order as it ran on December 5.)
+Ticket 0370 took the stages in a different order from the picture. orch's own `factory.json` says `"authority": "ci"`: GitHub, not my machine, is the authority for the full test suite. Under that setting the draft PR and the CI wait come before the reviewers, so the run went spec, build, simplify, pr, ci, review, approve, then pr and ci again to deliver. (The repository has since narrowed that first wait to a fast check. This is the order as it ran on December 5.)
 
 **Spec, 3 minutes 5 seconds.** The spec writer turned the ticket into a goal, a scope and nine acceptance criteria. It also wrote down the limit of its own fix:
 
@@ -134,11 +134,11 @@ One thing differs from the picture. orch's own `factory.json` says `"authority":
 
 The challenger, a separate agent on a different model, answered "None material" and `VERDICT: PASS`. orch looks for that marker line, and for the fact that it describes this exact `spec.md`.
 
-**Build, 19 minutes 17 seconds.** The builder wrote the change and committed it. Then orch, not the builder, ran the four checks in `factory.json` (typecheck, lint, format, build) on the clean commit. Because the ticket is a bug, orch also picked the four test files the diff changed and ran them twice: on the base commit, where 9 of 234 tests failed, and at HEAD, where all 234 passed. No agent chose those files. The builder's `build.md` is plain about what that does and doesn't cover:
+**Build, 19 minutes 17 seconds.** The builder wrote the change and committed it. Then orch, not the builder, ran the four checks in `factory.json` (typecheck, lint, format, build) on the clean commit. Because the ticket is a bug and orch's policy asks for it, orch also picked the four test files the diff changed and ran them twice: against the base commit's source, where 9 of 234 tests failed, and at HEAD, where all 234 passed. No agent chose those files. The builder's `build.md` is plain about what that does and doesn't cover:
 
 > Run locally by me (authority is `ci`; the full suite runs in CI, I did not run it)
 
-**Simplify, 12 minutes 39 seconds.** A simplifier read the diff for code that didn't need to exist and made two optional suggestions. The builder applied one (three identical strings in a table became one constant) and declined the other in writing. Applying one moved HEAD to a new commit, so the first verification no longer described the code. orch ran all four checks and the red-then-green pair again. A verification run is evidence for one commit. That idea gets a whole post: [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/).
+**Simplify, 12 minutes 39 seconds.** A simplifier read the diff for code that didn't need to exist and made two optional suggestions. The builder applied one (a table holding three identical strings became one small function) and declined the other in writing. Applying one moved HEAD to a new commit, so the first verification no longer described the code. orch ran all four checks and the red-then-green pair again. A verification run is evidence for one commit. That idea gets a whole post: [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/).
 
 **PR and CI, 14 minutes.** orch pushed the branch and opened the draft PR. The first Claude Code session exited. For the next 13 minutes 36 seconds there was no agent at all: the controller kept polling GitHub by itself until all seven required checks were green on that exact head. Waiting needs no judgment, so nothing that judges was running.
 
@@ -152,7 +152,7 @@ Delivery took another minute. orch confirmed the checks still passed on the appr
 
 ## The receipt says what was checked
 
-Every merge orch makes ends with a receipt in the PR description. This is 0370's, with the per-check timings and the per-role model list cut:
+After every merge it makes, orch writes a receipt into the PR description. This is 0370's, cut where marked (test coverage changes, per-check timings, the review verdicts and the per-role model list):
 
 ```text
 ## Merge receipt
