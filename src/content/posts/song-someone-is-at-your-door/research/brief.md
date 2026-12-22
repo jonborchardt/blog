@@ -48,4 +48,4 @@ No Nine Inch Nails clips. Kit: Boom Bap (pack boom), with toms and a crash from 
 
 - The notes file has no video URL for this song; the video id is the plan's, and its thumbnail shows the wallpaper.
 - The upload description says "no line comes back twice in a row"; the requested order begins with the same line twice, so the post says "a turning order" and no more.
-- 90 bars at 70 BPM is 308.6 s; the description says 5:08. The post says "just over five minutes".
+- 90 bars at 70 BPM is 308.6 s; the description says 5:08. The post says "five minutes and nine seconds" (308.6 s rounded up; author's wording, 2026-12-22).

@@ -92,7 +92,7 @@ The agents never touch the store. Each one gets a written brief (there are eight
 
 Everything between those files is a script. The recorder rejects an unknown claim id, a judgment without a confidence, a verdict on a claim the source doesn't assert, and a new claim whose wording overlaps an existing one too closely (0.6 or more on shared words and word pairs, halved when exactly one of the two is negated). It validates the whole store after every batch. The rule in the project's instructions is one line: never hand-edit the store.
 
-Word overlap catches a repeat. It can't tell that two extractors working in parallel invented the same claim in different words, so that judgment goes to an agent too. One script folds the exact repeats, a second flags the look-alikes, a merge agent decides which wordings are one proposition, and a script applies its answer. In the heat-pump topic, "Existing ductwork can be too small for the airflow a heat pump needs", "Ductwork sized for a gas furnace can be too small for a heat pump to deliver enough heat" and a third wording about lower-temperature air became one claim.
+Word overlap catches a repeat. It can't tell that two extractors working in parallel invented the same claim in different words, so that judgment goes to an agent too. One script folds the exact repeats, a second flags the look-alikes, a merge agent decides which wordings are one proposition, and a script applies its answer. In the heat-pump topic, which I merged by hand before that agent existed, "Existing ductwork can be too small for the airflow a heat pump needs", "Ductwork sized for a gas furnace can be too small for a heat pump to deliver enough heat" and a third wording about lower-temperature air became one claim.
 
 <VizFigure
   name="The pipeline from source lists to scored sources"
@@ -162,7 +162,7 @@ What I built afterward is a reach level on every new document verdict. The check
 
 ## The topic it refused
 
-The runner ends with a gate. A topic needs 40 sources with captions, 12 documents, and a document judgment on half its claims, or the runner goes looking for more documents; after three rounds it parks the topic and records why.
+The runner ends with a gate. A topic needs 40 sources with captions, 12 documents, and a document judgment on half its claims, or the runner goes looking for more documents; after three rounds, or two that find nothing new, it parks the topic and records why.
 
 Extended warranties was the first topic it parked. Eighty-eight sources collected, 86 fetched, 290 claims after extraction and merging, and three rounds of searching turned up 11 documents that judged 62 of the claims. The reason it recorded:
 

@@ -117,7 +117,10 @@ director, the two `visual:` lines (both exist verbatim in song files), 14 of 23 
 - The crawl commit subject is "added doom... but not using, not good enought yet". The post no longer puts a
   corrected spelling in quotation marks.
 
-Left for the author (they change a claim):
+Left for the author (they change a claim). The first three were applied on 2026-12-22 (the draw now
+names the runner-up breathing over it, a world "asks which job a part has before it asks which
+instrument it is", and the eight bars are "by default"), and the exceptions sentence now also says
+one world borrows most of another:
 
 - A song that says nothing gets two worlds, not one: the default composition is `overlay`, the drawn world with the
   next best by odds breathing over it.

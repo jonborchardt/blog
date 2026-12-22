@@ -595,7 +595,7 @@ The expert re-read the finished draft and its figures against code, committed re
 ### Caveats the draft leaves as they are
 
 - The ductwork merge example is real, but the heat-pump topic predates the merge agent, so that merge was not made by the agent the paragraph describes.
-- The runner also parks a topic after two rounds that add no documents, not only after three. The gate counts any document judgment ever recorded, even one later re-judged.
+- The runner also parks a topic after two rounds that add no documents, not only after three (the post says so as of 2026-12-22, and says the heat-pump topic was merged by hand before the merge agent existed). The gate counts any document judgment ever recorded, even one later re-judged.
 - The reach level exists on new document verdicts since 2026-10-27 but only three topics have any; the UK verdict in the worked example has none, so "would be partial" is the author's reading.
 - Novelty also gives half credit for "partly" and full credit for correctly denying a wrong claim.
 - The guess sits on the source that created the claim; document verdicts sit on the first source by id that makes it.
