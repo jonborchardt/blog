@@ -1,73 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif" font-size="13">
-  <!-- confidence axis: x = 230 + c * 360 -->
-  <text x="20" y="26" fill="currentColor" font-weight="600">verdicts, in recorded order</text>
-  <g fill="currentColor" fill-opacity="0.75" font-size="11" text-anchor="middle">
-    <text x="230" y="26">0</text>
-    <text x="320" y="26">0.25</text>
-    <text x="410" y="26">0.5</text>
-    <text x="500" y="26">0.75</text>
-    <text x="590" y="26">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="556" viewBox="0 0 360 556" font-family="system-ui, sans-serif" font-size="13">
+  <!-- confidence axis: x = 30 + c * 300 -->
+  <text x="8" y="18" fill="currentColor" font-weight="600">verdicts, in recorded order</text>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="middle">
+    <text x="30" y="42">0</text>
+    <text x="105" y="42">0.25</text>
+    <text x="255" y="42">0.75</text>
+    <text x="330" y="42">1</text>
   </g>
-  <!-- the cap -->
-  <line x1="410" y1="34" x2="410" y2="334" stroke="#006a90" stroke-width="3" stroke-dasharray="6 4"/>
-  <text x="416" y="48" fill="#006a90" font-size="11" font-weight="600">AI guess cap</text>
+  <text x="180" y="42" fill="currentColor" font-weight="600" text-anchor="middle">0.5: guess cap</text>
+  <line x1="30" y1="52" x2="330" y2="52" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  <line x1="180" y1="46" x2="180" y2="58" stroke="#006a90" stroke-width="3"/>
 
-  <g stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5">
-    <line x1="230" y1="70" x2="590" y2="70"/>
-    <line x1="230" y1="100" x2="590" y2="100"/>
-    <line x1="230" y1="130" x2="590" y2="130"/>
-    <line x1="230" y1="160" x2="590" y2="160"/>
-    <line x1="230" y1="190" x2="590" y2="190"/>
-    <line x1="230" y1="220" x2="590" y2="220"/>
-    <line x1="230" y1="250" x2="590" y2="250"/>
-    <line x1="230" y1="280" x2="590" y2="280"/>
-    <line x1="230" y1="310" x2="590" y2="310"/>
+  <!-- nine rows: name and verdict on one line, the dot on its axis below -->
+  <g stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5">
+    <line x1="30" y1="98" x2="330" y2="98"/>
+    <line x1="30" y1="140" x2="330" y2="140"/>
+    <line x1="30" y1="182" x2="330" y2="182"/>
+    <line x1="30" y1="224" x2="330" y2="224"/>
+    <line x1="30" y1="266" x2="330" y2="266"/>
+    <line x1="30" y1="308" x2="330" y2="308"/>
+    <line x1="30" y1="350" x2="330" y2="350"/>
+    <line x1="30" y1="392" x2="330" y2="392"/>
+    <line x1="30" y1="434" x2="330" y2="434"/>
+  </g>
+  <g stroke="#006a90" stroke-width="3">
+    <line x1="180" y1="90" x2="180" y2="106"/>
+    <line x1="180" y1="132" x2="180" y2="148"/>
+    <line x1="180" y1="174" x2="180" y2="190"/>
+    <line x1="180" y1="216" x2="180" y2="232"/>
+    <line x1="180" y1="258" x2="180" y2="274"/>
+    <line x1="180" y1="300" x2="180" y2="316"/>
+    <line x1="180" y1="342" x2="180" y2="358"/>
+    <line x1="180" y1="384" x2="180" y2="400"/>
+    <line x1="180" y1="426" x2="180" y2="442"/>
   </g>
 
-  <g fill="currentColor" font-size="12" text-anchor="end">
-    <text x="218" y="74">AI guess</text>
-    <text x="218" y="104">Wilson 2024, US modeling</text>
-    <text x="218" y="134">EIA state energy prices</text>
-    <text x="218" y="164">Edwards 2024, US bills</text>
-    <text x="218" y="194">RMI 2018, four US cities</text>
-    <text x="218" y="224">Cadmus 2016, field test</text>
-    <text x="218" y="254">PNNL 2025, owner comments</text>
-    <text x="218" y="284">Bernard 2024, UK boilers</text>
-    <text x="218" y="314">Canadian Climate Inst. 2023</text>
+  <g fill="currentColor">
+    <text x="8" y="82">AI guess</text>
+    <text x="8" y="124">Wilson 2024, US modeling</text>
+    <text x="8" y="166">EIA state energy prices</text>
+    <text x="8" y="208">Edwards 2024, US bills</text>
+    <text x="8" y="250">RMI 2018, four US cities</text>
+    <text x="8" y="292">Cadmus 2016, field test</text>
+    <text x="8" y="334">PNNL 2025, owner comments</text>
+    <text x="8" y="376">Bernard 2024, UK boilers</text>
+    <text x="8" y="418">Canadian Climate Inst. 2023</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="end">
+    <text x="352" y="82">partly 0.50</text>
+    <text x="352" y="124">partly 0.55</text>
+    <text x="352" y="166">partly 0.40</text>
+    <text x="352" y="208">wrong 0.50</text>
+    <text x="352" y="250">wrong 0.50</text>
+    <text x="352" y="292">wrong 0.50</text>
+    <text x="352" y="334">wrong 0.20</text>
+    <text x="352" y="376" fill-opacity="1" font-weight="600">wrong 0.55, decides</text>
+    <text x="352" y="418">partly 0.40</text>
   </g>
 
-  <!-- dots: partly = light, wrong = solid -->
-  <circle cx="410" cy="70" r="7" fill="none" stroke="#006a90" stroke-width="2" stroke-dasharray="3 2"/>
-  <circle cx="428" cy="100" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
-  <circle cx="374" cy="130" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
-  <circle cx="410" cy="160" r="7" fill="#006a90"/>
-  <circle cx="410" cy="190" r="7" fill="#006a90"/>
-  <circle cx="410" cy="220" r="7" fill="#006a90"/>
-  <circle cx="302" cy="250" r="7" fill="#006a90"/>
-  <circle cx="428" cy="280" r="11" fill="none" stroke="#f0b35a" stroke-width="2.5"/>
-  <circle cx="428" cy="280" r="7" fill="#006a90"/>
-  <circle cx="374" cy="310" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
-
-  <g fill="currentColor" fill-opacity="0.85" font-size="11">
-    <text x="446" y="74">partly 0.50</text>
-    <text x="446" y="104">partly 0.55</text>
-    <text x="446" y="134">partly 0.40</text>
-    <text x="446" y="164">wrong 0.50</text>
-    <text x="446" y="194">wrong 0.50</text>
-    <text x="446" y="224">wrong 0.50</text>
-    <text x="446" y="254">wrong 0.20</text>
-    <text x="446" y="284" font-weight="600">wrong 0.55, decides</text>
-    <text x="446" y="314">partly 0.40</text>
-  </g>
+  <!-- dots: dashed = the guess, light = partly, solid = wrong -->
+  <circle cx="180" cy="98" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2" stroke-dasharray="3 2"/>
+  <circle cx="195" cy="140" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <circle cx="150" cy="182" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <circle cx="180" cy="224" r="7" fill="#006a90" stroke="#deeef5" stroke-width="1"/>
+  <circle cx="180" cy="266" r="7" fill="#006a90" stroke="#deeef5" stroke-width="1"/>
+  <circle cx="180" cy="308" r="7" fill="#006a90" stroke="#deeef5" stroke-width="1"/>
+  <circle cx="90" cy="350" r="7" fill="#006a90"/>
+  <circle cx="195" cy="392" r="11" fill="none" stroke="#f0b35a" stroke-width="2.5"/>
+  <circle cx="195" cy="392" r="7" fill="#006a90"/>
+  <circle cx="150" cy="434" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
 
   <!-- legend -->
-  <line x1="20" y1="346" x2="620" y2="346" stroke="currentColor" stroke-opacity="0.3"/>
-  <circle cx="30" cy="368" r="6" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
-  <text x="44" y="372" fill="currentColor" fill-opacity="0.85" font-size="12">partly</text>
-  <circle cx="106" cy="368" r="6" fill="#006a90"/>
-  <text x="120" y="372" fill="currentColor" fill-opacity="0.85" font-size="12">wrong</text>
-  <rect x="182" y="358" width="112" height="20" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="238" y="372" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">LEANS WRONG</text>
-  <text x="310" y="372" fill="currentColor" fill-opacity="0.85" font-size="12">16 sources assert it, 10 deny it</text>
-  <text x="20" y="402" fill="currentColor" fill-opacity="0.75" font-size="11">two documents tie at 0.55 on the same date; the one recorded later decides</text>
+  <line x1="8" y1="456" x2="352" y2="456" stroke="currentColor" stroke-opacity="0.3"/>
+  <circle cx="16" cy="474" r="6" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="30" y="479" fill="currentColor" fill-opacity="0.85">partly</text>
+  <circle cx="92" cy="474" r="6" fill="#006a90"/>
+  <text x="106" y="479" fill="currentColor" fill-opacity="0.85">wrong</text>
+  <rect x="172" y="463" width="120" height="22" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="232" y="479" fill="currentColor" font-weight="600" text-anchor="middle">LEANS WRONG</text>
+  <text x="8" y="506" fill="currentColor" fill-opacity="0.85">16 sources assert the claim, 10 deny it</text>
+  <text x="8" y="526" fill="currentColor" fill-opacity="0.85">two documents tie at 0.55 on the same date;</text>
+  <text x="8" y="543" fill="currentColor" fill-opacity="0.85">the one recorded later decides</text>
 </svg>

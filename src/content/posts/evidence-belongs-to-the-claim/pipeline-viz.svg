@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" font-family="system-ui, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1056" viewBox="0 0 360 1056" font-family="system-ui, sans-serif" font-size="13">
   <defs>
     <marker id="pipe-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
     <!-- a terminal window: script -->
@@ -16,97 +16,104 @@
     </g>
   </defs>
 
-  <!-- lane headers -->
-  <text x="155" y="24" fill="currentColor" font-weight="600" text-anchor="middle">agents read and judge</text>
-  <text x="485" y="24" fill="currentColor" font-weight="600" text-anchor="middle">scripts check and record</text>
-  <line x1="320" y1="34" x2="320" y2="700" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+  <!-- lane headers: agents sit left, scripts sit right -->
+  <text x="8" y="18" fill="currentColor" font-weight="600">agents read and judge</text>
+  <text x="352" y="18" fill="currentColor" font-weight="600" text-anchor="end">scripts check and record</text>
 
-  <!-- row 1: collect -> fetch, group -->
-  <rect x="20" y="44" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <use href="#pipe-sheet" x="32" y="56"/>
-  <text x="68" y="68" fill="#11171d" font-weight="600">list the sources</text>
-  <text x="68" y="84" fill="#11171d" font-size="12">brief: collect.md</text>
-  <text x="32" y="108" fill="#11171d" font-size="12">popular videos and posts, from many</text>
-  <text x="32" y="124" fill="#11171d" font-size="12">channels and more than one side</text>
-  <path d="M290 92 L346 92" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
-  <rect x="350" y="44" width="270" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-  <use href="#pipe-term" x="362" y="58"/>
-  <text x="398" y="73" fill="currentColor" font-weight="600">fetch, then group</text>
-  <text x="362" y="108" fill="currentColor" fill-opacity="0.85" font-size="12">captions and article text, one record</text>
-  <text x="362" y="124" fill="currentColor" fill-opacity="0.85" font-size="12">per source; 400,000 characters a group</text>
-  <path d="M485 140 L485 157 L155 157 L155 170" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <path d="M180 110 L180 124" marker-end="url(#pipe-fg)"/>
+    <path d="M180 192 L180 206" marker-end="url(#pipe-fg)"/>
+    <path d="M180 294 L180 302" marker-end="url(#pipe-fg)"/>
+    <path d="M180 370 L180 384" marker-end="url(#pipe-fg)"/>
+    <path d="M180 466 L180 480" marker-end="url(#pipe-fg)"/>
+    <path d="M180 548 L180 562" marker-end="url(#pipe-fg)"/>
+    <path d="M180 644 L180 658" marker-end="url(#pipe-fg)"/>
+    <path d="M180 726 L180 740" marker-end="url(#pipe-fg)"/>
+    <path d="M180 828 L180 836" marker-end="url(#pipe-fg)"/>
+    <path d="M180 904 L180 918" marker-end="url(#pipe-fg)"/>
+  </g>
 
-  <!-- row 2: extract -> dedupe, collide -->
-  <rect x="26" y="180" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <rect x="20" y="174" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <use href="#pipe-sheet" x="32" y="186"/>
-  <text x="68" y="198" fill="#11171d" font-weight="600">extract claims, one per group</text>
-  <text x="68" y="214" fill="#11171d" font-size="12">brief: extract.md</text>
-  <text x="32" y="238" fill="#11171d" font-size="12">4 to 12 claims a source, each with a</text>
-  <text x="32" y="254" fill="#11171d" font-size="12">quote; a new claim gets a guess</text>
-  <path d="M296 222 L346 222" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
-  <rect x="350" y="174" width="270" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-  <use href="#pipe-term" x="362" y="188"/>
-  <text x="398" y="203" fill="currentColor" font-weight="600">dedupe, collide</text>
-  <text x="362" y="238" fill="currentColor" fill-opacity="0.85" font-size="12">exact repeats folded into one claim;</text>
-  <text x="362" y="254" fill="currentColor" fill-opacity="0.85" font-size="12">look-alike wordings flagged</text>
-  <path d="M485 270 L485 287 L155 287 L155 300" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <!-- 1: collect, then fetch and group -->
+  <rect x="8" y="30" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="20" y="40"/>
+  <text x="56" y="52" fill="#11171d" font-weight="600">list the sources</text>
+  <text x="56" y="68" fill="#11171d">brief: collect.md</text>
+  <text x="20" y="88" fill="#11171d">popular videos and posts, from many</text>
+  <text x="20" y="104" fill="#11171d">channels and more than one side</text>
 
-  <!-- row 3: merge -> merge-claims, record -->
-  <rect x="20" y="304" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <use href="#pipe-sheet" x="32" y="316"/>
-  <text x="68" y="328" fill="#11171d" font-weight="600">same claim, or not?</text>
-  <text x="68" y="344" fill="#11171d" font-size="12">brief: merge.md</text>
-  <text x="32" y="368" fill="#11171d" font-size="12">groups the wordings that mean one</text>
-  <text x="32" y="384" fill="#11171d" font-size="12">thing, lists the ones that differ</text>
-  <path d="M290 352 L346 352" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
-  <rect x="350" y="304" width="270" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-  <use href="#pipe-term" x="362" y="318"/>
-  <text x="398" y="333" fill="currentColor" font-weight="600">merge-claims, record</text>
-  <text x="362" y="368" fill="currentColor" fill-opacity="0.85" font-size="12">refuses unknown ids, a judgment with</text>
-  <text x="362" y="384" fill="currentColor" fill-opacity="0.85" font-size="12">no confidence, near-duplicate claims</text>
-  <path d="M485 400 L485 417 L155 417 L155 430" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="60" y="126" width="292" height="66" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="72" y="136"/>
+  <text x="108" y="151" fill="currentColor" font-weight="600">fetch, then group</text>
+  <text x="72" y="170" fill="currentColor" fill-opacity="0.85">captions and article text, one record</text>
+  <text x="72" y="186" fill="currentColor" fill-opacity="0.85">per source; 400,000 characters a group</text>
 
-  <!-- row 4: studies -> fetch-doc -->
-  <rect x="20" y="434" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <use href="#pipe-sheet" x="32" y="446"/>
-  <text x="68" y="458" fill="#11171d" font-weight="600">find the documents</text>
-  <text x="68" y="474" fill="#11171d" font-size="12">brief: studies.md</text>
-  <text x="32" y="498" fill="#11171d" font-size="12">open studies, data and rulings that</text>
-  <text x="32" y="514" fill="#11171d" font-size="12">bear on the claims; judges nothing</text>
-  <path d="M290 482 L346 482" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
-  <rect x="350" y="434" width="270" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-  <use href="#pipe-term" x="362" y="448"/>
-  <text x="398" y="463" fill="currentColor" font-weight="600">fetch-doc</text>
-  <text x="362" y="498" fill="currentColor" fill-opacity="0.85" font-size="12">each document saved as plain text,</text>
-  <text x="362" y="514" fill="currentColor" fill-opacity="0.85" font-size="12">so a verdict can cite its lines</text>
-  <path d="M485 530 L485 547 L155 547 L155 560" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <!-- 2: extract, then dedupe and collide -->
+  <rect x="14" y="214" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <rect x="8" y="208" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="20" y="218"/>
+  <text x="56" y="230" fill="#11171d" font-weight="600">extract claims, one per group</text>
+  <text x="56" y="246" fill="#11171d">brief: extract.md</text>
+  <text x="20" y="266" fill="#11171d">4 to 12 claims a source, each with a</text>
+  <text x="20" y="282" fill="#11171d">quote; a new claim gets a guess</text>
 
-  <!-- row 5: sources -> record-sources, report -->
-  <rect x="26" y="570" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <rect x="20" y="564" width="270" height="96" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
-  <use href="#pipe-sheet" x="32" y="576"/>
-  <text x="68" y="588" fill="#11171d" font-weight="600">check claims against them</text>
-  <text x="68" y="604" fill="#11171d" font-size="12">brief: sources.md</text>
-  <text x="32" y="628" fill="#11171d" font-size="12">a verdict only where a passage bears</text>
-  <text x="32" y="644" fill="#11171d" font-size="12">on the claim as stated, citing lines</text>
-  <path d="M296 612 L346 612" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
-  <rect x="350" y="564" width="270" height="96" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
-  <use href="#pipe-term" x="362" y="578"/>
-  <text x="398" y="593" fill="currentColor" font-weight="600">record-sources, report</text>
-  <text x="362" y="628" fill="currentColor" fill-opacity="0.85" font-size="12">one verdict per claim per document;</text>
-  <text x="362" y="644" fill="currentColor" fill-opacity="0.85" font-size="12">decides each claim, scores each source</text>
-  <path d="M485 660 L485 696" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#pipe-fg)"/>
+  <rect x="60" y="304" width="292" height="66" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="72" y="314"/>
+  <text x="108" y="329" fill="currentColor" font-weight="600">dedupe, collide</text>
+  <text x="72" y="348" fill="currentColor" fill-opacity="0.85">exact repeats folded into one claim;</text>
+  <text x="72" y="364" fill="currentColor" fill-opacity="0.85">look-alike wordings flagged</text>
+
+  <!-- 3: merge, then merge-claims and record -->
+  <rect x="8" y="386" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="20" y="396"/>
+  <text x="56" y="408" fill="#11171d" font-weight="600">same claim, or not?</text>
+  <text x="56" y="424" fill="#11171d">brief: merge.md</text>
+  <text x="20" y="444" fill="#11171d">groups the wordings that mean one</text>
+  <text x="20" y="460" fill="#11171d">thing, lists the ones that differ</text>
+
+  <rect x="60" y="482" width="292" height="66" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="72" y="492"/>
+  <text x="108" y="507" fill="currentColor" font-weight="600">merge-claims, record</text>
+  <text x="72" y="526" fill="currentColor" fill-opacity="0.85">refuses unknown ids, a judgment with</text>
+  <text x="72" y="542" fill="currentColor" fill-opacity="0.85">no confidence, near-duplicate claims</text>
+
+  <!-- 4: studies, then fetch-doc -->
+  <rect x="8" y="564" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="20" y="574"/>
+  <text x="56" y="586" fill="#11171d" font-weight="600">find the documents</text>
+  <text x="56" y="602" fill="#11171d">brief: studies.md</text>
+  <text x="20" y="622" fill="#11171d">open studies, data and rulings that</text>
+  <text x="20" y="638" fill="#11171d">bear on the claims; judges nothing</text>
+
+  <rect x="60" y="660" width="292" height="66" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="72" y="670"/>
+  <text x="108" y="685" fill="currentColor" font-weight="600">fetch-doc</text>
+  <text x="72" y="704" fill="currentColor" fill-opacity="0.85">each document saved as plain text,</text>
+  <text x="72" y="720" fill="currentColor" fill-opacity="0.85">so a verdict can cite its lines</text>
+
+  <!-- 5: sources, then record-sources and report -->
+  <rect x="14" y="748" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <rect x="8" y="742" width="292" height="80" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <use href="#pipe-sheet" x="20" y="752"/>
+  <text x="56" y="764" fill="#11171d" font-weight="600">check claims against them</text>
+  <text x="56" y="780" fill="#11171d">brief: sources.md</text>
+  <text x="20" y="800" fill="#11171d">a verdict only where a passage bears</text>
+  <text x="20" y="816" fill="#11171d">on the claim as stated, citing lines</text>
+
+  <rect x="60" y="838" width="292" height="66" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+  <use href="#pipe-term" x="72" y="848"/>
+  <text x="108" y="863" fill="currentColor" font-weight="600">record-sources, report</text>
+  <text x="72" y="882" fill="currentColor" fill-opacity="0.85">one verdict per claim per document;</text>
+  <text x="72" y="898" fill="currentColor" fill-opacity="0.85">decides each claim, scores each source</text>
 
   <!-- gate -->
-  <rect x="350" y="700" width="270" height="80" rx="8" fill="none" stroke="#f0b35a" stroke-width="2"/>
-  <use href="#pipe-term" x="362" y="714"/>
-  <text x="398" y="729" fill="currentColor" font-weight="600">thin: enough evidence?</text>
-  <text x="362" y="752" fill="currentColor" fill-opacity="0.85" font-size="12">too few documents or decided claims:</text>
-  <text x="362" y="768" fill="currentColor" fill-opacity="0.85" font-size="12">another round, then the topic is parked</text>
+  <rect x="60" y="920" width="292" height="66" rx="8" fill="none" stroke="#f0b35a" stroke-width="2"/>
+  <use href="#pipe-term" x="72" y="930"/>
+  <text x="108" y="945" fill="currentColor" font-weight="600">thin: enough evidence?</text>
+  <text x="72" y="964" fill="currentColor" fill-opacity="0.85">too few documents or decided claims:</text>
+  <text x="72" y="980" fill="currentColor" fill-opacity="0.85">another round, then the topic is parked</text>
 
   <!-- the rule -->
-  <text x="20" y="722" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">every agent writes one typed file</text>
-  <text x="20" y="739" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">and runs nothing else; a script checks</text>
-  <text x="20" y="756" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">the file before anything is recorded</text>
+  <text x="8" y="1010" fill="currentColor" fill-opacity="0.85" font-style="italic">no agent touches the store; a script checks</text>
+  <text x="8" y="1027" fill="currentColor" fill-opacity="0.85" font-style="italic">each file an agent writes before anything</text>
+  <text x="8" y="1044" fill="currentColor" fill-opacity="0.85" font-style="italic">is recorded</text>
 </svg>
