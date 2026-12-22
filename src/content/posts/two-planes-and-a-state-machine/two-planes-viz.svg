@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="tpv-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
+    <marker id="tpv-pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006a90"/></marker>
+    <marker id="tpv-hi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f0b35a"/></marker>
+  </defs>
+
+  <!-- execution plane: a terminal window -->
+  <text x="20" y="24" fill="currentColor" font-weight="600">Execution plane</text>
+  <text x="20" y="41" fill="currentColor" fill-opacity="0.8" font-size="12">Claude Code: writes and judges</text>
+  <rect x="20" y="54" width="230" height="266" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="20" y1="80" x2="250" y2="80" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="38" cy="67" r="4" fill="currentColor" fill-opacity="0.5"/>
+  <circle cx="52" cy="67" r="4" fill="currentColor" fill-opacity="0.5"/>
+  <circle cx="66" cy="67" r="4" fill="currentColor" fill-opacity="0.5"/>
+  <text x="36" y="106" fill="currentColor" font-family="ui-monospace, monospace" font-size="12">&gt; /factory job-2e3a</text>
+  <text x="36" y="132" fill="currentColor" fill-opacity="0.8" font-size="12">subagents: spec writer,</text>
+  <text x="36" y="148" fill="currentColor" fill-opacity="0.8" font-size="12">builder, reviewers, approver</text>
+
+  <!-- the sheets they write -->
+  <g>
+    <rect x="36" y="170" width="58" height="72" rx="3" fill="#fafcfe" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="44" y1="186" x2="86" y2="186" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="44" y1="197" x2="80" y2="197" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="44" y1="208" x2="84" y2="208" stroke="#555f69" stroke-width="1.2"/>
+    <text x="65" y="232" fill="#11171d" text-anchor="middle" font-size="11">spec.md</text>
+
+    <rect x="106" y="170" width="58" height="72" rx="3" fill="#fafcfe" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="114" y1="186" x2="156" y2="186" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="114" y1="197" x2="150" y2="197" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="114" y1="208" x2="154" y2="208" stroke="#555f69" stroke-width="1.2"/>
+    <text x="135" y="232" fill="#11171d" text-anchor="middle" font-size="11">build.md</text>
+
+    <rect x="176" y="170" width="58" height="72" rx="3" fill="#fafcfe" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="184" y1="186" x2="226" y2="186" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="184" y1="197" x2="220" y2="197" stroke="#555f69" stroke-width="1.2"/>
+    <line x1="184" y1="208" x2="224" y2="208" stroke="#555f69" stroke-width="1.2"/>
+    <text x="205" y="232" fill="#11171d" text-anchor="middle" font-size="11">reviews</text>
+  </g>
+  <text x="36" y="272" fill="currentColor" fill-opacity="0.8" font-size="12">code and commits in the</text>
+  <text x="36" y="288" fill="currentColor" fill-opacity="0.8" font-size="12">job's own Git worktree</text>
+
+  <!-- the one crossing -->
+  <line x1="266" y1="112" x2="366" y2="112" stroke="#006a90" stroke-width="2" marker-end="url(#tpv-pr)"/>
+  <text x="316" y="102" fill="currentColor" text-anchor="middle" font-size="12" font-weight="600">orch &lt;command&gt;</text>
+  <line x1="374" y1="182" x2="270" y2="182" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#tpv-fg)"/>
+  <text x="320" y="172" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">exit 0: next step</text>
+  <line x1="374" y1="246" x2="270" y2="246" stroke="#f0b35a" stroke-width="2" marker-end="url(#tpv-hi)"/>
+  <text x="320" y="236" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">exit 1: refused</text>
+
+  <!-- control plane: a gate over a database -->
+  <text x="390" y="24" fill="currentColor" font-weight="600">Control plane</text>
+  <text x="390" y="41" fill="currentColor" fill-opacity="0.8" font-size="12">orch: decides and records</text>
+  <rect x="390" y="54" width="230" height="266" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <rect x="412" y="90" width="186" height="44" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="505" y="117" fill="#11171d" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12">transition(job, action)</text>
+  <text x="505" y="80" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">one-shot CLI: run, print, exit</text>
+
+  <line x1="505" y1="136" x2="505" y2="170" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#tpv-fg)"/>
+  <text x="515" y="158" fill="currentColor" fill-opacity="0.8" font-size="11">one transaction</text>
+
+  <!-- database cylinder -->
+  <path d="M445 190 V262 A60 14 0 0 0 565 262 V190" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <ellipse cx="505" cy="190" rx="60" ry="14" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="505" y="232" fill="#11171d" text-anchor="middle" font-weight="600">orch.sqlite</text>
+  <text x="505" y="250" fill="#11171d" text-anchor="middle" font-size="11">jobs, events, leases</text>
+  <text x="505" y="302" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">no daemon, no background work</text>
+</svg>
