@@ -245,6 +245,15 @@ Caveats the expert raised, left to the author:
 - **Builder comparison exclusions:** jobs from before draws were recorded, and 25 jobs that fell back from Fable to Opus.
 - **Security's 1.5% blends two eras** (7 of 170 before models were recorded, 3 of 503 on recorded Opus as of this pass).
 
+## Follow-up edits (2026-12-22, author's decisions)
+
+- **Tokens caveat resolved.** The post now says orch only began recording tokens per reviewer role on November 28, hours before the window closed (2026-11-28 17:45 UTC against a 23:14 UTC close, per the validation pass above).
+- **"One reviewer" caveat resolved.** The frontmatter description now says "one model that had asked for nothing in 111 reviews".
+- **Live December 21 figures softened in the post.** The closed-window figures, 133 / 48 / 6 and 68 of 68 are unchanged. The exact values stay in sections 5 and 7 above.
+  - Security's 658 of 668 (heading and table) is now "passes nearly every time"; the reviewer table keeps only the changes rate, dated December 21.
+  - Security's "5 real catches" is now "a handful of real catches".
+  - Builders' 87.7% and 87.4% over about 155 and 160 jobs is now "tied ... about seven jobs in eight, over more than 150 jobs each" (154 and 159 on December 21).
+
 ## Appended from the outline report (model versions)
 
 orch's records hold only aliases. Claude Code's own session transcripts for factory job worktrees (outside the repository) show `claude-sonnet-5-5` as the only Sonnet id and `claude-haiku-5-5` as the only Haiku id on any assistant message in the comparison window. That the ids ran in factory sessions in the window is verified; that the aliases mapped to them is inferred (no other id appears), and the transcripts do not tie a model id to a named review. Safe sentence: "the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time", never "review X was written by model Y".
