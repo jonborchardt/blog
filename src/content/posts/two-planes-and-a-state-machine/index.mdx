@@ -24,11 +24,11 @@ The control plane is `orch` itself: a TypeScript command-line program, one SQLit
 
 > The CLI is one-shot: open the store, do one operation, print, exit. No daemons, timers, or background work.
 
-So there's no server holding a job in memory and nothing to keep alive. Tickets, jobs, the event log, artifact records, reviews, verification runs and ownership leases are all rows in that one file. Nothing is written into the repository being worked on, and nothing synchronizes anywhere. The only runtime dependency is Drizzle over Node's built-in SQLite driver.
+So there's no server holding a job in memory and nothing to keep alive. Tickets, jobs, the event log, artifact records, reviews, verification runs and ownership leases all live in that one file. None of it is written into the repository being worked on, and nothing synchronizes anywhere. The only runtime dependency is Drizzle over Node's built-in SQLite driver.
 
-Three things do run for longer than one command, and all three are opt-in: a dashboard served on loopback, a recovery worker for network outages, and the controller (`orch start`) that works the queue. The controller is a foreground process that exists only while its command runs. It doesn't perform a stage either. It launches `claude -p "/factory <job>"`, waits for that process to exit, and reads the job's row to see what happened.
+Three things do run for longer than one command, and all three are opt-in: a dashboard served on loopback, a recovery worker for network outages, and the controller (`orch start`) that works the queue. The controller is a foreground process that exists only while its command runs. It doesn't do a stage's work either. For a stage that needs an agent it launches `claude -p "/factory <job>"`, waits for that process to exit, and reads the job's row to see what happened.
 
-Every change to a job goes through one function in the storage layer, and it does the same thing each time, inside one SQLite transaction: load the row, check the caller's token, run the decision, write the row with its revision bumped, append the events. A change and its events commit together or not at all, which is why the event log can be read as the job's history.
+Every move a job makes goes through one function in the storage layer, and it does the same thing each time, inside one SQLite transaction: load the row, check the caller's token, run the decision, write the row with its revision bumped, append the events. A change and its events commit together or not at all, which is why the event log can be read as the job's history.
 
 ## The execution plane is Claude Code, and it can only ask
 
@@ -36,7 +36,7 @@ The execution plane is a Claude Code session running a skill called `/factory`, 
 
 > You are the primary session of one factory job. You do not write the spec, code, or reviews yourself: you run `orch` to learn the next step, launch the named subagent for it, verify the artifact it produced, register it, and advance.
 
-Its first rule is "Only `orch` decides workflow state." The session doesn't keep the workflow in its head and work out what comes next. It runs `orch factory next` and gets a plan: the step, why, and the literal commands. Here's that plan as `orch` prints it for a job that has just been created:
+Its first rule is "Only `orch` decides workflow state." The session doesn't keep the workflow in its head and work out what comes next. It runs `orch factory next` and gets a plan: the step, why, and the literal commands. Here's the plan `orch` prints for a job that has just started and has no worktree yet, trimmed to the lines a session acts on:
 
 ```text
 Job:     job-d9d28de9
@@ -81,7 +81,7 @@ Each stage on the path completes only when its artifact is registered: `spec.md`
 
 <VizFigure
   name="The job state machine as a rail line"
-  summary="Eight stations run in order down one line: spec, build, simplify, review, approve, pr, ci, completed, each labeled with the artifact it needs before the job can leave. Two return tracks lead back to build: one from review when reviewers ask for changes, and one from approve, pr and ci for rework after a failed check, a moved base or a scope gap. Any live stage can escalate to a siding called needs-human, where the job is blocked until it is resumed to a named stage. The merge sits past the end of the line, outside the state machine."
+  summary="Eight stations run in order down one line: spec, build, simplify, review, approve, pr, ci, completed, each labeled with the artifact it needs before the job can leave. Two return tracks lead back to build: one from review when reviewers ask for changes, and one from approve, pr and ci for rework after a failed check, a moved base or a scope gap. Any live stage can escalate to a siding called needs-human, where the job is blocked until it is resumed to the stage it came from or to a named one. The merge sits past the end of the line, outside the state machine."
 >
   <StateMachineViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
@@ -94,11 +94,11 @@ A job moves by one of seven actions, and each is legal only in certain states:
 | `complete` | status is `running` and the stage's artifact is registered | the next stage, status `pending`                          |
 | `fail`     | status is `running`                                       | status `failed`                                           |
 | `escalate` | any stage but `needs-human`, on a job that isn't finished | stage `needs-human`, status `blocked`, origin remembered  |
-| `resume`   | stage is `needs-human`, or status is `interrupted` or `failed` | back to the origin or a named stage, status `pending` |
+| `resume`   | stage is `needs-human`, or status is `interrupted` or `failed` | from `needs-human`, the origin or a named stage; otherwise the same stage; status `pending` |
 | `rework`   | stage is `approve`, `pr` or `ci`                          | stage `build` (or `spec` for a spec gap), status `pending` |
 | `cancel`   | the job isn't finished                                    | status `cancelled`                                        |
 
-The loops are bounded in the job row, so a job can't circle forever. A review that asks for changes sends the job back to build, up to three rounds by default. A failed check sends it back from `ci`, up to two repairs. An approver who finds the code smaller than the spec gets one automatic rework. When a budget is spent, the same function moves the job to `needs-human` with the reason recorded, for example `max CI repair cycles reached`.
+The loops are bounded in the job row, so a job can't circle forever. A review that asks for changes sends the job back to build, up to three rounds by default. A failed check sends it back from `ci`, up to two repairs, also a default. An approver who finds the code smaller than the spec gets one automatic rework. When a budget is spent, the same function moves the job to `needs-human` with the reason recorded, for example `max CI repair cycles reached`.
 
 Two variants run through the same function. A repository can make GitHub the authority for its test suite, and then the job makes a first `pr` and `ci` pass before review and a second one to deliver. And an opt-in fast job for small tickets starts in build and goes `build`, `pr`, `ci`, `completed`.
 
@@ -139,7 +139,7 @@ Starting it, then completing it with no spec written:
 WorkflowError: Cannot complete job in stage=spec status=running: missing required artifact spec.md
 ```
 
-Both exit with code 1, and the row doesn't change. Exit codes are part of the contract: 1 for an illegal transition or a failed validation, 2 for a usage error, 3 for not found, 4 for ownership. A session reads the message, does the missing work, and asks again. The skill tells it to do exactly that: "When a command exits non-zero, read its message and fix the cause ... never work around it."
+Both exit with code 1, and the job doesn't move. Exit codes are part of the contract: 1 for an illegal transition or a failed validation, 2 for a usage error, 3 for not found, 4 for ownership. A session reads the message, does the missing work, and asks again. The skill tells it to do exactly that: "When a command exits non-zero, read its message and fix the cause ... never work around it."
 
 A refused completion also lands in the job's own event log, so a session can't later say the stage went through:
 
@@ -154,7 +154,7 @@ actor      demo
 
 ## Who may make each move
 
-Every mutation needs the job's token. A session claims a job and gets a token with a 30 minute lease that only its own successful commands renew; there's no daemon to renew it. If another session takes the job over, the token rotates, and the old owner's next command fails:
+Every mutation needs the job's token. A session claims a job and gets a token with a lease, 30 minutes by default, that only its own successful commands renew; there's no daemon to renew it. If another session takes the job over, the token rotates, and the old owner's next command fails:
 
 ```text
 OwnershipError: Stale or invalid token: job is now owned by session demo.
@@ -162,9 +162,9 @@ OwnershipError: Stale or invalid token: job is now owned by session demo.
 
 That one exits with code 4. So at most one session is driving a job, and the database enforces it.
 
-Within that, the callers sort out like this. The `/factory` session holding the token starts, completes, fails and escalates stages. In `ci` no agent is needed, so the controller reads GitHub's verdict itself. A person answers an escalation from the dashboard, which claims the job as a session named `dashboard`, runs the same `transition` call the CLI would, and releases it. Nobody gets a second rulebook: the dashboard button, the controller and a session I started by hand all meet the same function.
+Within that, the callers sort out like this. The `/factory` session holding the token starts, completes, fails, reworks and escalates stages. In `ci` no agent is needed, so the controller reads GitHub's verdict itself. A person answers an escalation from the dashboard, which claims the job as a session named `dashboard`, runs the same `transition` call the CLI would, and releases it. Nobody gets a second rulebook: the dashboard button, the controller and a session I started by hand all meet the same function.
 
-`transition` checks whether a move is legal, not who is typing. `needs-human` is where a job waits for a person: no automatic move leaves the stage, the skill's instruction at that step is to release the job, report and stop, and the controller passes the ticket over. Events record a `source` (`dashboard`, `cli`, `controller`, `recovery`), and the code's own comment on it is "Evidence only". Where a decision really is reserved for a person, a separate check holds it: accepting evidence a ticket asked me to look at is refused inside a factory session, and an unattended merge needs my opt-in for that repository. Which of these guarantees are enforced is the subject of [Enforced versus cooperative](/enforced-versus-cooperative/).
+`transition` checks whether a move is legal, not who is typing. `needs-human` is where a job waits for a person: no automatic move leaves the stage, the skill's instruction at that step is to release the job, report and stop, and the controller passes the ticket over. Some events record a `source` (`dashboard`, `cli`, `controller`, `recovery`), and the code's own comment on it is "Evidence only". Where a decision really is reserved for a person, a separate check holds it: accepting evidence a ticket asked me to look at is refused inside a factory session, and an unattended merge needs my opt-in for that repository. Which of these guarantees are enforced is the subject of [Enforced versus cooperative](/enforced-versus-cooperative/).
 
 ## Completed isn't merged
 
