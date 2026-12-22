@@ -489,3 +489,27 @@ Today: the same picture with one extra box, door → `deliveryGate` → `require
 Step 2 did not go away. It is still in the skill and still row 237 of the table, labelled "diagnostic".
 
 The refusal-by-kind table in section 6 is solid for the stated window (n = 78, 31 of 124 jobs) and can go straight into a bar chart. State the window and that it covers three commands only.
+
+## Validation pass on the finished draft (2026-12-21)
+
+Second expert pass, read-only, on the finished draft. The local checkout was still at `8e49be1`; the remote main was six commits ahead, with no change to any file the post quotes or links. Recounted in this pass: the job-7f1bb569 timeline and every `gate.refused` event (aggregates only). All quotes, the 24-row table, the code excerpt, the dates and the counts were confirmed.
+
+Corrected in the post:
+
+1. **Which checks joined the predicate after the fix.** The CI-head check (`6a607ee`, 2026-11-13) and `requireAuthorizedPolicy` (`930d450`, 2026-11-13) were already inside `requireDeliverable` before `98ee947`. Added afterwards: `requireFastScope` (`dfb5ec5`, 2026-11-23), the `preReview` flag (`6846392`, 2026-11-22) and the base-merge skip return (`6e9f0d0`, 2026-12-11). The draft had listed all three checks as later arrivals.
+2. **"The one place a path blocks"** is true of the 2026-11-22 workflow record but not of the code today: `requireFastScope` (`src/ops/gates.ts:222-262`) refuses a fast job by path at build completion and at every delivery. The claim is now scoped to jobs that go through review. The same scope applies to the table row "labelled for review, never blocked".
+3. **The window is ten calendar dates** (2026-12-08 through 2026-12-17), about 9.5 elapsed days, not nine.
+4. **3 of 28 came from two validation scenarios** (A01 and A05), so "runs", not "an early run".
+5. **Figure, before panel.** Decision 039 already said "`pr complete` also requires the approval"; what was missing at the two completion doors was the binding of that approval to HEAD. The labels now say "approval not tied to HEAD". The four-door state is the one investigated on 14 Nov (the `ci` stage and `requireDeliverable` both arrived after decision 039 was written), so the panel is dated 14 Nov.
+
+Caveats recorded, not changed in the post:
+
+- "Using agents" and the stated goal of the hardening pass are not in the repository; the record says only "hardening investigation". They are the author's first-hand account.
+- The six "review file not found" refusals are consistent with a reviewer replying instead of writing the file, but a wrong path yields the same message.
+- Uncovered by `gate.refused`, besides push and PR creation: `orch gh ci` (the ci-completion door), `artifact resync`, merge refusals and exit-4 ownership refusals. Pr-stage completion is covered.
+- Ticket 0488's second refusal follows from the first: the refused `artifact add` left the earlier `build.md` registered, so completion saw stale evidence.
+- Since 2026-12-16 (`preReviewChecks`) the pre-review pass waits only for a named fast check; the full suite gates the merge.
+- A factory session is recognized by `ORCH_JOB` or by being the session that holds the job.
+- With no upper bound the count was 81 refusals on 33 of 134 jobs at the time of this pass. Keep the dated window in every mention.
+
+Cross-post: no fact is told two ways across the series. The sibling posts that mention the pre-review pass add that it has since narrowed to a fast check; this post does not.
