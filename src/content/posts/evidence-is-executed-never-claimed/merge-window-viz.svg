@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the window the base can move in -->
+  <rect x="68" y="196" width="556" height="118" rx="8" fill="#f0b35a" fill-opacity="0.16" stroke="#f0b35a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="612" y="216" fill="currentColor" text-anchor="end" font-size="12" font-weight="600">the base branch can still move in here</text>
+
+  <!-- spine -->
+  <line x1="40" y1="40" x2="40" y2="488" stroke="#006a90" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- stations -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <circle cx="40" cy="40" r="12"/>
+    <circle cx="40" cy="104" r="12"/>
+    <circle cx="40" cy="168" r="12"/>
+    <circle cx="40" cy="244" r="12"/>
+    <circle cx="40" cy="296" r="12"/>
+    <circle cx="40" cy="360" r="12"/>
+    <circle cx="40" cy="424" r="12"/>
+    <circle cx="40" cy="488" r="12"/>
+  </g>
+  <g fill="#11171d" text-anchor="middle" font-size="12" font-weight="600">
+    <text x="40" y="44">1</text>
+    <text x="40" y="108">2</text>
+    <text x="40" y="172">3</text>
+    <text x="40" y="248">4</text>
+    <text x="40" y="300">5</text>
+    <text x="40" y="364">6</text>
+    <text x="40" y="428">7</text>
+    <text x="40" y="492">8</text>
+  </g>
+
+  <!-- labels -->
+  <g fill="currentColor" font-weight="600">
+    <text x="80" y="38">GitHub's required checks pass on head H</text>
+    <text x="80" y="102">orch reads the PR</text>
+    <text x="80" y="166">orch reads GitHub's compare of the base and H</text>
+    <text x="80" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">gh pr merge --merge --match-head-commit H</text>
+    <text x="80" y="294">GitHub creates merge commit M</text>
+    <text x="80" y="358">orch reads the PR again</text>
+    <text x="80" y="422">orch compares the tree of H with the tree of M</text>
+    <text x="80" y="486">orch reads the base branch's rules and labels the merge</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.85" font-size="12">
+    <text x="80" y="55">the tree of H is what was checked</text>
+    <text x="80" y="119">the head must still be H, or the merge stops: head-changed</text>
+    <text x="80" y="183">H must contain the base's tip, or CI runs again: base-moved</text>
+    <text x="80" y="259">GitHub refuses if the head isn't H; nothing here pins the base</text>
+    <text x="80" y="375">the merge counts only if GitHub says MERGED</text>
+    <text x="80" y="439">equal: verified. Not equal: unverified, and the ticket stays open</text>
+    <text x="80" y="503">prevented: an up-to-date rule on the base would have refused a moved base</text>
+    <text x="80" y="520">detected: no such rule, so step 7 was the only check</text>
+  </g>
+</svg>

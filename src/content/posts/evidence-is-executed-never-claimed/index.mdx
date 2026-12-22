@@ -1,0 +1,245 @@
+---
+title: Evidence is executed, never claimed
+description: "How orch replaces an agent's 'tests passed' with runs it executed itself, a red-then-green record for bug fixes, and a tree comparison after the merge."
+publishedAt: 2026-12-22
+series: orch
+seriesOrder: 4
+tags: [ai-assisted-coding, developer-tools, code-quality]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: Two test logs from one command standing on a branch line, the left marked with nine failures at the base commit, the right all passing at HEAD
+draft: true
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import RunCommitViz from "./run-commit-viz.svg";
+import RedGreenViz from "./red-green-viz.svg";
+import MergeWindowViz from "./merge-window-viz.svg";
+
+"All tests pass" is the most common sentence in an agent-written pull request, and it's only a sentence. It doesn't tell you the tests ran, which commit they ran on, who chose them, or whether they'd have passed without the change.
+
+[orch](https://github.com/jonborchardt/orch) is the command-line program I use to take a ticket through spec, build, review, CI and merge with Claude Code sessions doing the writing ([the first post](/give-claude-code-a-backlog/) walks one ticket through it). Its own `CLAUDE.md` has a line for that sentence: "Evidence is Git-bound and executed, never claimed." In practice that means four kinds of evidence, and an agent can't author any of them: a run orch executed itself on a clean commit, GitHub's verdict for that exact commit, a red-then-green record for a bug fix, and a comparison of the merged tree with the tree that was checked.
+
+## A pasted section used to be the only record
+
+Until the morning of 2026-11-13, the builder agent's instructions told it to run the project's validation and write a `build.md` with a `Validation` heading: "Paste real command output tails as evidence; a reviewer will rerun them." So the proof that tests ran was text typed by the session that wanted them to have passed, and it was checked only if a reviewing session reran them.
+
+The commit that ended that added `orch verify`, and the decision record with it opens like this:
+
+> `build.md` used to be the only record that tests ran. `orch verify` now runs the checks itself and records a run (`verification_runs`) with every expected check rowed as `pending` before the first one starts (`verification_checks`), so a crash leaves an obviously incomplete run.
+
+The builder still writes `build.md`. Nothing reads it as proof anymore.
+
+## The checks come from a commit the job didn't write
+
+What `orch verify` runs is a committed file, `factory.json`. This is orch's own as I write, whole:
+
+```json
+{
+  "verification": {
+    "authority": "ci",
+    "preReviewChecks": ["fast"],
+    "commands": [
+      { "id": "typecheck", "command": "npm", "args": ["run", "typecheck"], "required": true },
+      { "id": "lint", "command": "npm", "args": ["run", "lint"], "required": true },
+      { "id": "format", "command": "npm", "args": ["run", "format:check"], "required": true },
+      { "id": "build", "command": "npm", "args": ["run", "build"], "required": true }
+    ],
+    "regression": { "command": "npx", "args": ["vitest", "run"], "timeoutMs": 1800000 }
+  }
+}
+```
+
+A command is an executable name found on `PATH` and an array of arguments: no paths, no shell strings. The docs end the rule with "Nothing from job titles, descriptions, issues, or the dashboard is ever executed."
+
+orch doesn't read this file from the job's branch. It reads it from the merge base of the job's branch and the base branch, a commit that existed before the job started. A job that edits its own `factory.json` changes nothing: `orch verify` keeps running the old one, and the next gate refuses with a message of this shape:
+
+```text
+completing approve is refused: the worktree's factory.json changes the verification
+policy (added: ...; removed: ...; modified: ...). A human must accept it
+(dashboard: accept-policy) or the change must be reverted.
+```
+
+A repository with no policy at all doesn't get a free pass either. The decision record: "No policy means `configuration-required`, and the gates stay shut: inventing checks or passing by default would make the evidence worthless."
+
+The policy's first line says who the authority is, and that shapes everything below. `"authority": "ci"` means GitHub CI is the one full test run. So for orch's own repository, orch executes four fast checks itself (typecheck, lint, format, build) plus the regression pair further down, and the evidence that the test suite passed is GitHub's verdict on its required checks for the exact PR head. A repository on the default, `local`, puts its full checks in `commands` and orch runs all of them. (`preReviewChecks` names the GitHub check that reviewers wait for; the full suite still gates the merge. It arrived on 2026-12-16, after the run I'm about to show.)
+
+The policy fixes which commands run. It doesn't fix what `npm run lint` does, since that script lives on the job's branch. orch labels a change to those scripts for the reviewers and stops there; that boundary is the subject of [Enforced versus cooperative](/enforced-versus-cooperative/).
+
+## A run is evidence for one commit
+
+A passed run isn't a property of a job. It belongs to one commit, and every gate recomputes whether it still counts:
+
+```ts
+export function runInvalidReason(run: RunEvidence, now: Snapshot): string | null {
+  if (run.status === 'running') return 'the run did not finish';
+  if (run.status === 'interrupted') return 'the run was interrupted';
+  if (run.status === 'failed') return 'a required check failed';
+  if (run.completedAt === null) return 'the run has no completion time';
+  if (now.dirty.length > 0) return `the worktree has uncommitted changes (${now.dirty[0] ?? ''})`;
+  if (run.head !== now.head)
+    return `it ran at ${run.head.slice(0, 7)}, HEAD is ${now.head.slice(0, 7)}`;
+  if (run.tree !== now.tree) return 'the tree differs from the one verified';
+  if (run.configFingerprint !== now.configFingerprint) return 'the verification policy changed';
+  // A run is `passed` only when every check the policy of that fingerprint required passed.
+  return null;
+}
+```
+
+"Valid" is never stored. A new commit, an uncommitted file, or a different policy each turn a green run into nothing, and `orch verify` won't start on a dirty worktree in the first place: "verification covers committed snapshots only. Commit first."
+
+Ticket 0370, the one from the first post, shows what that costs. The builder committed `77b1b14`, and run 807 passed on it in 2 minutes 54 seconds. Then the simplify stage tidied one file, five lines added and seven removed, as commit `45797fc`. Run 807 was still true about `77b1b14` and said nothing about the new HEAD, so the job needed run 808: the same four checks, another 2 minutes 54 seconds, and a second six-minute regression pair.
+
+<VizFigure
+  name="Two verification runs in ticket 0370, one per commit"
+  summary="Run 807 and its red-and-green pair cover commit 77b1b14. A twelve-line simplify commit at 15:21 UTC moves HEAD to 45797fc, so run 808 and a second pair run on that commit before CI passes on it at 15:46 and it merges at 15:51."
+  data={{
+    caption: "Ticket 0370, 2026-12-05, times in UTC",
+    columns: ["Time", "Commit", "Event"],
+    rows: [
+      ["15:08 to 15:11", "77b1b14", "Verification run 807 passes"],
+      ["15:11 to 15:17", "77b1b14", "Regression pair, record 20: passed"],
+      ["15:21", "45797fc", "Simplify commit moves HEAD"],
+      ["15:21 to 15:24", "45797fc", "Verification run 808 passes"],
+      ["15:24 to 15:30", "45797fc", "Regression pair, record 21: passed"],
+      ["15:46", "45797fc", "GitHub's 7 required checks pass"],
+      ["15:51", "45797fc", "Merged"],
+    ],
+  }}
+>
+  <RunCommitViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+Twelve changed lines bought nine more minutes of machine time, on purpose. Artifacts are held to the same rule. When a builder's summary describes an older commit, the gate's message reads: "HEAD is 3d04703 but build.md describe c99efa4; the implementation changed since that evidence was collected. Record it again."
+
+There's one exemption, off by default: after a clean merge of the base branch that touched none of the job's files, a repository under `ci` authority can let CI on the merged head stand in for a local rerun.
+
+## A bug fix has to fail without the fix
+
+A passing test attached to a bug fix can pass for a bad reason: it may never touch the bug. So for a ticket typed `bug`, in a repository whose policy has a `regression` block, orch runs the tests twice. Ticket 0370 was a bug: orch's readiness grade was crediting a repository with tests its checks never ran. This is the first run, with the fix taken out:
+
+```text
+# orch verify: regression-red
+command: ["npx","vitest","run","tests/init.test.ts","tests/readiness.test.ts","tests/server-readiness.test.ts","web/src/App.test.tsx"]
+status: failed  exit: 1  signal: null  duration: 180165ms
+
+ ❯ tests/readiness.test.ts (12 tests | 5 failed) 1790ms
+ ❯ tests/server-readiness.test.ts (2 tests | 1 failed) 4517ms
+ ❯ tests/init.test.ts (31 tests | 2 failed) 127411ms
+ ❯ web/src/App.test.tsx (189 tests | 1 failed) 171208ms
+
+ Test Files  4 failed (4)
+      Tests  9 failed | 225 passed (234)
+   Start at  07:24:52
+
+AssertionError: expected 'grade     B (3/4)' to be 'grade     C (2/4)' // Object.is equality
+```
+
+And the second, three minutes later, at HEAD:
+
+```text
+# orch verify: regression-green
+command: ["npx","vitest","run","tests/init.test.ts","tests/readiness.test.ts","tests/server-readiness.test.ts","web/src/App.test.tsx"]
+status: passed  exit: 0  signal: null  duration: 175023ms
+
+ Test Files  4 passed (4)
+      Tests  234 passed (234)
+   Start at  07:27:52
+```
+
+The command line is the same in both, and no agent wrote it. orch takes the policy's `regression` command and appends the test files the job added or modified since the merge base, where "test file" is decided by path alone (anything under `tests/`, anything named `*.test.*`, and so on). The decision record: "No agent names them, so an agent cannot point the gate at a test that proves nothing."
+
+For the red side, orch puts every changed file that isn't a test back to its merge-base version in the job's worktree, removes files the job added, and leaves the tests at HEAD. The command has to exit non-zero. Then it restores HEAD, confirms the worktree is clean at the same commit, and runs the command again; this time it has to exit 0.
+
+<VizFigure
+  name="What the red run and the green run are built from, for tickets 0370 and 0474"
+  summary="In ticket 0370 the red tree keeps the four changed test files from HEAD and takes the changed source back to the merge base, so the same command fails there (9 of 234) and passes at HEAD. In ticket 0474 the bug and its fix both sit in a test file, which stays at HEAD on the red side, so red passes, the record is not-red, and green never runs."
+>
+  <RedGreenViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The gate's reading of red is coarse. Any non-zero exit at the base counts, and it shows in this very log: three of the nine failures are `TypeError`s, two of them `localTests is not a function`, because HEAD's test calls a function the base doesn't have yet. Those three show that the test needs the new code, not that it catches the bug. The `grade B` against `grade C` assertion is the real thing: old code, wrong answer. Telling the two kinds apart would take a parser per test runner, so that job is left to the reviewers, who get the red log. The docs say a red that's only an import failure "does not show the bug, so a reviewer should not accept it."
+
+At last count (2026-12-21) there were 93 regression records: 90 `passed`, 2 `not-red`, 1 `not-green`. In orch's own repository, 37 of 37 bug-fix jobs merged since the gate went on end on a `passed` record. That number is orch's repository only: the gate is opt-in per repository, a second repository has only just recorded its first, and two dozen bug fixes merged outside orch before any policy there asked for the pair. I also can't tell you how often the gate stopped a fix that had no test. There are zero `no-tests` records, which could be builders always writing the test or the gate doing its work unseen.
+
+## The only way past is a ticket's type, on the record
+
+The whole refusal rule is nine lines:
+
+```ts
+export function regressionReason(status: RegressionStatus | null): string | null {
+  const why = {
+    'not-red': 'the test passed at the base (not red)',
+    'not-green': 'the test failed at HEAD',
+    'no-tests': 'no test file changed',
+  } as const;
+  if (status === 'passed' || status === 'exempt') return null;
+  return `bug-fix regression: ${status === null ? 'no regression run for this head' : why[status]}`;
+}
+```
+
+`exempt` is a job whose every changed path is a Markdown file. There's no third way through, and the decision record says why: "**No waiver flag.** A flag would be one more way past a gate for an agent under pressure." A bug that can't have a failing test is a human's call, made by retyping the ticket as a chore, which lifts the gate and lands in the ticket's history.
+
+Ticket 0474 is that path taken. It was about a Windows CI shard whose setup hooks timed out under load, plus a teardown that threw a misleading second error. The fix went into `tests/run-fixture.ts`, and so did the defect. Since the red side keeps test files at HEAD, the fix was still there when orch ran red: two tests passed in nine seconds, the record said `not-red`, and a second attempt said it again (the lower half of the figure above). The builder session then stopped and explained itself:
+
+> The bug-regression gate cannot go red for this ticket: the defect (afterAll reading an unset beta) and its fix are both in tests/run-fixture.ts, a test-kind file the gate keeps at HEAD when it builds the base tree, so the new test passes there [...] The hook-timeout half is load-dependent and has no deterministic red either.
+
+Fourteen minutes later the ticket's type changed from `bug` to `chore`. The job was resumed from the dashboard with the recorded choice "After `orch ticket edit 0474 --type chore`: continue with the committed fix", and it merged under two hours later with no regression record, which is what its history says. A follow-up decision record spells out what such a ticket proves: it "passed the repository's verification policy at the verified commit, and nothing more".
+
+Rerunning a flaky test until it happens to fail isn't accepted as red either. One soft spot is written down next to the rule: nothing in code stops an agent from running that `ticket edit` command. Agents are told not to, and the escalation above is what following the instruction looks like.
+
+## A job can't merge a change to its own judge
+
+Under `ci` authority the test verdict comes from GitHub, and GitHub runs the workflow file as it exists on the PR branch. The decision record on what that allows:
+
+> GitHub runs the workflow as it exists on the PR branch, so a job can change the very checks that judge it: drop the test step, mark a job `continue-on-error`, or skip a path, and the verdict that completes the job and allows the merge comes back green. [...] Requiring a human click for exactly these files keeps the judge out of the defendant's hands without blocking any other change.
+
+So a PR that touches `.github/workflows/` is never merged by orch unattended, in any repository. The file list comes from GitHub's API for that PR, never from the local clone, and it fails closed: if the call fails, or the list's length doesn't match GitHub's own count of changed files, the answer is "changed". Five jobs have stopped this way so far, each with the same message: "only a human merges it (Merge on the dashboard)".
+
+The rule stops the merge. It doesn't stop the edited workflow from running once on the branch before anyone has looked, and it covers workflow files only; package scripts and test configuration are labeled for reviewers. [The factory that builds itself](/the-factory-that-builds-itself/) picks this up for the case where the repository being changed is orch.
+
+## The merge pins the head, then orch compares trees
+
+By merge time there's a commit that GitHub's required checks passed on. orch merges exactly that commit:
+
+```sh
+gh pr merge <url> --merge --match-head-commit <ciHead>
+```
+
+No `--admin`, no `--auto`, no squash. GitHub refuses the command if the PR's head is anything else. What the flag can't do is pin the base branch, and the decision record is plain about it:
+
+> `--match-head-commit` pins only the head, so the base can move between the compare and the merge, and GitHub then merges a tree no check ran on. orch cannot close that window without a queue, lock, or polling, which are out of bounds; it can prove after the fact whether the merged tree is the checked one, and say which protection applied, claiming no more than it read.
+
+<VizFigure
+  name="The reads orch makes around a merge, and the window it cannot close"
+  summary="orch checks that the PR head is the verified head and that it contains the base branch's tip, then merges with the head pinned. Between that last read and GitHub creating the merge commit the base can still move. Afterwards orch compares the verified head's tree with the merge commit's tree and labels the merge prevented or detected."
+>
+  <MergeWindowViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+If the base didn't move, merging the head into it produces exactly the head's tree, so one hash comparison settles it. The end of ticket 0370's receipt:
+
+```text
+- Verified head: `45797fc953c429e251bcfd29e55650ff32a7cbd8`, tree `3d219775dceb37fdddd50d01ee49452a5be60f62`
+- Merge commit: `6df4b2557783e3bbd0365d5b0d8fb6a9083f48e5`, base `33bf2b23570ae89509854159c7bb2da794456124`, tree `3d219775dceb37fdddd50d01ee49452a5be60f62`
+- Trees match: yes
+
+Assurance prevented: the base branch required an up-to-date head, so the merged tree was the checked one.
+```
+
+A receipt can end in one of three sentences. `prevented` means GitHub's own "require branches to be up to date" rule was on the base, so GitHub would have refused a merge onto a moved base. `detected` means nothing prevented it and the comparison afterwards is the only check. The third is "Assurance not recorded: this merge was recorded before orch compared trees." A mismatch isn't repaired: the merge is recorded as unverified, the ticket stays open, and the message tells me to run the base's checks on the merge commit or revert it.
+
+At last count, 208 of 208 merges that orch made and compared had a merged tree equal to the verified one: 168 `prevented` and 40 `detected`. That's every compared merge, not every merge. Another 224 were recorded before the comparison existed on 2026-12-01, and their receipts say so. And the comparison has never found a mismatch on a merge orch made, so I know it agrees when things are fine and I haven't yet seen it object.
+
+## What "tests pass" can hide, and what answers each
+
+| "Tests pass" is false because             | What orch accepts instead                                                                                             | What that still doesn't cover                                                                       |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| nobody ran them                           | checks orch executed and recorded itself; under `ci`, GitHub's required checks for the PR head                        | what the job's own scripts do; whether CI's required checks run the full suite                      |
+| they ran on a different commit            | validity recomputed at every gate from HEAD, tree, uncommitted files and policy; the merge pinned to the verified head | the opt-in exemption after a clean base merge                                                       |
+| they ran under rules the job rewrote      | the policy from the merge base, changed only by a person's accept; workflow changes merged only by a person           | package scripts and test configuration (labeled, not blocked); an edited workflow still runs once   |
+| they'd have passed without the fix        | red on the base, green at HEAD, on tests orch picks                                                                   | tickets not typed `bug`; repositories without the block; a red that's only a load error             |
+| what merged isn't what was tested         | base-contains-tip read before the merge, tree comparison after, and the receipt says which protection applied         | the window itself (GitHub's rule closes it, orch doesn't); merges from before the comparison existed |
+
+You don't need orch to use the left column. If an agent opens pull requests for you, ask of your own setup who ran the checks, on which commit, under whose rules, and what tree actually landed. The row I'd add first is the fourth. Checking out the old source under the new tests and requiring a failure took orch about six minutes on this ticket, and it's the only check here that asks whether the test knows about the bug at all.
