@@ -1,0 +1,127 @@
+---
+title: A reviewer that never objects
+description: orch draws each reviewer's model from a hash and records every verdict. That record showed me one reviewer that had asked for nothing in 111 reviews.
+publishedAt: 2026-12-22
+series: orch
+seriesOrder: 8
+tags: [ai-assisted-coding, developer-tools, code-quality]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: Two rows of reviewed pages. Every page in the top row carries the same check mark, while a few in the bottom row are flagged in amber and sent back
+draft: true
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import VerdictDots from "./verdict-dots.svg";
+import FindingsBar from "./findings-bar.svg";
+
+[orch](https://github.com/jonborchardt/orch) is the program I use to take tickets to verified merges with Claude Code; [the first post](/give-claude-code-a-backlog/) follows one ticket through it. Before a change can merge, up to six reviewer agents read it, and each returns one of two verdicts: `pass` or `changes`. orch records every verdict with the reviewer's role and model. That record tells me about the code, and it also tells me about the reviewers. Twice it has shown me one that wasn't asking for anything.
+
+## Code draws each reviewer's model from a hash
+
+Each role has a pool of models in my configuration. When a job is created, orch picks one model per role from its pool:
+
+```ts
+export function drawModel(jobId: string, role: string, pool: readonly Model[]): Model {
+  const n = createHash("sha256").update(`${jobId}:${role}`).digest().readUInt32BE(0);
+  const m = pool[n % pool.length];
+  if (m === undefined) throw new ValidationError(`Empty model pool for ${role}`);
+  return m;
+}
+```
+
+The same job and role give the same answer on every call, with no seed to store. The role is part of the hash, so within one job the UX reviewer can land on one model and the accessibility reviewer on another. The draw is written into the job's record once, when the job is created, and a later edit to a pool doesn't touch a running job. The decision record says why this is code and not a choice:
+
+> A uniform draw spreads each model over the same mix of tickets, so later comparisons are not biased by who chose which model for which job. The draw is in TypeScript, never in skill prose or an agent's judgement, so it cannot be steered and the evidence is not a claim.
+
+That's all orch does with the pools: "orch never removes, reweights, or adapts a pool; it only draws and records." Pruning is my job.
+
+## Sonnet asked for changes in 3 of 151 reviews, Haiku in 29 of 162
+
+For two and a half days in late November (2026-11-26 10:06 to 2026-11-28 23:14 UTC), the pools for four reviewer roles (code quality, UI design, UX and accessibility) held the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time. In that window Sonnet asked for changes in 3 of 151 reviews (2.0%) and Haiku in 29 of 162 (17.9%).
+
+<Figure caption="One dot is one review with a verdict, 2026-11-26 10:06 to 2026-11-28 23:14 UTC. A filled dot means the reviewer asked for changes, not that it was right. Filled dots are grouped at the left; the order isn't chronological.">
+  <VizFigure
+    name="Reviewer verdicts by role and model in the comparison window"
+    summary="Sonnet asked for changes in 3 of 151 reviews, all three in accessibility, and in none of its 111 reviews for code quality, UI design and UX. Haiku asked for changes in 29 of 162 reviews, spread over all four roles."
+    data={{
+      caption: "Reviews with a changes verdict, of all reviews with a verdict, by role and model alias, 2026-11-26 10:06 to 2026-11-28 23:14 UTC",
+      columns: ["Role", "Sonnet changes", "Sonnet reviews", "Haiku changes", "Haiku reviews"],
+      rows: [
+        ["code quality", 0, 42, 6, 58],
+        ["UI design", 0, 37, 4, 34],
+        ["UX", 0, 32, 11, 39],
+        ["accessibility", 3, 40, 8, 31],
+        ["all four roles", 3, 151, 29, 162],
+      ],
+    }}
+  >
+    <VerdictDots class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+All three of Sonnet's objections were accessibility findings. In code quality, UI design and UX it reviewed 111 changes and asked for nothing, while Haiku, put on the same mix of work by a hash, asked for changes about one time in six.
+
+Reviews cluster inside jobs, so the safer cut is per job: Sonnet objected in 3 of the 55 jobs it reviewed, Haiku in 21 of 54. Those sets overlap, because 37 jobs drew both models for different roles. The direction was the same in orch's own repository (2 of 65 against 14 of 85) and in a second repository (1 of 86 against 15 of 77).
+
+On November 28 I took `sonnet` out of all four pools.
+
+## Most of Haiku's objections ended in a fix the reviewer accepted
+
+A rate can't tell diligence from noise. A second record helps: every blocking finding names the reviewers who raised it, and the builder's next report has to answer it `fixed` or `declined`. Over the whole record to December 21, not just the window, Haiku's findings in those four roles came out like this:
+
+<VizFigure
+  name="Outcomes of blocking findings raised by Haiku reviewers"
+  summary="Of 187 answered findings, 133 were fixed and then passed by the same reviewer, 48 were fixed but the reviewer asked for changes again, and 6 were false alarms."
+  data={{
+    caption: "Blocking findings credited to Haiku in the code quality, UI design, UX and accessibility roles, whole record as of December 21, 2026",
+    columns: ["Outcome", "Findings"],
+    rows: [
+      ["Real catch: fixed, and the same reviewer passed the next round", 133],
+      ["Fixed, and the same reviewer asked for changes again", 48],
+      ["False alarm: 5 declined and approved anyway, 1 never answered", 6],
+    ],
+  }}
+>
+  <FindingsBar class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+"Real catch" is orch's term, and it means less than it sounds like: the builder changed the code and the reviewer then passed. A builder that obligingly fixes a nitpick scores as a catch. Nothing here measures whether a user would ever have met the defect.
+
+## The web platform reviewer passed 68 of 68, and I deleted it
+
+The first reviewer I caught this way came earlier, before the draw existed. For eleven days in November orch had a fourth UI reviewer, web platform, which owned caching, network behavior, browser compatibility and rendering performance. The decision record that removed it starts with the count: "In 65 recorded runs the web-platform reviewer returned PASS every time." Jobs already in flight took it to 68 of 68. The record's second reason is that those concerns matter little "for a dashboard served on loopback only, so it cost a reviewer run per UI round for no findings."
+
+The one check worth keeping, flagging a big jump in bundle size or a misused browser API, moved to the UI design reviewer. This was a call about a dashboard only I can reach. On a public site that reviewer might earn its run.
+
+## Security passes 658 of 668 and stays
+
+Here's every reviewer's whole record as of December 21:
+
+| Reviewer      | Pass | Changes | Changes rate |
+| ------------- | ---- | ------- | ------------ |
+| security      | 658  | 10      | 1.5%         |
+| correctness   | 652  | 16      | 2.4%         |
+| code quality  | 607  | 61      | 9.1%         |
+| UI design     | 303  | 39      | 11.4%        |
+| accessibility | 284  | 58      | 17.0%        |
+| UX            | 278  | 64      | 18.7%        |
+| web platform  | 68   | 0       | 0%           |
+
+Security's rate is lower than the Sonnet rate above, and I'm keeping it. A zero by itself wasn't the case against web platform either: on the same 68 rounds, code quality and correctness also objected zero times, and both are still here.
+
+What decided it was the zero plus what the reviewer owned. Browser caching doesn't matter on loopback. Secrets, injection and authorization matter a lot in a program that merges while I'm asleep. When security has objected, it has held up: 5 real catches and no false alarms. What I can't do is check it the way I checked Sonnet, because its pool has one model, so no second reviewer has been drawn onto the same work.
+
+## What this can't show
+
+This is an objection rate under one set of prompts, not a ranking of models. Both aliases ran the same agent definitions, and different prompts could move either number. Cost wasn't measured, since orch doesn't record tokens per review. The window is two and a half days of one person's tickets in two repositories, and it can't be extended, because I ended it. `sonnet` is still in my pools for two other roles.
+
+The same draw also runs for builders, and there it has found nothing to act on: as of December 21, Opus and Fable passed their first verification run on 87.7% and 87.4% of their jobs, about 155 jobs each.
+
+## Keep score on the reviewers too
+
+If you run LLM reviewers, the cheap parts are worth copying. Record every verdict with who gave it. Let code assign reviewers to work, so you can compare them later without having chosen who saw what. Then read the pass rates as a column about the reviewers. A reviewer at zero is a question: answer it with what that reviewer owns, and with what a different reviewer says about the same work.
+
+That's where this series ends, and it's the same habit as every post before it: don't take an agent's word for something code can record. Reviewers are agents too. If you want to see the rest of the machine, [start with one ticket](/give-claude-code-a-backlog/).
