@@ -1,6 +1,6 @@
 ---
 title: A reviewer that never objects
-description: orch draws each reviewer's model from a hash and records every verdict. That record showed me one reviewer that had asked for nothing in 111 reviews.
+description: orch draws each reviewer's model from a hash and records every verdict. That record showed me one model that had asked for nothing in 111 reviews.
 publishedAt: 2026-12-22
 series: orch
 seriesOrder: 8
@@ -96,29 +96,29 @@ The first reviewer I caught this way came earlier, before the draw existed. For 
 
 The one check worth keeping, flagging a big jump in bundle size or a misused browser API, moved to the UI design reviewer. This was a call about a dashboard only I can reach. On a public site that reviewer might earn its run.
 
-## Security passes 658 of 668 and stays
+## Security passes nearly every time and stays
 
-Here's every reviewer's whole record as of December 21:
+Here's how often each reviewer has asked for changes, over its whole record as of December 21:
 
-| Reviewer      | Pass | Changes | Changes rate |
-| ------------- | ---- | ------- | ------------ |
-| security      | 658  | 10      | 1.5%         |
-| correctness   | 652  | 16      | 2.4%         |
-| code quality  | 607  | 61      | 9.1%         |
-| UI design     | 303  | 39      | 11.4%        |
-| accessibility | 284  | 58      | 17.0%        |
-| UX            | 278  | 64      | 18.7%        |
-| web platform  | 68   | 0       | 0%           |
+| Reviewer      | Changes rate |
+| ------------- | ------------ |
+| security      | 1.5%         |
+| correctness   | 2.4%         |
+| code quality  | 9.1%         |
+| UI design     | 11.4%        |
+| accessibility | 17.0%        |
+| UX            | 18.7%        |
+| web platform  | 0%           |
 
-Security's rate is lower than the Sonnet rate above, and I'm keeping it. A zero by itself wasn't the case against web platform either: on the same 68 rounds, code quality and correctness also objected zero times, and both are still here.
+Security passes nearly every change it reads. Its rate is lower than the Sonnet rate above, and I'm keeping it. A zero by itself wasn't the case against web platform either: on the same 68 rounds, code quality and correctness also objected zero times, and both are still here.
 
-What decided it was the zero plus what the reviewer owned. Browser caching doesn't matter on loopback. Secrets, injection and authorization matter a lot in a program that merges while I'm asleep. When security has objected, it has held up: 5 real catches and no false alarms. What I can't do is check it the way I checked Sonnet, because its pool has one model, so no second reviewer has been drawn onto the same work.
+What decided it was the zero plus what the reviewer owned. Browser caching doesn't matter on loopback. Secrets, injection and authorization matter a lot in a program that merges while I'm asleep. When security has objected, it has held up: a handful of real catches and no false alarms. What I can't do is check it the way I checked Sonnet, because its pool has one model, so no second reviewer has been drawn onto the same work.
 
 ## What this can't show
 
-This is an objection rate under one set of prompts, not a ranking of models. Both aliases ran the same agent definitions, and different prompts could move either number. Cost wasn't measured, since orch doesn't record tokens per review. The window is two and a half days of one person's tickets in two repositories, and it can't be extended, because I ended it. `sonnet` is still in my pools for two other roles.
+This is an objection rate under one set of prompts, not a ranking of models. Both aliases ran the same agent definitions, and different prompts could move either number. Cost wasn't measured: orch only began recording tokens per reviewer role on November 28, hours before the window closed. The window is two and a half days of one person's tickets in two repositories, and it can't be extended, because I ended it. `sonnet` is still in my pools for two other roles.
 
-The same draw also runs for builders, and there it has found nothing to act on: as of December 21, Opus and Fable passed their first verification run on 87.7% and 87.4% of their jobs, about 155 and 160 jobs.
+The same draw also runs for builders, and there it has found nothing to act on: Opus and Fable are tied, each passing its first verification run on about seven jobs in eight, over more than 150 jobs each.
 
 ## Keep score on the reviewers too
 
