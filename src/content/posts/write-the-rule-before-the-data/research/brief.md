@@ -500,3 +500,46 @@ Suggested exact sentence: "The rule was committed on the evening of December 2. 
 - `docs\parallel-children-report.md` (hand-applied minimum-sample table)
 - `docs\metrics.md`
 - `src\ops\metrics.ts`, `src\cli\metrics.ts`, `src\ops\load.ts`, `src\core\model-notes.ts`
+
+## Validation pass, 2026-12-21 (review)
+
+Read-only pass on the finished draft at the same HEAD (`8e49be1`), with `orch metrics` re-run late on 2026-12-21. Every verbatim quote, the timeline dates, the lock figures, the overlap table and the terminology were confirmed. Corrections applied to the post:
+
+1. **"blame inference" quote.** "the last commit to touch lines a bug fix changed, not proof that the job introduced the defect" is in `docs/metrics.md` ("Corrective tickets"), not in the overlap report, which says only "the corrective rate is blame inference". The post now attributes it to the metrics reference.
+2. **"an association over these sample sizes, not a cause".** In the lock report that sentence follows the comparison of runs beside another live Claude child (31 of 102 against 5 of 74), not the CPU-busy buckets. The report's reading of CPU load is in "Inference": "Load goes with failure in one repository and one check". The post now quotes that.
+3. **Fit criteria.** The record says "without disproportionately weakening the others"; the post had dropped "disproportionately".
+4. **"Jobs where a person stepped in" (2 of 27 to 4 of 26).** The report's measure is unattended completion (25 of 27 to 22 of 26); the four setting-2 jobs include controller stops, not only a person's action. Relabeled "jobs not finished unattended" in prose, table and figure.
+5. **"Four of the things counted against the gain".** Jobs with a blocking review finding is not one of the rule's seven; the report computed it and named it in the verdict as a quality measure. Three of the seven are named as worse (corrective rate, unattended completion, verification failure rate, where failed and flaky count as one). The post now says the report names four measures as worse, three from the rule's list. The figure's panel title changed from "Counted against it" to "Named as worse".
+6. **Lock sample.** The four days and six hours is the instrumented period and 177 runs carry a wait; 244 is every run of the jobs in the cohort. Reworded to "177 of 244 verification runs recorded their wait".
+7. **"Two weeks older".** The lock (11-16) is 13 days older than the first load figure (11-29).
+8. **"Every verification run records" load.** Not quite every run carries one (666 of 673 among jobs finished since December 1). Reworded.
+9. **"It replaces it".** The 12-10 record replaces the first rule "for this comparison" only; the 12-02 rule and the 12-05 verdict stand for CI overlap. The post now says "for this comparison".
+10. **"The record ends with a section".** "What would reopen this" is the last heading, but a dated note follows it. Now "has a section".
+11. **`maxJobsInFlight` at 2 means one session at a time** only in the 12-03 mode (while `maxChildren` stays at its default of 1). The post now says "this mode".
+
+Live figures re-read late on 2026-12-21 (both repositories ran verification that day, so the morning reading in section 2 is superseded; the post and the load figure use these):
+
+```text
+Build split (391 of 710 build visits): agent 225.8h, verification 40.4h, waiting for verification 7.3h
+Verification wait: median 0.0s, P90 1.5m (739 of 1302)
+Failure by load (741 of 1311 runs with a load): <0.5 62 of 637 (9.7%), 0.5-0.8 8 of 49 (16.3%), >=0.8 19 of 55 (34.5%)
+  other-repo 1: n/a
+  other-repo 2: 12 of 12 runs; failed 3 of 12, changed number 6 of 12, flaky 3 of 12 covered runs
+  other-repo 3: n/a
+  other-repo 4: n/a
+```
+
+- Lock wait share: 7.3 h of 273.5 h = 2.7% (was 2.6%).
+- orch: 27 of 490 (5.5%), 2 of 34 (5.9%), 7 of 33 (21.2%).
+- Second repository: 30 of 119 (25.2%), 4 of 9 (44.4%), 12 of 21 (57.1%). Its busy bucket is 21 runs, still under the 30 the lock decision asks for. Section 5's note that it had not run since 2026-12-01 no longer holds.
+- The `other-repo 2` group is 12 verification runs and 5 jobs (4 tickets), still under 20, so "nothing is judged" holds.
+
+Caveats the expert named that the post does not carry (left for the author):
+
+- Two of the rule's seven cost rows moved slightly the wrong way without being named in the verdict: repeat visits 54 to 58 (2.00 to 2.23 per job) and discarded work 0 to 1 job.
+- The 12-10 record also says the interventions were not concurrency causes, the 3 correctives are on two jobs with no overlap event, and the 3 failed setting-2 runs were all `passed-on-rerun`. Those 3 failed runs are the same runs as the 3 flagged flaky, so the scoreboard's two verification rows show the same three runs twice.
+- The lock's P90 reopening line was scoped to the all-repositories row 78 minutes after the report, when orch's own row already read 5.06 minutes; the report says so.
+- The "Meeting them reopens the question" list is about a second Claude child, and since 12-10 its conditions no longer gate that design.
+- orch has run with more than one child since 12-12, so later setting-2 figures are not a clean continuation of the CI-overlap experiment.
+- The "Minimum sample" quote stops one sentence early: "Both are this record's figures, and the design ticket (0458) may revise them, with its reason, before a result is judged." A 12-12 note says they were not revised.
+- Every "as of December 21" number moves with each verification run; re-read at publish.
