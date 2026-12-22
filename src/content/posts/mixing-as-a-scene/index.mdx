@@ -110,12 +110,13 @@ its own amount of it.
   <OrbitsViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
-The `ir` is a generated impulse response, not a recording. A small script builds a shoebox room from
-its dimensions and absorption, places the mirror-image reflections as taps, then appends a seeded
-noise tail that darkens as it decays. Three ship with the repo: a small room with an 8 ms silent
-head, a plate with 15 ms, and a hall with 30 ms and a 3.2 second decay. The silent head is the
-pre-delay, and it is baked into the file because the engine has no pre-delay control of its own; a
-song can shorten it by starting the impulse partway in.
+The `ir` is a recorded impulse response. When I first wrote this the rooms were generated: a shoebox
+model with a noise tail. Since October 2026 they're recordings from the OpenAIR library at the
+University of York. Eight ship with the repo, from a 1.5 second studio room to a 4 second minster,
+and `hall` is a real concert hall with a 3.5 second tail. The importer cuts the direct sound and
+puts a short silent head in front, 10 ms unless I ask for more. That head is the pre-delay, and
+it's baked into the file because the engine has no pre-delay control of its own; a song can shorten
+it by starting the impulse partway in.
 
 Here is the difference one hall makes on a small demo section: five parts, first in separate
 reverbs with no positions, then under one hall with a position each.
@@ -283,8 +284,9 @@ named.
 Arrival ducks nothing. A sixty-four beat-per-minute score with a timpani pulse has no kick to make
 room for. The industrial track in the same repository ducks its bass and its sub pad, and still fails
 the tool's headroom check, because its kit is distorted and the distortion happens after the gain:
-a distorted part peaks at full scale whatever its level says. There is no master limiter, and the
-tool says so.
+a distorted part peaks at full scale whatever its level says. When I wrote this there was no master
+limiter. There's now a soft clip on the output and a `saturate` setting on every bus, so a peak like
+that gets rounded off instead of clipping hard. The tool still warns when a mix has no headroom.
 
 ## A played feel, not dice
 
@@ -372,9 +374,10 @@ Every number above is a proxy. The masking score is three fixed
 bands and a co-occurrence count, not a critical-band model; it is symmetric and level-independent,
 where real masking is neither. The level column is unweighted RMS, not loudness, so a low pulse at
 twenty-one decibels under is perceptually further down than a chime would be at the same number.
-Depth is a weighted sum with hand-picked weights. Pan reads the rendered stem, room included. There is
-no per-part EQ beyond one tilt, no true pre-delay control, no master bus. It measures four bars of a
-section by default.
+Depth is a weighted sum with hand-picked weights. Pan reads the rendered stem, room included. There's
+no per-part EQ beyond one tilt and no true pre-delay control. The master bus is two fixed things I
+added after this post: a `saturate` amount on the song that drives every bus, and a soft clip on the
+output. It measures four bars of a section by default.
 
 What it does do is turn a mix into a described object: a table of where things are and what is in
 the way, with a verdict per rule. That is a thing a person can argue with, and it is a thing a program

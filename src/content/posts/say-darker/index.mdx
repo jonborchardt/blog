@@ -319,7 +319,7 @@ and two movements on one axis in one phrase is refused, one per axis.
 The last kind of word is a macro. An arrangement verb is a phrase plus a material change plus a part
 cut, stored in JSON, and applied to everything inside one `section(` block at once: in
 [the map of a song file](/a-language-on-top-of-strudel/#sections-and-parts), the middle box. There
-are four:
+are five:
 
 | Verb        | What it is                                                   |
 | ----------- | ------------------------------------------------------------ |
@@ -327,6 +327,7 @@ are four:
 | `lift`      | the phrase `busier, brighter, more driving`                  |
 | `strip`     | keep drums, bass, sample, perc and raw; cut the rest         |
 | `halftime`  | the drum template becomes `halftime`, then `slightly sparser` |
+| `sidechain` | the bass and the pad duck under the drums                    |
 
 A verb runs through the same resolver, prints the same per-axis report, saturates in the same
 places, and lands on the same undo stack as a slider drag. A reader can check what `breakdown` does

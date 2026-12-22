@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>Ticket cards pass through three checked gates and join a main branch line, leaving a receipt</title>
+  <defs>
+    <g id="ticket">
+      <rect width="150" height="96" rx="10" fill="#fafcfe" stroke="#555f69" stroke-width="3"/>
+      <rect x="14" y="14" width="44" height="14" rx="7" fill="#006a90"/>
+      <rect x="14" y="42" width="122" height="8" rx="4" fill="#d9dfe3"/>
+      <rect x="14" y="60" width="96" height="8" rx="4" fill="#d9dfe3"/>
+      <rect x="14" y="78" width="60" height="8" rx="4" fill="#d9dfe3"/>
+    </g>
+    <g id="gate">
+      <path d="M-38 420 V200 H38 V420" fill="#deeef5" stroke="#006a90" stroke-width="6" stroke-linejoin="round"/>
+      <circle cy="200" r="30" fill="#fafcfe" stroke="#006a90" stroke-width="5"/>
+      <path d="M-13 201 L-3 211 L14 190" fill="none" stroke="#006a90" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+  <path d="M0 420 H1500" stroke="#d9dfe3" stroke-width="3"/>
+
+  <!-- left flank: the rest of the backlog -->
+  <g opacity="0.35">
+    <use href="#ticket" x="40" y="90"/>
+    <use href="#ticket" x="120" y="236"/>
+    <use href="#ticket" x="30" y="372"/>
+    <use href="#ticket" x="170" y="470"/>
+  </g>
+
+  <!-- the backlog -->
+  <use href="#ticket" x="322" y="216"/>
+  <use href="#ticket" x="338" y="234"/>
+  <use href="#ticket" x="354" y="252"/>
+
+  <!-- one ticket's path through the gates -->
+  <path d="M504 300 H930" fill="none" stroke="#006a90" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>
+  <use href="#gate" x="600" y="0"/>
+  <use href="#gate" x="730" y="0"/>
+  <use href="#gate" x="860" y="0"/>
+
+  <!-- main, with the verified merge -->
+  <path d="M930 300 H1500" stroke="#11171d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="960" cy="300" r="22" fill="#f0b35a" stroke="#11171d" stroke-width="5"/>
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="5">
+    <circle cx="1090" cy="300" r="13"/>
+    <circle cx="1180" cy="300" r="13"/>
+    <circle cx="1270" cy="300" r="13" opacity="0.6"/>
+    <circle cx="1360" cy="300" r="13" opacity="0.4"/>
+    <circle cx="1450" cy="300" r="13" opacity="0.25"/>
+  </g>
+
+  <!-- the receipt -->
+  <path d="M960 322 V356" stroke="#555f69" stroke-width="3" stroke-dasharray="5 5"/>
+  <path d="M900 356 H1040 V520 L1026 508 L1012 520 L998 508 L984 520 L970 508 L956 520 L942 508 L928 520 L914 508 L900 520 Z" fill="#fafcfe" stroke="#555f69" stroke-width="3" stroke-linejoin="round"/>
+  <text x="918" y="390" font-family="IBM Plex Sans" font-size="18" font-weight="700" fill="#555f69" letter-spacing="2">RECEIPT</text>
+  <g fill="#d9dfe3">
+    <rect x="944" y="410" width="78" height="8" rx="4"/>
+    <rect x="944" y="436" width="64" height="8" rx="4"/>
+    <rect x="944" y="462" width="72" height="8" rx="4"/>
+  </g>
+  <g fill="none" stroke="#006a90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M916 414 L921 419 L930 408"/>
+    <path d="M916 440 L921 445 L930 434"/>
+    <path d="M916 466 L921 471 L930 460"/>
+  </g>
+</svg>

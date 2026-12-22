@@ -4,6 +4,8 @@ description: "limner is a small JavaScript library I wrote that draws people: pa
 publishedAt: 2026-10-25
 tags: [graphics, engineering]
 authority: 'E:\github2\strudle\limner'
+series: strudel-bench
+seriesOrder: 7
 hero:
   src: ./hero.png
   alt: "A row of seven generated people shoulder to shoulder: a steampunk in a bowler hat, a red horned tiefling, a bespectacled gray-haired elf, a copper robot with glowing amber eyes at the center, a helmeted dwarf, a pale white-haired alien with a forehead gem, and a gold-mohawked bearded punk."
@@ -15,7 +17,7 @@ import crowd from "./crowd.png";
 
 limner is a small JavaScript library I wrote that draws one person. You hand it parameters and it hands back a posed portrait, as SVG or painted onto a canvas. It can also invent a plausible person of a given people from a seed. No dependencies, no build step, and it runs in Node, in a browser and inside a Worker.
 
-It started as the code that draws the people in [strudel-bench](/a-language-on-top-of-strudel/)'s music videos and now lives in its own folder with its own tests. I wanted editorial vector illustration, not an avatar generator: tone before line, eyes drawn as sockets, noses modeled in shadow, and faces built from structural families and then perturbed, so two people differ in the bone and not only in the hair.
+It started as the code that draws the people in [strudel-bench's music videos](/a-world-is-one-file/), where six of the visual worlds still use it, and now lives in its own folder with its own tests. I wanted editorial vector illustration, not an avatar generator: tone before line, eyes drawn as sockets, noses modeled in shadow, and faces built from structural families and then perturbed, so two people differ in the bone and not only in the hair.
 
 <Figure caption="One person from each cast, plus three extras. Every cell is person({ cast, seed }) and nothing else." width="wide" zoom>
   <img
