@@ -84,6 +84,53 @@ in the 1960s.
 - Executive Order 11825, effective December 31, 1974, removed the restrictions:
   https://www.archives.gov/federal-register/codification/executive-order/11825.html
 
+## Review validation pass (2026-12-21)
+
+A second expert pass inside the authority repo checked the finished draft against source, tests, the
+lessons file and the scoreboard. Confirmed: the table snippet (signature and rows verbatim, comment
+condensed), the function's length and behavior, both engines calling it before growth, the eight
+chart values, the quoted rule of thumb, and each results bullet except as corrected here.
+
+- **Silver is the exception to "nothing else rescues the 1960s".** The lessons file's wording is
+  "no legal alternative we hold (bonds, bills, TIPS, real estate)". The scoreboard adds that silver,
+  legal from 1938, does rescue those start years, with a third of that rescue coming from the single
+  squeeze year 1979. The post's bullet was narrowed to the plan's other holdings; it must not say
+  "nothing I could legally have bought".
+- **The index peaks in 2012, not 2011** (6.08 against 5.85) before falling in 2013. The figure
+  summary and data table now say 2012.
+- **Tests:** the function's edges are pinned, and the fast engine has an engine-level holdability
+  test. The account-level engine has no test of its own for the rule, so "tests cover both engine
+  paths" above overstates it. The post only claims the function's edges, which holds.
+- **"The two engines agreed"** is close agreement, not identical output.
+- **The reported results use the default setting** (banned share spread over the rest). The
+  Treasury-bill redirect is the stricter bound.
+- **Whole calendar years.** The table bans all of 1933 and all of 1934 for silver although the
+  orders came in April and August.
+- **Synthetic columns.** The simulator's inflation-linked bond is a perfect inflation tracker, not a
+  historical series, and its real estate is a price-only home index.
+- **End of 1974 is a local top.** The index was higher in 1979 and 1980.
+- The repo also records one headline result moving on legal history. By the author's ruling the post
+  carries no such figure.
+
+## Legal history checked against the linked pages (2026-12-21)
+
+- Executive Order 6102 is dated April 5, 1933. It required delivery of gold coin, gold bullion and
+  gold certificates to a Federal Reserve Bank, branch or agency, or a member bank, by May 1, 1933.
+  Its exceptions: gold for legitimate and customary use in industry, profession or art; gold coin
+  and certificates up to 100 dollars per person; coins with recognized special value to collectors;
+  gold held for foreign governments and central banks; licensed transactions. Holders were paid "an
+  equivalent amount of any other form of coin or currency"; the order names no price per ounce (the
+  statutory price was 20.67 dollars).
+- The "Roosevelt's Gold Program" essay gives the 20.67 dollar price and dates the third phase to
+  the Gold Reserve Act of January 1934, but never states 35 dollars. The 35 dollar rate, and the
+  1974 act that let citizens own gold again, are on the same site's Gold Reserve Act essay:
+  https://www.federalreservehistory.org/essays/gold-reserve-act (the post's link now points there).
+- Executive Order 11825 is dated and effective December 31, 1974. It revokes the later 1933 order
+  (6260) and its amendments, which had carried the restrictions forward, and cites Public Law
+  93-373, the act of Congress that re-legalized ownership.
+- Silver's dates (an August 1934 order, revoked in 1938) come from the repo's source comment; none
+  of the three linked pages covers them.
+
 ## Proposed visuals
 
 1. **Gold's price against the years it could be owned (chart, real data).** Gold's year-end price
