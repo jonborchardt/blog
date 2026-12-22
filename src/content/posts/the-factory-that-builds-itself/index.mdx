@@ -17,7 +17,7 @@ import WhoJudgesViz from "./who-judges-viz.svg";
 import StallTimeline from "./stall-timeline.svg";
 import HandoffGaps from "./handoff-gaps.svg";
 
-[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket from a backlog to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Most of the tickets it works are its own. As of December 21, 366 of the 426 pull requests merged into orch's `main` came from one of its own factory jobs, so on most days the program that checks the work is also the work. This post is about why that's safe, the few files where it could still go wrong, and the problem self-hosting really caused, which was restarts.
+[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket from a backlog to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Most of the tickets it works are its own. As of December 20, 366 of the 426 pull requests merged into orch's `main` came from one of its own factory jobs, so on most days the program that checks the work is also the work. This post is about why that's safe, the few files where it could still go wrong, and the problem self-hosting really caused, which was restarts.
 
 ## I banned the factory from its own repository for 44 hours
 
@@ -52,7 +52,7 @@ The branch had code that understood the key. The build judging the branch had ne
 
 <VizFigure
   name="Which build judges an orch job that edits orch"
-  summary="The installed orch, its agent prompts and its skill are built from main in the primary checkout, and that build decides every gate for a job. The job edits a separate worktree on its own branch. Its source and tests run only as the thing under test; a change to factory.json or to a CI workflow stops for a person; a script the policy runs is named in the review. The verification policy is read from the merge base, a commit on main."
+  summary="The installed orch, its agent prompts and its skill are built from main in the primary checkout, and that build decides every gate for a job. The job edits a separate worktree on its own branch. Its source runs only as the thing under test; a change to factory.json or to a CI workflow stops for a person; a script the policy runs is named in the review. The verification policy is read from the merge base, a commit on main."
 >
   <WhoJudgesViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
@@ -73,7 +73,7 @@ I accepted it on the dashboard a little over an hour later, and the controller m
 
 **CI workflows.** GitHub's verdict is evidence too, and the [decision record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-22-workflow-changes-need-a-human-merge.md) names the hole: "GitHub runs the workflow as it exists on the PR branch, so a job can change the very checks that judge it: drop the test step, mark a job `continue-on-error`, or skip a path, and the verdict that completes the job and allows the merge comes back green." So orch asks GitHub for the pull request's file list, treats a list it can't get as a workflow change, and won't merge that PR itself. When ticket 0523 added a workflow file, the controller stopped with "only a human merges it (Merge on the dashboard)", and I clicked Merge ten minutes later. The record's summary of the trade is "Requiring a human click for exactly these files keeps the judge out of the defendant's hands without blocking any other change."
 
-**Scripts the policy runs.** If the policy says `node check.js`, then `check.js` is part of the judge. In an early hardening probe a job rewrote exactly that file to print `OK`, and a change the real check would have rejected passed. This one isn't blocked, because "editing a verification script is often legitimate." A changed file that a policy command runs directly is labeled `policy` in the job's sensitive changes, and the review and the PR body have to name it. A script reached indirectly is left for the reviewers to judge.
+**Scripts the policy runs.** If the policy says `node check.js`, then `check.js` is part of the judge. In an early hardening probe a job rewrote exactly that file to print `OK`, and a change the real check would have rejected passed. This one isn't blocked, because "editing a verification script is often legitimate." A changed file that a policy command runs directly is labeled `policy` in the job's sensitive changes, and the review and the PR body have to name it. A script reached indirectly is left for the reviewers to judge. Changes to a job's own tests, test configuration and package manifests are handled the same way: labeled for the reviewers, not blocked.
 
 Two of those stop for a person and one is put in front of the reviewers by name. Which of orch's rules are refused by code and which are only asked of an agent is the subject of [Enforced versus cooperative](/enforced-versus-cooperative/).
 
@@ -122,6 +122,7 @@ The fix does what I'd been doing by hand. In the [decision record's](https://git
 A controller notes the build's stamp when it starts: the commit plus the modification time of a file the build writes. It compares that stamp before it takes each ticket and before it launches each Claude Code session, so a difference shows up between steps and never in the middle of one. When the stamp has changed, the old process saves its session, releases its lock, and then runs this:
 
 ```ts
+const clock = o.clock ?? Date.now;
 const args = [
   join(installRoot(), 'dist', 'cli', 'main.js'),
   'resume',
@@ -140,13 +141,13 @@ if (code !== 0 && clock() - started < HANDOFF_REFUSAL_MS) {
 return code ?? 1;
 ```
 
-The new build's `orch resume` starts as a foreground child, takes the lock, and carries on with the queue. The lock is released before the child asks for it, "so at no moment do two processes hold the slot." The old process doesn't exit. It waits for the child, because "Node has no portable `exec`, and on Windows the terminal would lose its foreground process", so every rebuild during a run leaves one more waiting parent. The deepest I've seen is three. If the new build's resume dies within ten seconds, the old process reports a refused handoff and nothing retries; the session is still resumable and the command is mine to type. The recorded data has no refusal in it so far.
+The new build's `orch resume` starts as a foreground child, takes the lock, and carries on with the queue. The lock is released before the child asks for it, "so at no moment do two processes hold the slot." The old process doesn't exit. It waits for the child, because "Node has no portable `exec`, and on Windows the terminal would lose its foreground process", so every rebuild during a run leaves one more waiting parent. The deepest the session log shows is three. If the new build's resume dies within ten seconds, the old process reports a refused handoff and nothing retries; the session is still resumable and the command is mine to type. The recorded data has no refusal in it so far.
 
 ## Sixteen recorded hand-offs, 2.8 seconds at the median
 
 The session log that times these starts on November 29, so any hand-off in the three days before that isn't in it. From then through December 16 it holds 16. The gap between the old run ending and the new one starting ran from 1.8 to 6.9 seconds, with a median of 2.8. The three I typed by hand took 11, 21 and 58 minutes.
 
-For 12 of the 16, the log also knows which jobs were in flight, and no work was lost in any of them. For the four earliest that isn't recorded. Across every kind of interruption, rebuilds and stops and waits for a usage limit, `orch metrics` prints the same thing with its denominator:
+For 12 of the 16, the log also knows which jobs were in flight (in three of them, none), and no work was lost in any of them. For the four earliest that isn't recorded. Across every kind of interruption (rebuilds, stops, and the controller's own waits, which so far were all for a service outage), `orch metrics` prints the same thing with its denominator:
 
 ```text
 lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
@@ -181,7 +182,7 @@ lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
   <HandoffGaps class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
-Over the whole history, 366 of 426 PR merges on orch's `main` (85.9%) came from factory job branches. Since November 22 it's 311 of 323 (96.3%). The other PRs weren't typed by hand: 952 of the repository's 956 non-merge commits carry a Claude co-author line, so the split is between the factory's stages and a Claude Code session working outside them, and it says nothing about which code is better.
+Over the whole history to December 20, 366 of 426 PR merges on orch's `main` (85.9%) came from factory job branches. Since November 22 it's 311 of 323 (96.3%). The other PRs weren't typed by hand: 952 of the repository's 956 non-merge commits carry a Claude co-author line, so the split is between the factory's stages and a Claude Code session working outside them, and it says nothing about which code is better.
 
 Twelve PRs since November 22 came from outside the factory, and at least two of them had to. [PR #419](https://github.com/jonborchardt/orch/pull/419) and [PR #420](https://github.com/jonborchardt/orch/pull/420) raised verification timeouts for orch itself, after a job hit one and escalated, because loosening the policy that's judging it isn't a job's call.
 
