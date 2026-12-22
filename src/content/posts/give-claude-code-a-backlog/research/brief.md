@@ -807,4 +807,9 @@ Not changed, to know:
 - **The challenger being on a different model** is recorded for this run, not enforced.
 - The first commit is November 12 in PST (November 13 UTC).
 
+Follow-up, 2026-12-22 (author's decisions, no new facts):
+
+- **The headline counts in the last section are now rounded on purpose** ("close to 500 jobs", "more than three quarters", "about an hour and a half" and "about nine hours", "about four in five", "about six in seven"). The exact snapshot stays in section F. The ticket 0370 figures stay exact. The "refresh all of them together" note above no longer applies to this post.
+- **Wording now matches the notes above:** "the grade the ticket called an A" (B.7), "a foreground command, not a daemon" (E.6), and "the others carry Claude co-author trailers too" for the PR merges not from factory branches.
+
 Confirmed verbatim: every README and `CLAUDE.md` quote, the ticket body, the spec, challenger, `build.md`, correctness-review and `decision.md` quotes, the receipt lines, and today's `orch init --check` grade block (the stale advice line still prints). The timeline figure's bars and data rows match the events to within 0.05 minutes.

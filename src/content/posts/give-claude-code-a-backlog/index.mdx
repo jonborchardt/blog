@@ -28,7 +28,7 @@ orch has a readiness grade, A to D, that tells you whether a repository's checks
 
 It sat in the queue overnight. At 6:55:28 the next morning orch created a job for it, and at 7:51:36 the fix was merged: 56 minutes and 8 seconds, as [PR #296](https://github.com/jonborchardt/orch/pull/296), 187 lines added and 33 removed across 10 files. Two headless Claude Code sessions did the work in 42 minutes 26 seconds of session time between them. A spec was written and challenged, the code was built, six reviewers passed it in one round, and an approver signed off. The record's "Human decisions" line reads "None." My part was filing the ticket and having a controller running. Then it mailed me a status report.
 
-The fix marked orch's own repository down. Run `orch init --check` there today and the grade that used to be an A prints like this:
+The fix marked orch's own repository down. Run `orch init --check` there today and the grade the ticket called an A prints like this:
 
 ```text
 grade     B (3/4)
@@ -103,7 +103,7 @@ The rule underneath is one line in the repository's `CLAUDE.md`: "Any rule that 
 
 ## Two planes: a CLI over one database, and sessions that can only call it
 
-The control plane is the `orch` command. Each call opens one SQLite file in my user data directory, performs one deterministic operation, prints the result and exits. There's no daemon; the controller that works the queue is a foreground command.
+The control plane is the `orch` command. Each call opens one SQLite file in my user data directory, performs one deterministic operation, prints the result and exits. The controller that works the queue is a foreground command, not a daemon.
 
 The execution plane is Claude Code: a coordinating session, its subagents, and one isolated Git worktree per job. A session changes a job's state only by calling `orch`, and each call re-checks that the move is legal. An artifact a session writes counts for nothing until orch has registered it against the current commit.
 
@@ -187,14 +187,14 @@ The ticket queue is a local database, so there's no public ticket page. The PR, 
 
 ## What it has done in five weeks
 
-The first commit was on November 12, 2026. These are the counts as of December 21, each with its denominator:
+The first commit was on November 12, 2026. This is roughly where it stood on December 21:
 
-- **491 jobs finished** across ten repositories: 469 completed and 22 cancelled. A finished job isn't a feature, and `completed` means a ready PR with passing checks.
-- **379 of those 491 are orch working on its own repository.** It builds itself, under the same gates as anything else, which is the story of [The factory that builds itself](/the-factory-that-builds-itself/). A second repository accounts for 96, and eight more share the remaining 16.
-- **Creation to merge: median 1.4 hours, 90th percentile 9.2 hours** (433 of 469 completed jobs). That's wall clock, including waiting and the machine being off. Ticket 0370, at 56 minutes with one review round and no repairs, was a clean run and a faster one than usual.
-- **335 of 419 controller-run jobs (80.0%), over the whole history, finished with no recorded action by a person.**
-- **366 of 426 PR merges on orch's `main` came from factory branches.** The other 60 were Claude Code sessions too, working outside the factory's stages.
+- **Close to 500 jobs finished** across ten repositories. Nearly all of them completed, and a couple of dozen were cancelled. A finished job isn't a feature, and `completed` means a ready PR with passing checks.
+- **More than three quarters of those are orch working on its own repository.** It builds itself, under the same gates as anything else, which is the story of [The factory that builds itself](/the-factory-that-builds-itself/). A second repository accounts for most of the rest, and the others share the few that are left.
+- **Creation to merge: about an hour and a half at the median, about nine hours at the 90th percentile**, over the completed jobs with a recorded merge, which is most of them. That's wall clock, including waiting and the machine being off. Ticket 0370, at 56 minutes with one review round and no repairs, was a clean run and a faster one than usual.
+- **About four in five controller-run jobs, over the whole history, finished with no recorded action by a person.**
+- **About six in seven PR merges on orch's `main` came from factory branches.** The others carry Claude co-author trailers too: sessions working outside the factory's stages.
 
-Why I print every one of those as n of m is its own post, [Every rate as n of m](/every-rate-as-n-of-m/), and how I judged the experiments that tried to make it faster is [Write the rule before the data](/write-the-rule-before-the-data/).
+I've rounded those because they move every day. Why orch's own report prints every rate as n of m is its own post, [Every rate as n of m](/every-rate-as-n-of-m/), and how I judged the experiments that tried to make it faster is [Write the rule before the data](/write-the-rule-before-the-data/).
 
 If you want to try it, take the README's advice and start smaller than a backlog. Leave auto-merge off, point orch at one repository whose checks you trust, and give it one small ticket. "One ticket taken to a CI-passing PR is a complete first run." Read the PR it opens and the artifacts behind it, and decide from the record whether you'd hand it a second.
