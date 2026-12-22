@@ -15,6 +15,7 @@ draft: true
 import Figure from "@/components/blog/Figure.astro";
 import VizFigure from "@/components/blog/VizFigure.astro";
 import Video from "@/components/blog/Video.astro";
+import { Image } from "astro:assets";
 import DriversViz from "./drivers-viz.svg";
 import FluxViz from "./flux-viz.svg";
 import worlds from "./worlds.jpg";
@@ -118,9 +119,9 @@ who is calling it.
 <Figure caption="The same world file is driven three ways. It can't tell them apart, which is why they agree.">
   <VizFigure
     name="One world file and its three drivers"
-    summary="A song file yields a score and an event stream. Both feed one world file with three functions: init, step and draw. Three separate drivers call that file: the live stage on the audio clock in steps of a sixtieth of a second, the video export at 30 frames a second with no page, and npm run world, which writes stills at chosen seconds. The world has no clock and no randomness of its own, so all three produce the same picture."
+    summary="A song file yields a score and an event stream. Both feed one world file with three functions: init, step and draw. Three separate drivers call that file: the live stage on the audio clock in steps of a sixtieth of a second, the video export at 30 frames a second with no window on screen, and npm run world, which writes stills at chosen seconds. The world has no clock and no randomness of its own, so all three produce the same picture."
   >
-    <DriversViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <DriversViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
@@ -130,7 +131,7 @@ five modules, one is a configuration of another, and six draw their people throu
 
 ## The tests take the clock away
 
-Every world has a test file, and every one of them carries the same helper:
+Every world has a test file, and every one of them runs the same helper:
 
 ```js
 const forbid = (obj, key) => {
@@ -155,13 +156,13 @@ equal. It runs once more with a different seed, and that state must differ. Then
 through JSON and back, which fails if a function, a `NaN` or an `Infinity` has crept in.
 
 These tests pin state, not pixels. Nothing compares a live frame with an exported one, and the test
-file's own header says who checks the rest: "Human eyes judge the look."
+file for tunnel says in its header who checks the rest: "Human eyes judge the look."
 
 ## The video is the same run with nobody watching
 
 A world that can't tell who is calling it doesn't need to be captured. The export reads every hit
-out of the song, builds the same performance object the live page uses, and steps it at exactly 30
-frames a second, handing each frame to the browser's own video encoder. A second and a half of
+out of the song, builds the same performance object the live page uses, and steps it offline,
+handing the browser's own video encoder exactly 30 frames a second. A second and a half of
 title card goes in front and three seconds of tail behind, for the reverb. The frame is 1920 by
 1080. The commit that added it says: "Never a recording of the page: the fixed step, the
 deterministic worlds and the score make the offline run the live one."
@@ -188,7 +189,7 @@ position, not from time, so live and export agree. When a song file says "orrery
 breathing over it", this is what that means.
 
 The director is what survived an afternoon. The first version tiled several worlds as a mosaic, and
-came out the same day because it "read as a dashboard, not a performance". A round portal went 24
+came out the same day because it "read as a dashboard, not a performance". A round portal went 25
 minutes after that. More than half of the songs that name a world also switch the director off.
 
 ## Which world a song gets
@@ -202,14 +203,14 @@ visual: { composition: 'overlay', worlds: ['orrery', 'sediment'], every: 16 }
 
 A song that says nothing gets a seeded draw: every world is scored against the song's features, and
 the song's seed picks from the odds. That's repeatable, and it's close to a lottery. With 28 worlds
-the favorite for neon sits at 9%. The draw also changes whenever a world is added, so every song
+the favorite in the odds the checker prints for neon sits at 9%. The draw also changes whenever a world is added, so every song
 with a published video pins its world.
 
 ## The worlds, by name
 
 Many of these were built for one song, and the [Music](/series/music/) series introduces each of
-those with the song it was made for. The frames below came from running a song through each world with no page
-open.
+those with the song it was made for. The frames below came from running a song through each world
+with no window open.
 
 <Figure caption="One frame from each of the 28 worlds, in the order of the table below, left to right and top to bottom." width="wide" zoom>
   <img
@@ -259,10 +260,8 @@ player. The level is built from the score, a sector per section and a door on th
 matter, and the drums are the trigger finger.
 
 <Figure caption="crawl, playing neon. Rendered offline for this post, not captured from a screen.">
-  <img
-    src={crawl.src}
-    width={crawl.width}
-    height={crawl.height}
+  <Image
+    src={crawl}
     alt="A chunky-pixel first-person view down a corridor in the style of a 1993 shooter, with a weapon at the bottom of the frame and a status bar under it."
   />
 </Figure>
@@ -293,7 +292,7 @@ it changes on an average frame. At 1.0 the onset is invisible.
       ],
     }}
   >
-    <FluxViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <FluxViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
@@ -308,8 +307,8 @@ measure is crude, too. Its denominator is the average frame, so a busier scene l
 My second round of notes asked for things in the room that were ready to explode, in place of
 explosions from nothing, and for the camera to stop lurching forward on a hit. Those fixes made the
 average frame busier and pulled the ratios most of the way back down. The number went up and then
-down, and my verdict didn't flip either time: crawl was committed as "not good enough yet", and no
-song pins it.
+down, and my verdict didn't flip either time: crawl was committed with a note that it's not good enough yet, and
+no song pins it.
 
 The rules came through, and they're now in the instructions an agent reads before it builds a
 world:
@@ -320,7 +319,7 @@ world:
 - Do not lurch the camera's position on a hit.
 
 A tool came through as well. Coding agents wrote every one of these files, and an agent has no
-screen. Because a world runs anywhere, `npm run world` can push a song through one with no page open
+screen. Because a world runs anywhere, `npm run world` can push a song through one with no window open
 and write out stills at the seconds you ask for, a map of the pixels that change and change straight
 back, or how long a draw takes. Every still in this post came from it. The same instructions end on
 a sentence I'd put at the bottom of any brief for visual work: "Say what you rendered and looked at,

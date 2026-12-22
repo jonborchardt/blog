@@ -93,6 +93,42 @@ tunnel, ink, sediment, signal, swarm, orrery, loom, growth, rave, combo, train, 
 tableau, undead, coder, coder2, family, familywheel, wallpaper, caseboard, crawl, kookoo, accretion, permafrost. The
 post's catalog table carries the one-line descriptions.
 
+## Validation pass, 2026-12-21 (repository at `1b52e54`)
+
+The finished draft was checked claim by claim against the repository. Confirmed as written: 28 worlds and the
+catalog's order and descriptions, the contract and the tunnel excerpt, the export constants and commit times, the
+director, the two `visual:` lines (both exist verbatim in song files), 14 of 23 songs with a `visual` header saying
+`composition: 'single'`, six worlds importing limner, the listen page URL form, and the flux table. Corrected:
+
+- `forbid` is not literally in every test file: 16 define it inline, 17 import the identical helper from
+  `test/_visual.mjs`, and the export and host tests don't use it. All 28 worlds have a test that forbids the three
+  calls. The post now says every world's test "runs" the helper.
+- "Human eyes judge the look." is in the header of 11 test files, tunnel's among them, not all. The post now names
+  tunnel's.
+- The export and `npm run world` both run in a headless browser page (`OffscreenCanvas`, `VideoEncoder`; headless
+  Chromium). Only the tests run a world in plain Node. "No page" became "no window" in the prose, the figure and its
+  summary.
+- The export emits 30 frames a second, and the simulation still advances in 1/60 s steps (two per frame). "Steps it at
+  exactly 30 frames a second" was reworded.
+- The round portal was removed 24 minutes 55 seconds after the mosaic: "25 minutes", not 24.
+- neon is now pinned (`rave` with `tunnel` over it, commit `4b3d291`). The checker still prints
+  `odds tunnel 9%, outrun 9%, faces 8%` for it, but the odds no longer decide its world; the sentence now says the
+  odds are what the checker prints.
+- The crawl commit subject is "added doom... but not using, not good enought yet". The post no longer puts a
+  corrected spelling in quotation marks.
+
+Left for the author (they change a claim):
+
+- A song that says nothing gets two worlds, not one: the default composition is `overlay`, the drawn world with the
+  next best by odds breathing over it.
+- "A world never asks which instrument a sound is" is stronger than the code: tunnel falls back to the event's kind
+  for parts outside the cast, and crawl reads `e.kind`.
+- With `every: 16` or `every: 32` the second world visits once per that many bars, not every eight.
+- The world skill's "Sync that reads" list has a fifth bullet (seek behavior) the post leaves out, and the third is cut to its
+  first sentence.
+- `familywheel` imports most of its logic from `family`, an exception to "one file" the post doesn't list.
+- The bare-string form `visual: 'rave'` listed above is no longer used by any song.
+
 ## Visuals proposed
 
 1. **One world, three drivers** (pictorial): song file to score plus event stream; the world file with init, step, draw
