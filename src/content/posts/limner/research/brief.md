@@ -59,3 +59,16 @@ Corrections the authority agent made to the first draft, all applied:
 - Explorer tabs include Ops (strudle/limner.html:227-237).
 - Worth stating: `dress` on a character throws; a module Worker must import by path; `limner/primitives` is a second entry for scenery; pre-1.0, so pin.
 - Six of the 18 expressions are added by the undead cast on load (people.mjs:206-221 has the base 12).
+
+## Validation pass (2026-12-21, review)
+
+The authority agent re-checked every claim in the draft against the code as it stands. Nothing under `limner/` has changed since 2026-10-08, so nothing needed correcting: 21 casts, 18 expressions, 29 costume families, 345 ops for `person({seed:1})`, 164 exports, one lighting look (`noir`), two stances with a placement offset, three golden fixtures, 107/107 tests, not on npm, version 0.1.0. The renders are not stale: the newest fixture commit predates them.
+
+- "Six of the visual worlds still use it" is right: `faces`, `tableau`, `undead`, `family` and `caseboard` import limner directly, and `familywheel` reaches it through `family`. Two shared modules (`themes`, `sets`) also import it but are not worlds.
+- `dress` on a plain `person()` does throw, but as an incidental `TypeError` (it reads `home.costume` on an object with no `home`), not a guarded message. Misspelled options and unknown lighting names are accepted silently.
+- `eyeY` and `feetY` are exported functions of the params, not fields on a result.
+- The editor's theme list says `none` where the cast list says `editorial`.
+- `casts.html`, `faces.html` and `parts.html` inside `limner/` are undeployed dev sheets; the explorer is still `limner.html` with the same nine tabs and the same `#editor/<hash>` format.
+- The README still says `npm install limner`, "two golden fixtures" and "pin the patch"; the post's "pin the commit" is the sound advice while it is unpublished.
+
+Blog-side change in this review: the labels baked into `dressed.png`, `figure.png` and `robot.png` are about 4px tall at a 360 viewport, so each figure's caption now repeats them as text.
