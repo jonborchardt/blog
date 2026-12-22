@@ -233,7 +233,9 @@ Left for the author:
 
 - The "scene" story continues past `7d50d3b`: `4f992bd` re-synthesized the clip with a typed pause
   ("Into the [120ms] scene.") and lightened the hook's bit-crush, then `5fda1c8` changed the chorus
-  to "into the image". At head no clip says "scene".
+  to "into the image". At head no clip says "scene". (Applied 2026-12-22: the post now calls the
+  150 ms tail the first fix and says the word still took a typed pause before the chorus was
+  rewritten.)
 - Nothing in the repository ties the "4 billion parameters" line to a named model; the naming is
   the author's.
 - A region plays its full length whatever the step length, so a long word overlaps the next hit

@@ -82,8 +82,8 @@ whether a riser is running. `draw` paints a canvas from the state. Every world k
 - **Randomness comes from a seeded generator kept inside the state.** `step` isn't handed one, so
   there's nowhere else to get it.
 - **Units are the canvas height, never pixels**, so a 320-pixel stage and a 1080p export agree.
-- **Meaning comes from the cast and the clock.** A world never asks which instrument a sound is. It
-  asks which job the part has.
+- **Meaning comes from the cast and the clock.** A world asks which job a part has before it asks
+  which instrument it is.
 
 Tunnel was the first world, and its `step` still shows what the job is. This is the part that
 handles drums and bass, trimmed:
@@ -126,7 +126,7 @@ who is calling it.
 </Figure>
 
 "One file" is the rule, and a few worlds bend it. One is a faked 1993 shooter that needs a folder of
-five modules, one is a configuration of another, and six draw their people through
+five modules, one is a configuration of another, one borrows most of another, and six draw their people through
 [limner](/limner/), which is the next post.
 
 ## The tests take the clock away
@@ -183,7 +183,7 @@ that's already in the same bar.
 
 Some videos show two worlds. The piece that does it is called the director, and it's a world itself:
 the same three functions, running two children. It steps both on every step and draws the second
-over the first at an opacity that rises and falls over eight bars. A loud section lets the second
+over the first at an opacity that rises and falls over eight bars by default. A loud section lets the second
 world nearly take the frame, and a quiet one barely shows it. The breath is computed from the song's
 position, not from time, so live and export agree. When a song file says "orrery, with sediment
 breathing over it", this is what that means.
@@ -201,7 +201,7 @@ visual: { world: 'train', composition: 'single' }
 visual: { composition: 'overlay', worlds: ['orrery', 'sediment'], every: 16 }
 ```
 
-A song that says nothing gets a seeded draw: every world is scored against the song's features, and
+A song that says nothing gets a seeded draw, with the runner-up breathing over it: every world is scored against the song's features, and
 the song's seed picks from the odds. That's repeatable, and it's close to a lottery. With 28 worlds
 the favorite in the odds the checker prints for neon sits at 9%. The draw also changes whenever a world is added, so every song
 with a published video pins its world.

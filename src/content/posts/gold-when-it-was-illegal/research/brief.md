@@ -58,7 +58,7 @@ in the 1960s.
   the same plan without it.
 - On legal history the dose curve is flat across a wide range, so there was nothing to re-tune. The
   plan of record was not edited: same window, same dose, same landing share.
-- The two engines agreed with each other on the result.
+- The two engines agreed closely with each other on the result.
 - The repo's own rule of thumb: when a backtest's rescue comes from one asset in one decade, check
   who was legally allowed to own it. Its lesson title: historical asset returns are not historical
   investor returns.
@@ -111,6 +111,21 @@ chart values, the quoted rule of thumb, and each results bullet except as correc
 - **End of 1974 is a local top.** The index was higher in 1979 and 1980.
 - The repo also records one headline result moving on legal history. By the author's ruling the post
   carries no such figure.
+
+## Follow-up rewordings (2026-12-22)
+
+The author's decisions after review, applied to the post:
+
+- The results bullet now names silver: it rescues the 1960s start years on paper, and a third of
+  that comes from one squeeze year, 1979. Re-checked against the scoreboard, which says silver
+  (legal from 1938) is the only asset that rescues the 1960s on honest data, with a third of that
+  rescue being the single 1979 squeeze year.
+- The closing line no longer says nothing else does the job better; it is narrowed to the plan's
+  other holdings, so it does not contradict the silver sentence.
+- "The ban lifted at a peak" (end of 1974 is a local top, not the top).
+- "In forty-two calendar years, 1933 through 1974, it couldn't hold it for the year" (the table
+  bans whole calendar years).
+- "The two engines agreed closely" (close agreement, not identical output).
 
 ## Legal history checked against the linked pages (2026-12-21)
 
