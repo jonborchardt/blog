@@ -676,3 +676,24 @@ Not re-run today:
 - the 1,295 runs and 101 flaky figures;
 - the completion review's "11 of 11";
 - the timing of the second repository's `regression` block.
+
+---
+
+## 7. Validation pass on the finished draft (2026-12-22T06:35Z, 2026-12-21 local)
+
+Checked against orch `main` 8e49be1 again; the whole database was recounted (497 jobs). Every verbatim quote, code block, receipt line and log line in the draft matched its source, and all three figures and the five-row closing table were confirmed. Corrected in the draft:
+
+1. **Counts moved since section 2.** Regression records 95 (92 `passed`, 2 `not-red`, 1 `not-green`, 0 `no-tests`, 0 `exempt`). Orch bug-fix jobs merged since the gate went on: 38 of 38 end on `passed`. Compared merges: 212 of 212 equal (172 `prevented`, 40 `detected`); 224 without comparison is unchanged. The second repository now has two records, both `passed`. Outside orch, 26 bug-fix jobs merged over all time, 24 with no record (the last of those on 2026-12-10). Workflow stops are still 5 jobs.
+2. **"Before the comparison existed on 2026-12-01" mixed clocks.** The first compared merge is 2026-12-01T01:27Z, which is 2026-11-30 local; the comparison code was committed 2026-11-29 local. The post's other dates are local, so it now says "before the first compared merge on 2026-11-30". Four more merges sit in neither group (2 recorded `verified: false`, 2 with no `verified` field), so "another 224" is not the whole remainder.
+3. **0474 "merged with no regression record" was too broad.** The job carries records 53 and 54 (`not-red`) for the earlier head. The merged head has none, because its run came after the retype. The ticket history records the reclassification, not the absence of a record.
+4. **"The next gate refuses" a job-edited policy was wrong.** The refusal sits at completing approve and at the delivery gate (push and PR create); build and simplify completions are not refused for it. `docs/workflow.md`: "`approve` and delivery are refused".
+5. **"A chance red isn't accepted" is instruction text, not code.** The gate accepts any non-zero exit on the red side and cannot tell a chance failure from a real one.
+6. **The red log block is a splice.** Its lines are verbatim, but it drops the `cwd:` line, the nine test-name lines and the `Duration` line, and the `AssertionError` line comes from the stderr part of the same file. The draft now says the log is trimmed and marks the cut.
+7. **Hero alt said "at the base commit".** The red tree is base source under HEAD's tests.
+8. **Two clocks.** The logs print local time (UTC-8) and the timeline figure is UTC; the draft now says so. The logs shown are run 808's pair, the second in the job, and "about six minutes" is per pair.
+
+Caveats confirmed and left as they are: the one-line exemption omits two conditions (every commit the base gained must be one of orch's own verified merges; delivery gate only); `detected` is also the label when the base's rules cannot be read; one mismatch is on record, a hand merge on GitHub, so "on a merge orch made" must stay; no stale-run refusal is on record.
+
+Cross-post notes (not changed here): post 1 says the red run was "on the base commit" (looser than base source under HEAD's tests) and describes the simplify commit as three strings becoming one constant (the diff replaces a four-entry table with a one-branch function). Post 3's "refused at approval and at all four doors" agrees with item 4.
+
+Not verified: when the second repository's policy gained its `regression` block; who typed the 0474 retype (`actor: null`); GitHub's branch-protection settings themselves.
