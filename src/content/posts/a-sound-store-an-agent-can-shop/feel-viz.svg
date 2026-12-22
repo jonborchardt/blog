@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="418" viewBox="0 0 640 418" font-family="system-ui, sans-serif" font-size="13">
+<rect x="96" y="10" width="16" height="12" fill="currentColor" fill-opacity="0.6" />
+<text x="118" y="21" font-size="12" fill="currentColor" fill-opacity="0.85">the word</text>
+<rect x="192" y="10" width="16" height="12" fill="currentColor" fill-opacity="0.28" />
+<text x="214" y="21" font-size="12" fill="currentColor" fill-opacity="0.85">"very" plus the word</text>
+<line x1="96" y1="38" x2="96" y2="388" stroke="currentColor" stroke-opacity="0.25" />
+<text x="96" y="404" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.75">0%</text>
+<line x1="256" y1="38" x2="256" y2="388" stroke="currentColor" stroke-opacity="0.25" />
+<text x="256" y="404" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.75">20%</text>
+<line x1="416" y1="384" x2="416" y2="388" stroke="currentColor" stroke-opacity="0.25" />
+<text x="416" y="404" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.75">40%</text>
+<text x="576" y="404" font-size="11" text-anchor="end" fill="currentColor" fill-opacity="0.75">share of 25,663 clips</text>
+<text x="88" y="56" font-size="12" text-anchor="end" fill="currentColor" font-weight="600">straight</text>
+<rect x="96" y="44" width="420.6" height="14" fill="#f0b35a" />
+<text x="522.6" y="56" font-size="12" fill="currentColor" fill-opacity="0.85">52.6%</text>
+<text x="88" y="76" font-size="12" text-anchor="end" fill="currentColor">narrow</text>
+<rect x="96" y="64" width="70.1" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="166.1" y="64" width="215.5" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="387.6" y="76" font-size="12" fill="currentColor" fill-opacity="0.85">35.7%</text>
+<text x="88" y="96" font-size="12" text-anchor="end" fill="currentColor">swung</text>
+<rect x="96" y="84" width="160.5" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.5" y="84" width="123.9" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.5" y="96" font-size="12" fill="currentColor" fill-opacity="0.85">35.6%</text>
+<text x="88" y="116" font-size="12" text-anchor="end" fill="currentColor">sparse</text>
+<rect x="96" y="104" width="160.1" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.1" y="104" width="124.3" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.4" y="116" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="136" font-size="12" text-anchor="end" fill="currentColor">dark</text>
+<rect x="96" y="124" width="160.7" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.7" y="124" width="123.5" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.3" y="136" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="156" font-size="12" text-anchor="end" fill="currentColor">wide</text>
+<rect x="96" y="144" width="160.2" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.2" y="144" width="124.0" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.2" y="156" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="176" font-size="12" text-anchor="end" fill="currentColor">human</text>
+<rect x="96" y="164" width="160.5" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.5" y="164" width="123.7" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.1" y="176" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="196" font-size="12" text-anchor="end" fill="currentColor">bright</text>
+<rect x="96" y="184" width="160.0" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.0" y="184" width="124.0" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.0" y="196" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="216" font-size="12" text-anchor="end" fill="currentColor">aggressive</text>
+<rect x="96" y="204" width="160.0" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.0" y="204" width="124.1" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.0" y="216" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="236" font-size="12" text-anchor="end" fill="currentColor">massive</text>
+<rect x="96" y="224" width="160.0" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.0" y="224" width="123.9" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="386.0" y="236" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="256" font-size="12" text-anchor="end" fill="currentColor">punchy</text>
+<rect x="96" y="244" width="159.9" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="255.9" y="244" width="124.1" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.9" y="256" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="276" font-size="12" text-anchor="end" fill="currentColor">busy</text>
+<rect x="96" y="264" width="160.4" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.4" y="264" width="123.4" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.8" y="276" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="296" font-size="12" text-anchor="end" fill="currentColor">dry</text>
+<rect x="96" y="284" width="159.8" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="255.8" y="284" width="123.9" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.7" y="296" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="316" font-size="12" text-anchor="end" fill="currentColor">dreamy</text>
+<rect x="96" y="304" width="160.3" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.3" y="304" width="123.4" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.7" y="316" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="336" font-size="12" text-anchor="end" fill="currentColor">smooth</text>
+<rect x="96" y="324" width="160.4" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="256.4" y="324" width="123.3" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.6" y="336" font-size="12" fill="currentColor" fill-opacity="0.85">35.5%</text>
+<text x="88" y="356" font-size="12" text-anchor="end" fill="currentColor">mechanical</text>
+<rect x="96" y="344" width="159.4" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="255.4" y="344" width="124.1" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.5" y="356" font-size="12" fill="currentColor" fill-opacity="0.85">35.4%</text>
+<text x="88" y="376" font-size="12" text-anchor="end" fill="currentColor">light</text>
+<rect x="96" y="364" width="147.5" height="14" fill="currentColor" fill-opacity="0.6" />
+<rect x="243.5" y="364" width="135.6" height="14" fill="currentColor" fill-opacity="0.28" />
+<text x="385.1" y="376" font-size="12" fill="currentColor" fill-opacity="0.85">35.4%</text>
+</svg>
