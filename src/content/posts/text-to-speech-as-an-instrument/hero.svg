@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A speech bubble holding a waveform cut into four word-sized blocks sits above a drum machine grid, and the same blocks land on steps of the bottom row, under a row of hi-hats and a row of kicks.</title>
+  <defs>
+    <rect id="c" x="4" y="4" width="52" height="52" rx="9" fill="none" stroke="#d9dfe3" stroke-width="3"/>
+    <g id="r5"><use href="#c"/><use href="#c" x="60"/><use href="#c" x="120"/><use href="#c" x="180"/><use href="#c" x="240"/></g>
+    <g id="row"><use href="#r5"/><use href="#r5" x="300"/><use href="#r5" x="600"/><use href="#r5" x="900"/><use href="#r5" x="1200"/></g>
+    <!-- a word: a filled step with a scrap of waveform in it -->
+    <g id="word">
+      <rect x="4" y="4" width="52" height="52" rx="9" fill="#006a90"/>
+      <path d="M14 30v0M20 22v16M26 14v32M32 19v22M38 12v36M44 24v12" stroke="#fafcfe" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="word2">
+      <rect x="4" y="4" width="52" height="52" rx="9" fill="#f0b35a"/>
+      <path d="M14 26v8M20 16v28M26 21v18M32 11v38M38 20v20M44 27v6" stroke="#11171d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <circle id="hat" cx="30" cy="30" r="9" fill="#555f69"/>
+    <circle id="kick" cx="30" cy="30" r="19" fill="#11171d"/>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the grid: hats, kicks, and the voice on the bottom row -->
+  <use href="#row" y="300"/>
+  <use href="#row" y="372"/>
+  <use href="#row" y="444"/>
+  <g transform="translate(0,300)">
+    <use href="#hat" x="0"/><use href="#hat" x="120"/><use href="#hat" x="240"/><use href="#hat" x="360"/><use href="#hat" x="480"/><use href="#hat" x="600"/><use href="#hat" x="720"/><use href="#hat" x="840"/><use href="#hat" x="960"/><use href="#hat" x="1080"/><use href="#hat" x="1200"/><use href="#hat" x="1320"/><use href="#hat" x="1440"/>
+  </g>
+  <g transform="translate(0,372)">
+    <use href="#kick" x="60"/><use href="#kick" x="300"/><use href="#kick" x="540"/><use href="#kick" x="780"/><use href="#kick" x="1020"/><use href="#kick" x="1260"/>
+  </g>
+  <g transform="translate(0,444)">
+    <use href="#word" x="120"/><use href="#word2" x="360"/><use href="#word" x="600"/><use href="#word" x="660"/><use href="#word2" x="900"/><use href="#word" x="1080"/><use href="#word2" x="1380"/>
+  </g>
+
+  <!-- the bubble: one spoken line, cut at its words -->
+  <path d="M520 60h460a26 26 0 0 1 26 26v118a26 26 0 0 1-26 26H800l-50 46-50-46H520a26 26 0 0 1-26-26V86a26 26 0 0 1 26-26z" fill="#deeef5" stroke="#006a90" stroke-width="4"/>
+  <g stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M540 145v0M554 128v34M568 108v74M582 120v50M596 100v90M610 126v38" stroke="#006a90"/>
+    <path d="M650 138v14M664 112v66M678 124v42M692 96v98M706 118v54M720 104v82M734 132v26" stroke="#f0b35a"/>
+    <path d="M774 130v30M788 110v70M802 122v46M816 102v86" stroke="#006a90"/>
+    <path d="M856 136v18M870 114v62M884 98v94M898 120v50M912 108v74M926 126v38M940 134v22M954 141v8" stroke="#006a90"/>
+  </g>
+  <g stroke="#11171d" stroke-width="3" stroke-dasharray="6 7" opacity="0.55">
+    <path d="M630 80v130M754 80v130M836 80v130"/>
+  </g>
+</svg>
