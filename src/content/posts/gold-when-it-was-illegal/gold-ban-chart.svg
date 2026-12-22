@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" font-family="system-ui, sans-serif" font-size="13">
+  <!-- x = year end, 1927 .. 2025 over 60 .. 620; y = gold price after inflation, 1927 = 1, log2 scale, 0.5x at y=250, 16x at y=40 -->
+  <!-- banned span: returns of 1933 through 1974, end-1932 (x=88.6) to end-1974 (x=328.6) -->
+  <rect x="88.6" y="40" width="240" height="210" fill="currentColor" fill-opacity="0.08"/>
+  <g stroke="currentColor" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="88.6" y1="40" x2="88.6" y2="250"/><line x1="328.6" y1="40" x2="328.6" y2="250"/>
+  </g>
+  <g stroke="currentColor" stroke-opacity="0.15" stroke-width="1">
+    <line x1="60" y1="208" x2="620" y2="208"/><line x1="60" y1="166" x2="620" y2="166"/><line x1="60" y1="124" x2="620" y2="124"/><line x1="60" y1="82" x2="620" y2="82"/>
+  </g>
+  <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" fill="none">
+    <line x1="60" y1="250" x2="620" y2="250"/><line x1="60" y1="40" x2="60" y2="250"/>
+  </g>
+  <g fill="currentColor" fill-opacity="0.75" text-anchor="end">
+    <text x="52" y="212">1x</text><text x="52" y="170">2x</text><text x="52" y="128">4x</text><text x="52" y="86">8x</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.75" text-anchor="middle">
+    <text x="77" y="270">1930</text><text x="191" y="270">1950</text><text x="306" y="270">1970</text><text x="420" y="270">1990</text><text x="534" y="270">2010</text>
+  </g>
+  <text x="340" y="298" fill="currentColor" text-anchor="middle">gold price after inflation (1927 = 1, log scale)</text>
+  <!-- legal, before the order -->
+  <polyline fill="none" stroke="#006a90" stroke-width="2.5" stroke-linejoin="round" points="60.0,208.0 65.7,207.2 71.4,207.7 77.1,203.6 82.9,209.3 88.6,191.0"/>
+  <!-- banned: a price, not a return anyone here could earn -->
+  <polyline fill="none" stroke="currentColor" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="88.6,191.0 94.3,176.9 100.0,161.1 105.7,162.6 111.4,163.4 117.1,165.2 122.9,163.4 128.6,164.2 134.3,165.6 140.0,171.4 145.7,176.6 151.4,178.4 157.1,179.8 162.9,179.6 168.6,189.7 174.3,194.8 180.0,196.6 185.7,200.8 191.4,198.8 197.1,202.3 202.9,203.0 208.6,203.0 214.3,202.2 220.0,202.5 225.7,204.3 231.4,206.1 237.1,206.9 242.9,208.0 248.6,208.5 254.3,208.9 260.0,209.8 265.7,211.0 271.4,211.6 277.1,212.7 282.9,214.7 288.6,216.8 294.3,212.5 300.0,213.2 305.7,222.5"/>
+  <!-- the 1971 to 1974 rise off the peg, still banned -->
+  <polyline fill="none" stroke="#f0b35a" stroke-width="3.5" stroke-dasharray="6 3" stroke-linejoin="round" points="305.7,222.5 311.4,215.1 317.1,193.0 322.9,164.9 328.6,141.2"/>
+  <!-- legal again -->
+  <polyline fill="none" stroke="#006a90" stroke-width="2.5" stroke-linejoin="round" points="328.6,141.2 334.3,162.5 340.0,167.9 345.7,159.5 351.4,145.7 357.1,103.7 362.9,102.2 368.6,131.3 374.3,124.8 380.0,138.2 385.7,153.6 391.4,152.3 397.1,142.5 402.9,131.8 408.6,144.5 414.3,149.0 420.0,154.5 425.7,161.7 431.4,167.0 437.1,158.8 442.9,161.7 448.6,162.7 454.3,167.5 460.0,183.1 465.7,184.6 471.4,185.7 477.1,191.1 482.9,191.6 488.6,179.2 494.3,169.3 500.0,168.5 505.7,160.6 511.4,149.5 517.1,135.2 522.9,132.7 528.6,120.7 534.3,106.1 540.0,101.0 545.7,98.7 551.4,119.2 557.1,119.5 562.9,127.8 568.6,124.3 574.3,118.4 580.0,120.1 585.7,110.9 591.4,98.6 597.1,105.0 602.9,108.5 608.6,102.9 614.3,90.7 620.0,61.5"/>
+  <!-- annotations -->
+  <text x="208" y="60" fill="currentColor" text-anchor="middle">bullion ownership banned</text>
+  <text x="208" y="77" fill="currentColor" fill-opacity="0.75" text-anchor="middle" font-size="12">1933 through 1974</text>
+  <text x="196" y="236" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">fixed price, losing to inflation</text>
+  <text x="298" y="120" fill="currentColor" text-anchor="end" font-size="12">the rise off the peg,</text>
+  <text x="298" y="136" fill="currentColor" text-anchor="end" font-size="12">1971 to 1974</text>
+  <text x="474" y="60" fill="currentColor" text-anchor="middle">legal to own</text>
+</svg>

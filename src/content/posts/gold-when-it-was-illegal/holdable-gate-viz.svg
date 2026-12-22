@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="hgv-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor" fill-opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- column heads -->
+  <g fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">
+    <text x="130" y="24">what the plan asks for</text>
+    <text x="320" y="24">legal to own that year?</text>
+    <text x="510" y="24">what the household holds</text>
+  </g>
+
+  <!-- row 1: a banned year -->
+  <text x="30" y="62" fill="currentColor" font-weight="600">1970: inside the ban</text>
+  <rect x="30" y="76" width="156" height="40" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="108" y="101" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="186" y="76" width="44" height="40" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="208" y="101" fill="#11171d" text-anchor="middle" font-size="12">gold</text>
+  <line x1="238" y1="96" x2="286" y2="96" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <!-- closed gate: two posts and a bar across -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <line x1="296" y1="66" x2="296" y2="126"/><line x1="344" y1="66" x2="344" y2="126"/>
+    <line x1="296" y1="84" x2="344" y2="84"/><line x1="296" y1="96" x2="344" y2="96"/><line x1="296" y1="108" x2="344" y2="108"/>
+  </g>
+  <line x1="354" y1="96" x2="402" y2="96" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <rect x="410" y="76" width="200" height="40" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <line x1="566" y1="76" x2="566" y2="116" stroke="#006a90" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="488" y="101" fill="#11171d" text-anchor="middle">stock</text>
+  <text x="510" y="136" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">gold's share is spread over the rest</text>
+
+  <!-- row 2: a legal year -->
+  <text x="30" y="182" fill="currentColor" font-weight="600">1980: legal again</text>
+  <rect x="30" y="196" width="156" height="40" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="108" y="221" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="186" y="196" width="44" height="40" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="208" y="221" fill="#11171d" text-anchor="middle" font-size="12">gold</text>
+  <!-- open gate: two posts, the bars drawn back to stubs, one arrow straight through -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <line x1="296" y1="186" x2="296" y2="246"/><line x1="344" y1="186" x2="344" y2="246"/>
+    <line x1="296" y1="204" x2="304" y2="204"/><line x1="296" y1="228" x2="304" y2="228"/>
+    <line x1="344" y1="204" x2="336" y2="204"/><line x1="344" y1="228" x2="336" y2="228"/>
+  </g>
+  <line x1="238" y1="216" x2="402" y2="216" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <rect x="410" y="196" width="156" height="40" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="488" y="221" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="566" y="196" width="44" height="40" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="588" y="221" fill="#11171d" text-anchor="middle" font-size="12">gold</text>
+  <text x="510" y="256" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">unchanged</text>
+
+  <text x="320" y="288" fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">Either way, the gold price history is left exactly as it was.</text>
+</svg>
