@@ -498,3 +498,85 @@ Corrections applied to the draft after the expert checked it against the repo:
 - Prior confidence mode across all stores: 0.5 (596), 0.6 (367), 0.7 (275), 0.8 (184).
 - The "developers overestimate" claim has 28 verdict records in the store, deduped to 5 distinct by (method, document); the site shows "(+3 more)" because four documents touch it.
 - Row C in tier-viz: the Google migrations report is also right 0.50 and the vibe-coding review partly 0.35; Airbnb decides by list order. Left as a simplification.
+
+
+---
+
+## Revision pass (2026-12-21, write-post "revising an existing post")
+
+Re-checked against the authority repo at local `main` `8772126`, read-only. This section supersedes sections 0, 4 and 6 above wherever they disagree; the October text is kept as the record of what the first draft was written from. Scope decided by the author for the rework: the post is about agents, transcripts, claims and documents only. It links no site and no repository, and it does not describe any page a reader could browse. The engine library stays described, not linked.
+
+### What changed in the repo since the first brief
+
+- Nine topics have a committed `report.json` (ai-coding, buy-now-pay-later, get-rich-quick, heat-pumps, inflation-2026, organic-food, software-practices, sovereign-citizens, world-war-3). extended-warranties was researched and parked with no report. A two-source `test-fixture` topic is excluded from every count.
+- The briefs moved to `src/modules/evidence/briefs/` and there are eight: `collect`, `extract`, `merge`, `studies`, `sources`, `evidence`, `revision-note`, `new-sources`.
+- A topic runner (2026-11-01) added agents for listing sources (`collect.md`), judging which new claims are the same proposition (`merge.md`) and finding documents (`studies.md`, "It judges nothing"), with scripts `dedupe`, `collide`, `fetch-doc`, `thin` around them. Earlier topics were listed and merged by hand.
+- The engine's ordering rule has a step 0: per (method, document) only the latest record counts; on an exact tie of weight, method and date the record later in the pooled list wins.
+- Document verdicts recorded since 2026-10-27 carry `applicability` (`direct | partial | contextual`). The engine's `strongest()` does not read it.
+
+### Numbers (all re-run 2026-12-21 from `topics/*/report.json` and the stores)
+
+| Topic | Sources (video + post) | Claims | Document decides | Any document | Right / Partly / Wrong / Untestable / Unknown | Documents cited | Sources below zero | Mean score |
+|---|---|---|---|---|---|---|---|---|
+| ai-coding | 214 (179 + 35) | 385 | 63 | 157 | 157 / 186 / 16 / 17 / 9 | 31 | 1 of 213 | 0.72 |
+| buy-now-pay-later | 74 (61 + 13) | 135 | 47 | 73 | 96 / 27 / 3 / 2 / 7 | 9 | 0 of 74 | 0.92 |
+| get-rich-quick | 171 (146 + 25) | 708 | 66 | 170 | 287 / 251 / 134 / 26 / 10 | 42 | 38 of 171 | 0.42 |
+| heat-pumps | 119 (81 + 38) | 199 | 93 | 148 | 122 / 55 / 17 / 0 / 5 | 29 | 1 of 119 | 0.72 |
+| inflation-2026 | 68 (68 + 0) | 252 | 109 | 122 | 132 / 62 / 46 / 0 / 12 | 17 | 9 of 68 | 0.61 |
+| organic-food | 129 (95 + 34) | 182 | 71 | 111 | 94 / 46 / 34 / 3 / 5 | 39 | 13 of 129 | 0.54 |
+| software-practices | 93 (46 + 47) | 413 | 65 | 184 | 96 / 263 / 4 / 39 / 11 | 42 | 0 of 93 | 0.62 |
+| sovereign-citizens | 134 (101 + 33) | 234 | 112 | 141 | 76 / 17 / 141 / 0 / 0 | 23 | 59 of 134 | 0.15 |
+| world-war-3 | 83 (83 + 0) | 452 | 165 | 293 | 184 / 172 / 66 / 14 / 16 | 49 | 7 of 83 | 0.50 |
+| **Nine topics** | **1,085 (860 + 225)** | **2,960** | **791** | **1,399** | 1,244 / 1,079 / 461 / 101 / 75 | **281** | | |
+
+- Assertions recorded: 7,400. Guess is the deciding verdict: 2,169 of 2,960 (73.3 percent). No document at all: 1,561 (52.7 percent).
+- A document decides right or wrong at 0.75 or more: 153.
+- Overturns (document overrides the guess): 142 = partly to right 62, right to partly 50, partly to wrong 25, right to wrong 3, wrong to partly 2. "True but narrower" is no longer the commonest correction.
+- Claims decided by a document under 0.5 confidence: world-war-3 67 (the earlier report said 68; 67 is what the committed report gives).
+- buy-now-pay-later has zero contested claims (asserted and denied).
+- Top ai-coding source is still the Stanford talk by Joel Becker of METR: bucket 2, novelty 1.87; its single-source claim (right 0.80) earns 0.80 of that.
+- ai-coding has two superseded sources; `changed-minds.json` holds 30 speaker pairs, 2 ruled `changed`, 11 `evolved`, 17 `same`.
+
+### The calibration commit (`c625937`, 2026-10-16), verbatim from its body
+
+"The first pass marked most pitch claims "partly" (right mechanism, wrong scope), which scores +0.5, so only 3 of 127 sources scored negative." "Re-judged 114 pro/pro-hype claims whose winning verdict was a prior "partly": 55 wrong, 53 partly, 6 right." "Batch 2: 45 scheme-pitch videos ... 95 new claims." "Now 172 sources, 38 scoring negative; mean source score 0.71 -> 0.42." Caveat: re-judging and new videos landed together. Current state: 38 of 171 below zero, mean 0.42.
+
+Brief text that came out of it (`extract.md` step 2 and 4, `sources.md` step 4) is quoted in the post verbatim, with inner double quotes changed to single where the post nests them.
+
+### The gate (`src/modules/evidence/thin.ts`; thresholds `minSources 40`, `minStudies 12`, `minDecided 0.5`)
+
+`npx tsx src/modules/evidence/cli-research.ts thin <topic>` (read-only), run on every topic:
+
+| Topic | Output |
+|---|---|
+| ai-coding | THIN: 157 of 385 (41%) |
+| get-rich-quick | THIN: 170 of 708 (24%) |
+| inflation-2026 | THIN: 121 of 252 (48%) |
+| software-practices | THIN: 183 of 413 (44%) |
+| buy-now-pay-later | SUFFICIENT: 73/135 |
+| heat-pumps | SUFFICIENT: 146/199 |
+| organic-food | SUFFICIENT: 108/182 |
+| sovereign-citizens | SUFFICIENT: 141/234 |
+| world-war-3 | SUFFICIENT: 291/452 |
+| extended-warranties | THIN: 11 of the 12 study documents it needs; 62 of 290 (21%) |
+
+The gate's "decided" counts any claim with a document verdict of right, wrong or partly, which is looser than "a document is the deciding verdict" (extended-warranties: 24 of 290 by the stricter measure). Only buy-now-pay-later and extended-warranties went through the runner; the other seven topics predate it. Parked reason as recorded: "the topic is thin: 11 of the 12 study documents it needs; 62 of 290 claims decided by a study (21%, under the 50% it needs) after 3 study rounds". Run summary (commit `ba294cb`): 67 videos and 23 posts collected, 86 fetched, 290 claims, three study rounds, 11 documents, 70 verdicts on 62 claims.
+
+Three fixes from that run, all 2026-11-01: `33166c2` (merge agent named a later batch's text as canonical; first mention in record order is now the creation), `9ab2c6f` (checking agent wrote an id the store lacks; the check now names the nearest), `81a7f55` (sources with no claims looped extract, merge, record; the runner now remembers what was read).
+
+### The end-to-end claim: `heat-pumps/heating-heat-pump-costs-less-natural`
+
+Created in an extraction batch (entry quoted in the post verbatim, source id omitted on purpose), reused by 25 later mentions, 10 of them denying. Store: 16 assert, 10 deny. Verdicts in recorded order, all dated 2026-10-18: guess partly 0.5; Wilson 2024 partly 0.55; EIA state prices partly 0.40; Edwards 2024 wrong 0.50; RMI 2018 wrong 0.50; Cadmus 2016 wrong 0.50; PNNL 2025 wrong 0.20; Bernard 2024 (NBER, UK) wrong 0.55; Canadian Climate Institute 2023 partly 0.40. Report row: `strongest: source`, `effective: wrong`, `confidence: 0.55`, deciding note about UK gas boilers on a flat tariff ("boilers, not furnaces"). Band: "leans wrong". Name no channel on either side of this claim.
+
+The merge example in the post is group 3 of the topic's merge file: three ductwork wordings became one claim.
+
+### Visuals after the rework
+
+- `claim-viz.svg`, `tier-viz.svg`: unchanged, still accurate.
+- `pipeline-viz.svg`: redrawn as five agent steps alternating with five script steps and the gate.
+- `tie-viz.svg`: new, the nine verdicts above on a confidence axis.
+- `gate-chart.svg`: new, replaces `mix-chart.svg`; per topic, the gate's share and the document-decides share against the 50 percent line.
+
+### Left out on purpose
+
+Costs per run, anything about a public site or its labels, the names of channels and sellers, the name of the developer behind the two superseded sources, and any link into either repository.

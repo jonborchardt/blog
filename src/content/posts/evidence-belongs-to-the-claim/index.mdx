@@ -1,6 +1,6 @@
 ---
 title: Evidence belongs to the claim, not the video
-description: "A YouTube and blog fact-checker: claims extracted once, judged by a capped AI guess and then by studies, with every source scored on the claims it makes."
+description: "Agents pull the claims out of YouTube transcripts once; a capped AI guess and then studies judge them, and every source is scored on the claims it makes."
 publishedAt: 2026-10-17
 series: video-knowledge
 seriesOrder: 2
@@ -13,26 +13,28 @@ draft: true
 ---
 
 import Aside from "@/components/blog/Aside.astro";
-import Callout from "@/components/blog/Callout.astro";
 import VizFigure from "@/components/blog/VizFigure.astro";
 import ClaimViz from "./claim-viz.svg";
 import TierViz from "./tier-viz.svg";
 import PipelineViz from "./pipeline-viz.svg";
-import MixChart from "./mix-chart.svg";
+import TieViz from "./tie-viz.svg";
+import GateChart from "./gate-chart.svg";
 
 YouTube knows what I'm interested in, so every day it hands me a confident twenty-minute video about AI coding tools, or day trading, or what tariffs do to prices. The good ones and the bad ones have the same thumbnails and the same production quality. The only way I've found to tell them apart is to read the studies myself.
 
-[Video knowledge](https://jonborchardt.github.io/video-knowledge/) does that reading for me. It pulls the claims out of hundreds of videos and blog posts, merges them into one list per topic, judges each claim, checks it against studies, data releases and reports, and scores every source on the claims it makes. The site is static, every study verdict links to the lines it rests on, and the [repo](https://github.com/jonborchardt/video-knowledge) is public.
+So I pointed agents at the transcripts. They pull the claims out of videos and blog posts, merge them into one list per topic, guess at each claim, and then check it against studies, data releases and court rulings, citing the lines. At last count that's 1,085 sources and 2,960 claims across nine topics, with 281 documents behind the verdicts.
 
-It grew out of [the retirement-video pipeline](/simulator-watches-retirement-youtube/) in my simulator, where a video's claims became experiment rows the engine could run. The general version has no simulator to settle anything, so it needed a different arbiter, and the decision that made it work isn't a model. It's where the evidence lives.
+My first attempt read one show: I pulled the claims out of [218 Why Files transcripts](/why-files-contradiction-index/) and let the episodes check each other. That taught me that the claim is the unit, that a source's stance matters as much as the truth, and that one quoted sentence is the right size for evidence. The direct ancestor is [the retirement-video pipeline](/simulator-watches-retirement-youtube/) in my simulator, where a video's claims became experiments the engine could run. This version has no simulator to settle anything, so the claims are checked against documents from outside the videos. What made that work isn't a model. It's where the evidence lives.
 
 ## One claim, many sources, one verdict
 
-A video isn't the unit of truth; a claim is. Each source gets reduced to the four to twelve distinct, testable claims a viewer would walk away believing, each with a verbatim quote of at most 25 words. Before an agent creates a claim it reads the whole catalog for the topic and reuses an existing claim whenever the meaning matches, however the video worded it. The same claim from twenty videos is one record with twenty sources behind it, and a source that argues against a claim is recorded as denying it.
+A video isn't the unit of truth; a claim is. Each source gets reduced to the four to twelve distinct, testable claims a viewer would walk away believing, each with a verbatim quote of at most 25 words. Before an agent creates a claim it reads the topic's whole catalog and reuses an existing claim whenever the meaning matches, however the video worded it. The same claim from twenty videos is one record with twenty sources behind it, and a source that argues against a claim is recorded as denying it.
 
-A verdict is recorded once, on the claim. Every source that makes the claim inherits it, including a source added next month. Adding a source never re-judges anything, and scoring a source costs nothing extra: its score is an average over verdicts that already exist.
+A claim's text is one line about a mechanism, with no numbers that belong to one source: "Weight returns after stopping the drug", not "Two-thirds regained within a year". A claim about a changing condition carries a period in brackets, and the same sentence in another period is a different claim. "Gasoline is cheaper now than it was under the previous administration" exists four times in the inflation topic: right for 2025, for December 2025 and for early 2026, and wrong for spring 2026. Nobody in the corpus asserts the spring 2026 one. Two sources deny it, and they're scored as right for doing so.
 
-"Developers overestimate how much AI tools speed them up" was asserted by 21 sources at last count. Five verdicts sit on it: the METR 2025 trial (right, 0.80), the AI guess (right), a Copilot trial that cut the other way (wrong, 0.45), the METR 2026 update (partly, 0.35) and an Anthropic internal study (unknown). The strongest decides, the rest show as context, and all 21 sources carry "very likely right".
+A verdict is recorded once and belongs to the claim. (In the files it's attached to the first source that makes the claim, and the report pools every verdict on a claim.) Every source that makes the claim inherits it, including a source added next month. Adding a source never re-judges anything, and scoring a source costs nothing extra: its score is an average over verdicts that already exist.
+
+"Developers overestimate how much AI tools speed them up" is asserted by 21 sources. Five verdicts sit on it: the METR 2025 trial (right, 0.80), the AI guess (right), a Copilot trial that cut the other way (wrong, 0.45), the METR 2026 update (partly, 0.35) and an Anthropic internal study (unknown). The strongest decides, the rest stay as context, and all 21 sources carry "very likely right".
 
 <VizFigure
   name="Evidence attached to one claim rather than to its sources"
@@ -41,11 +43,11 @@ A verdict is recorded once, on the claim. Every source that makes the claim inhe
   <ClaimViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
-The METR trial is also the single most quotable thing in the corpus. Developers forecast a 24 percent speedup, afterwards estimated 20 percent, and were measured 19 percent slower on their own mature repositories. The videos repeat the prediction. The claim carries the result.
+The note on the deciding verdict is the trial's result: developers forecast a 24 percent speedup, afterwards estimated 20 percent, and were measured 19 percent slower on their own mature repositories. The videos repeat the prediction. The claim carries the result.
 
 ## The AI guess counts for at most half
 
-Every claim gets a verdict the moment it's created: the extracting agent's guess from general knowledge, with a one-line reason and a confidence. Agents like to write 0.6 to 0.8. The store keeps the number and ignores anything above 0.5. Here's the whole rule, from the engine library:
+Every claim gets a verdict the moment it's created: the extracting agent's guess from general knowledge, with a one-line reason and a confidence. Agents like to write 0.6 to 0.8. The store keeps the number and ignores anything above 0.5. The rule is short. It's in the engine, a small TypeScript library that lives in a private repository of mine:
 
 ```ts
 export const PRIOR_CAP = 0.5;
@@ -53,7 +55,7 @@ export const weight = (v: VerdictRecord): number =>
   v.method === "prior" ? Math.min(v.confidence ?? 0, PRIOR_CAP) : (v.confidence ?? 0);
 ```
 
-The deciding verdict on a claim is chosen in order: a judgment (right, wrong, partly) beats unknown or untestable; then the higher weight; on equal weight the stronger method, a study over a guess; then the later date. So a study at 0.5 overrides any guess, a study at 0.3 is kept and shown as context under the guess, and an inconclusive study never erases a judgment.
+The deciding verdict on a claim is chosen in order. First, only the latest record per document counts, which is how a verdict gets re-judged or retracted. Then a judgment (right, wrong, partly) beats unknown or untestable; then the higher weight; on equal weight the stronger method, a study over a guess; then the later record. So a study at 0.5 overrides any guess, a study at 0.3 is kept as context under the guess, and an inconclusive study never erases a judgment.
 
 <VizFigure
   name="The two-tier verdict rule on three real claims"
@@ -62,72 +64,148 @@ The deciding verdict on a claim is chosen in order: a judgment (right, wrong, pa
   <TierViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
-The site makes the tier visible. Verdicts are labeled by band, "almost certainly" from 0.9, "very likely" from 0.75, "probably" from 0.6, and anything under 0.6 is "leans" with a dashed border, so a guess never looks settled. No AI-decided claim can show above 50 percent, and a test asserts it.
+The wording of a verdict comes from the same number: "almost certainly" from 0.9, "very likely" from 0.75, "probably" from 0.6, and anything under 0.6 only "leans". A claim the guess decides can never read stronger than "leans", and a test fails if one shows above 50 percent.
 
-The agent is also told how to guess: judge the claim as worded, not the kindest reading; a sweeping scope ("anyone", "always", "replaces most") that base rates contradict is wrong, not partly; self-reported and vendor numbers are unknown until independently measured; lean neither skeptical nor promotional.
+The guess still decides 2,169 of the 2,960 claims. A document decides the other 791, and only 153 of those come out right or wrong at 0.75 or better. Most of what the videos say is still unmeasured, and the cap is what keeps that visible.
+
+## The first grading pass was too kind
+
+A source's score is the mean, over the claims it makes, of right counted as 1, partly as 0.5 and wrong as minus 1, with the sign flipped when the source denies the claim. Unknown and untestable claims are left out, and the mean is bucketed into four labels: mostly wrong, mixed, mostly right, right.
+
+That plus 0.5 for "partly" hid the bad sources. My first pass over the get-rich-quick videos marked most of the pitch claims "partly": there's a real mechanism under "Trading a funded prop-firm account can replace a full-time income", and it's the scope that's off. A seller whose every promise has a real mechanism under it averages out as mostly right. Only 3 of 127 sources scored below zero, in a topic called get rich quick.
+
+I re-judged the 114 favorable claims whose deciding verdict was a guessed "partly". 55 moved to wrong, 53 stayed and 6 moved to right. The same commit added 45 more scheme-pitch videos, so it isn't a clean before and after, but when it landed 38 of 172 sources scored below zero and the mean source score had dropped from 0.71 to 0.42. Both numbers still held at last count.
+
+The fix that lasted is in the briefs. The extraction brief now says:
+
+> A sweeping scope ("any", "anyone", "always", "in days", "replaces most") or size that the base rates contradict makes the claim wrong, even if a real mechanism sits underneath ("any side hustle can scale to millions" is wrong, not partly).
+
+A source selling something "is judged on its pitch: put the promises it is built on first, and don't let its passing disclaimers ('results not typical', 'it takes work') fill the list." The checking brief got the matching line: "A narrow study limits a general claim ('partly'); it doesn't refute it. But a base rate that contradicts the claim's promise does."
+
+The guess is wrong in both directions. Across the nine topics a document has overturned it 142 times: 62 from partly to right, 50 from right to partly, 28 toward wrong and 2 from wrong to partly. The debunkers overreach too: "Becoming consistently profitable at day trading takes years, so keep a day job" was guessed right at 0.8; a Brazilian panel of 1,551 day traders finds no learning at all, and the claim is now partly at 0.5. And the guess can be too timid: "A war with Iran would close the Strait of Hormuz and send oil prices soaring" was guessed partly at 0.45 and is right at 0.80, because it happened.
+
+A separate novelty score rewards being right about something few others say: each correct claim earns its confidence divided by the number of sources taking the same stance. The top AI-coding source, a Stanford talk by METR's Joel Becker, gets almost half its novelty from one claim nobody else makes: randomized uplift studies are getting harder to run because the developers who expect the most benefit refuse to work without AI.
 
 ## Agents read, scripts keep the store valid
 
-The agents never touch the store. An extracting agent gets a written brief, a slice of transcripts of about 400 thousand characters and the topic's full claim catalog, writes one JSON file, and runs nothing else. A checking agent gets the same brief shape, a few documents and the claims list, and records a verdict only where a passage really bears on a claim as stated, citing the line range in the committed text of the document.
+The agents never touch the store. Each one gets a written brief (there are eight) and its inputs, writes one JSON file, and runs nothing else. An extracting agent gets a slice of transcripts of about 400 thousand characters and the topic's full claim catalog. A checking agent gets a few documents and the claims list, and records a verdict only where a passage really bears on a claim as stated, citing the line range in the saved text of the document.
 
-Everything between those files and the published page is a script: fetching captions and articles, merging the duplicate claims that parallel agents invent independently, recording batches and study verdicts, writing the report. The recorder rejects an unknown claim id, a judgment without a confidence, a verdict on a claim the source doesn't assert, and a new claim that's a near-duplicate of an existing one, and it validates the whole store after every batch. The rule in the repo's instructions is one line: never hand-edit the store.
+Everything between those files is a script. The recorder rejects an unknown claim id, a judgment without a confidence, a verdict on a claim the source doesn't assert, and a new claim whose wording overlaps an existing one too closely (0.6 or more on shared words and word pairs, halved when exactly one of the two is negated). It validates the whole store after every batch. The rule in the project's instructions is one line: never hand-edit the store.
+
+Word overlap catches a repeat. It can't tell that two extractors working in parallel invented the same claim in different words, so that judgment goes to an agent too. One script folds the exact repeats, a second flags the look-alikes, a merge agent decides which wordings are one proposition, and a script applies its answer. In the heat-pump topic, "Existing ductwork can be too small for the airflow a heat pump needs", "Ductwork sized for a gas furnace can be too small for a heat pump to deliver enough heat" and a third wording about lower-temperature air became one claim.
 
 <VizFigure
-  name="The pipeline from URL lists to the published site"
-  summary="Scripts fetch, list, merge, record and report; agents sit at two points only, extracting claims with AI guesses and checking claims against documents, and each writes one JSON file that a script validates before anything reaches the store."
+  name="The pipeline from source lists to scored sources"
+  summary="Five agents alternate with five scripts: an agent lists sources, extracts claims, judges which new claims are the same, finds documents and checks claims against them, and after each one a script checks the file it wrote and records it; a final script parks a topic that has too little evidence."
 >
   <PipelineViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
+The listing and merging agents arrived in November with a runner that takes a topic from proposal to report unattended; before that I made the lists by hand. Its first real runs broke the merge step. The merge agent picked, as the canonical wording, a claim text that a later batch created, so the earlier references pointed at a claim that didn't exist yet and the recorder refused them. A checking agent wrote a claim id the store didn't have, and the recorder refused the whole file. And three sources with nothing extractable in them sent the run around the extract, merge, record loop again and again. Each fix went into a script: the first mention in record order is now the creation, a bad id comes back to the agent with the nearest real one, and the runner remembers which sources an agent has already read. None of those failures wrote a wrong record.
+
 <Aside>
-  The engine is a small TypeScript library in another repository. Its agent contract is copied into video-knowledge as `.claude/skills/watcher/SKILL.md`, and the two briefs the agents actually receive live in `scripts/briefs/`.
+  The engine's agent contract is copied into this project as a skill file, and the eight briefs live beside the evidence code in `src/modules/evidence/briefs/`: collect, extract, merge, studies, sources, evidence, a revision note and a scan for new sources.
 </Aside>
 
-## A claim is worded to be judged
+## One claim, start to finish
 
-Canonical claim text is one line, mechanism-level, with no numbers that belong to one source: "Weight returns after stopping the drug", not "Two-thirds regained within a year of stopping". A new claim is rejected as a near-duplicate when its overlap with an existing claim in the topic scores 0.6 or more on a stemmed-word Jaccard measure, halved when exactly one of the two texts is negated. The comment above that function calls it a word-overlap heuristic and names embeddings as the upgrade for the day agents start creating duplicates it should have caught.
+"Heating with a heat pump costs less than heating with a natural gas furnace" is the most contested practical claim in the heat-pump topic. An extracting agent created it from one video with this entry: the text, the quote, the guess and which way the claim cuts.
 
-Claims about a changing condition carry a bracketed period, and the same sentence in another period is a different claim. "Gasoline is cheaper now than it was under the previous administration" exists four times in the inflation topic: right in 2025, right in December 2025, right in early 2026, and wrong in spring 2026, when the Iran war put prices well above the previous administration's average. The verdict applies to one claim, in one period, against one body of evidence, and not to the person who said it.
+```json
+{
+  "n": "Heating with a heat pump costs less than heating with a natural gas furnace",
+  "q": "a well-designed heat pump that's using one or more of these other levers should cost less to run than a boiler.",
+  "v": ["partly", 0.5, "US modelling finds efficient heat pumps lower bills for many gas-heated homes, but where gas is cheap relative to electricity many see higher bills."],
+  "l": "pro"
+}
+```
 
-## Scoring the sources
+Twenty-five later mentions reuse it, ten of them marked as denying it:
 
-A source's score is the mean, over its assertions, of right counted as 1, partly as 0.5 and wrong as minus 1, with the sign flipped when the source denies the claim. Unknown and untestable claims are left out, and the mean is bucketed into four labels: mostly wrong, mixed, mostly right, right. A separate novelty score rewards being right about something few others say: each correct assertion earns the claim's confidence divided by the number of sources taking the same stance, so one lucky claim can't outrank many. The top AI-coding source at the time of writing, a Stanford talk by METR's Joel Becker, owes most of its novelty to a claim nobody else makes: that randomized uplift studies are getting harder to run because the developers who expect the most benefit refuse to work without AI.
+```json
+{
+  "n2": "Heating with a heat pump costs less than heating with a natural gas furnace",
+  "s": "d",
+  "q": "when you're told that having a heat pump will save you money, the reality is for most people, that is not true"
+}
+```
 
-When a speaker reverses an earlier position in a later source, the old source stays listed but its stances stop counting, while any evidence recorded on it still counts for the claim.
-
-## Four topics so far
-
-AI tools and coding, get-rich-quick schemes, inflation and tariffs in 2026, and software practices: a little over five hundred sources and seventeen hundred claims as of mid-October 2026, checked against 73 studies, data releases and reports.
+That's 16 sources asserting and 10 denying. Then the checking agents read the topic's documents against the claim list, and eight of them had a passage that bears on this claim.
 
 <VizFigure
-  name="Verdict mix and study coverage per topic, mid-October 2026"
-  summary="Partly is the largest verdict in AI coding and software practices, wrong is large only in get-rich-quick and inflation, and the share of claims a study decides ranges from 8 percent in get-rich-quick to 42 percent in inflation, where official data series settle factual claims cheaply."
+  name="Nine verdicts on one heat-pump claim"
+  summary="The AI guess sits at the 0.5 cap as partly; eight documents range from 0.20 to 0.55, five saying wrong and three partly; two tie for strongest at 0.55, a US modeling study saying partly and a UK study saying wrong, and the UK study decides because it was recorded later."
   data={{
-    caption: "Claims per topic by effective verdict, and study coverage, 2026-10-16",
-    columns: ["Topic", "Claims", "Right", "Partly", "Wrong", "Untestable", "Unknown", "Any study document", "Study decides"],
+    caption: "Verdicts on the claim that heating with a heat pump costs less than a gas furnace, in recorded order",
+    columns: ["Verdict from", "Verdict", "Confidence"],
     rows: [
-      ["AI tools and coding", 385, 155, 188, 16, 17, 9, 138, 54],
-      ["Get rich quick", 708, 290, 247, 134, 27, 10, 149, 59],
-      ["Inflation, gas and tariffs 2026", 252, 132, 61, 46, 0, 13, 120, 107],
-      ["Software practices", 413, 97, 259, 5, 40, 12, 172, 59],
+      ["AI guess", "partly", 0.5],
+      ["Wilson 2024, US modeling (NREL and LBNL)", "partly", 0.55],
+      ["EIA state residential energy prices", "partly", 0.4],
+      ["Edwards 2024, US heat pump bill savings", "wrong", 0.5],
+      ["RMI 2018, retrofits in four US cities", "wrong", 0.5],
+      ["Cadmus 2016, mini-split field test", "wrong", 0.5],
+      ["PNNL 2025, owner survey comments", "wrong", 0.2],
+      ["Bernard 2024, UK heat pumps and gas boilers (NBER)", "wrong", 0.55],
+      ["Canadian Climate Institute 2023, lifetime cost modeling", "partly", 0.4],
     ],
   }}
 >
-  <MixChart class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <TieViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
 
-The studies corrected the guess in both directions. Of the 66 claims where a study overturned the AI guess at that count, 30 moved from right to partly, 19 from partly to right, 16 moved toward wrong and one from wrong to partly. The commonest correction was "true, but narrower than claimed", and the debunkers overreach too: "Becoming consistently profitable at day trading takes years, so keep a day job" was guessed right at 0.8; the Brazilian day-trader panel finds no learning at all, and the claim is now partly at 0.5.
+The guess weighs 0.5 and two documents sit just above it at 0.55. The US modeling study says partly: the share of gas-heated homes with lower bills runs from 38 percent with minimum-efficiency equipment to 99 percent with the best. The UK study says wrong: on a standard flat tariff, heat pumps cost about £190 more a year to run than the gas boilers they replaced. Same method, same confidence, same date, so the rule falls through to its last line and the record that comes later wins. The claim is wrong at 0.55, which reads "leans wrong". The 16 sources that assert it each take a minus 1 and the 10 that deny it a plus 1.
+
+I don't think that's a good outcome. The deciding passage is about UK boilers and the claim is about furnaces (the recorded note says so itself), and it beat a US study that says "it depends on the equipment" by its position in a list. The word "leans" reports the uncertainty correctly. The score doesn't: a minus 1 at 0.55 costs a source exactly what a minus 1 at 0.95 does.
+
+What I built afterwards is a reach level on every new document verdict. The checking agent has to say whether a passage is `direct` (it measures the claim's own outcome in its own setting), `partial` (a narrower or different setting, or a proxy) or `contextual` (background), and why. The UK passage would be partial. The rule that picks the deciding verdict doesn't read that field yet.
+
+## The topic it refused
+
+The runner ends with a gate. A topic needs 40 sources with captions, 12 documents, and a document judgment on half its claims, or the runner goes looking for more documents; after three rounds it parks the topic and records why.
+
+Extended warranties was the first topic it parked. Ninety sources collected, 86 fetched, 290 claims after extraction and merging, and three rounds of searching turned up 11 documents that judged 62 of the claims. The reason it recorded:
+
+```text
+the topic is thin: 11 of the 12 study documents it needs; 62 of 290 claims
+decided by a study (21%, under the 50% it needs) after 3 study rounds
+```
+
+Buy now, pay later went through the same day and passed with 73 of 135. Extended warranties got no report and no scores. The claims and the reason sit in the files, and that's all.
+
+<VizFigure
+  name="The evidence gate run over every topic"
+  summary="Five topics clear the 50 percent line, from heat pumps at 73 percent down to buy now, pay later at 54; inflation, software practices, AI coding and get rich quick fall under it at 48, 44, 41 and 24 percent, and extended warranties, the one topic the gate actually parked, sits at 21 percent."
+  data={{
+    caption: "Claims per topic with a document judgment (the gate's measure) and with a document as the deciding verdict",
+    columns: ["Topic", "Claims", "A document judges the claim", "Share", "A document decides", "Gate"],
+    rows: [
+      ["Heat pumps", 199, 146, "73%", 93, "sufficient"],
+      ["World War 3", 452, 291, "64%", 165, "sufficient"],
+      ["Sovereign citizens", 234, 141, "60%", 112, "sufficient"],
+      ["Organic food", 182, 108, "59%", 71, "sufficient"],
+      ["Buy now, pay later", 135, 73, "54%", 47, "sufficient (passed in the real run)"],
+      ["Inflation, gas and tariffs 2026", 252, 121, "48%", 109, "thin"],
+      ["Software practices", 413, 183, "44%", 65, "thin"],
+      ["AI tools and coding", 385, 157, "41%", 63, "thin"],
+      ["Get rich quick", 708, 170, "24%", 66, "thin"],
+      ["Extended warranties", 290, 62, "21%", 24, "thin (parked in the real run)"],
+    ],
+  }}
+>
+  <GateChart class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+Then I ran the gate backwards over the topics that predate it. The four I started with all fail: AI coding, get rich quick, inflation and software practices, the topics most of this post's examples come from. The METR claim and the day-trading claim have documents behind them. Their topics as a whole don't clear the bar I set two weeks after adding them by hand. And the gate's measure is the generous one: it counts any document judgment, including the weak ones a guess outweighs.
 
 ## What it can't do
 
-Two-thirds of all claims rest on the AI guess alone. Coverage is uneven in a way that reflects the evidence rather than the method: official data series decide 42 percent of the inflation claims, while get-rich-quick pitches are about hypothetical individuals and few datasets exist, so 8 percent are decided there. A missing study verdict means unchecked, not unsupported.
+About half the claims, 1,561 of 2,960, have never been checked against a document. A missing study verdict means unchecked, not unsupported.
 
-"Study" is broad. The documents include randomized trials and field studies, but also statistics releases, central-bank staff reports, regulator complaints, a vendor engineering post and an internal company study. The confidence on each verdict is how strongly that document settles the claim as stated, given its design and sample, not the publisher's reputation.
+The score belongs to the uploader, not the speaker. There's no speaker in the data, so a news clip of somebody's speech scores the channel that posted it. And a score only means something inside its topic, among sources that disagree: buy now, pay later has a mean source score of 0.92 and not one claim that some sources assert and others deny, so it separates nobody. The listing brief now warns that a topic seeded only with debunkers judges nothing.
 
-The AI guess isn't evidence. It's a capped starting point that a study can overturn, and the site says so on every claim it decides.
+"Study" is broad. The documents include randomized trials and field studies, but also statistics releases, court opinions, statutes, a federal regulation and forecasting-market questions. The confidence on a verdict is how strongly that document settles the claim as stated, not the publisher's reputation, and it isn't comparable across topics: in the World War 3 topic 67 claims are decided by a document at under 0.5, because the guess was missing or weaker still.
 
-I built this because I was tired of taking a thumbnail's word for it, and the feature I use most is the plain one: open a source's page, see which of its claims a study has actually settled, and weigh the rest accordingly. The verdicts update as evidence is added, so a page is worth a second look.
+Changing minds is mostly unexercised. When a speaker reverses an earlier position, the old source stays listed and its stances stop counting; a pass over 30 speaker pairs found two real reversals, both by the same person. A scan for new documents exists and has run on one topic, and I can't yet point at a verdict it changed.
 
-<Callout variant="note" title="What comes next in this series">
-  One post per topic: what the AI-coding videos get right, who gets rich from get-rich-quick, the 2026 inflation claims against the BLS and EIA series, and which software practices the evidence actually backs. Send a topic and a list of URLs and it becomes a page.
-</Callout>
+If you're building something like this, here's what I'd copy. Store the verdict on the claim, so sources are only stances. Cap the model's own opinion below anything you can cite. Read your "partly" pile before you trust an average. And give the pipeline a way to say "not enough", about a claim and about a whole topic. The next thing I'm changing is the tie-break, so that a study of UK boilers can't outvote a study of US furnaces by showing up later in a list.
