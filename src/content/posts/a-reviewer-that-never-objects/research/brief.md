@@ -224,6 +224,27 @@ Avoid framing it as "the cheaper model won". The data cannot carry that, and sec
 - **Findings and builder figures:** no dashboard was running, and none was started. A `VACUUM INTO` snapshot was taken from a read-only connection into a scratch directory outside both repositories, orch's own `agents()` function from `src/server/api.ts` was run on that copy, and the snapshot was deleted.
 - **Repo untouched:** nothing in the orch repo or its live database was written. `git status` is clean.
 
+## Validation pass on the finished draft (2026-12-22 06:35 UTC, orch at `8e49be1`)
+
+Every number, quote and figure in the draft was rechecked against the repo and the database (read-only). No factual errors. All closed-window figures are confirmed frozen. The "as of December 21" figures are accurate for that date in local time (the reviewer table matched exactly between 03:33 and 04:08 UTC on 12-22); they have drifted since (security 663 / 10, UX 281 / 65, Fable 87.6%).
+
+Corrected in the post:
+
+- **"about 155 jobs each"** was loose. On December 21 the rates sat over 154 Opus jobs and 159 Fable jobs. Now "about 155 and 160 jobs".
+- **"All three of Sonnet's objections were accessibility findings."** They are three `changes` verdicts from the accessibility role. Two of those rounds have no `[BLOCKING]` line in the consolidated review, and the third's only blocking line is tagged `ux`, so "findings" (orch's term for attributed blocking lines) was the wrong word. Now "came from the accessibility reviewer".
+- **The window is the span in which the four roles' reviews carry both models, not the span the pools held both.** Both aliases were drawn from 2026-11-26 04:09 UTC, and the window's last 98 minutes are jobs drawn before the removal. The post now attaches the timestamps to the reviews, not to the pools.
+
+Caveats the expert raised, left to the author:
+
+- **Tokens.** "orch doesn't record tokens per review" is literally true, but orch has recorded tokens per role per session since 2026-11-28 17:45 UTC, about five hours before the window closed. Only 11 of the 73 jobs that drew Sonnet for one of the four roles have it. `docs/decisions/2026-11-25-attributed-findings.md` still says "Per-review tokens need ticket 0083", which is stale.
+- **"One reviewer" and the 111.** The 111 is one model alias across three reviewer roles. The body says so; the frontmatter description says "one reviewer".
+- **Findings are credits, not findings.** The read model credits every reviewer named on a blocking line, so a line tagged to two Haiku reviewers counts twice. The gate checks that a tagged reviewer recorded a review that round, not that its verdict was `changes`: 15 of the 187 Haiku credits name a reviewer whose verdict that round was `pass`. One blocking line co-tagged to Sonnet's UI design reviewer (verdict `pass`) is credited to Sonnet as a real catch; "asked for nothing" is true by verdict, which is how the post defines an objection.
+- **"Whole record" for findings starts 2026-11-25**, when attribution began. Earlier consolidations and open findings are excluded.
+- **65 to 68.** 67 verdicts existed at the removal commit and one arrived after the merge; two of the three extra came while the removal was being built.
+- **One exception to "a later pool edit doesn't touch a running job":** a model-limit fallback can switch a role's model mid-job using the current pool. It has fired only for builder and spec writer, never for a reviewer.
+- **Builder comparison exclusions:** jobs from before draws were recorded, and 25 jobs that fell back from Fable to Opus.
+- **Security's 1.5% blends two eras** (7 of 170 before models were recorded, 3 of 503 on recorded Opus as of this pass).
+
 ## Appended from the outline report (model versions)
 
 orch's records hold only aliases. Claude Code's own session transcripts for factory job worktrees (outside the repository) show `claude-sonnet-5-5` as the only Sonnet id and `claude-haiku-5-5` as the only Haiku id on any assistant message in the comparison window. That the ids ran in factory sessions in the window is verified; that the aliases mapped to them is inferred (no other id appears), and the transcripts do not tie a model id to a named review. Safe sentence: "the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time", never "review X was written by model Y".
