@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="326" viewBox="0 0 640 326" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="cohv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/>
+    </marker>
+  </defs>
+
+  <!-- the cut-off -->
+  <text x="430" y="22" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">--until 2026-11-29T02:15:00Z</text>
+  <path d="M430 32 V262" stroke="#f0b35a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- time axis -->
+  <path d="M40 262 H598" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#cohv-arrow)"/>
+  <text x="600" y="254" text-anchor="end" fill="currentColor" fill-opacity="0.8" font-size="12">time</text>
+
+  <!-- jobs that finished before the cut-off: created to finished -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="60" y="48" width="120" height="14" rx="3"/>
+    <rect x="110" y="73" width="140" height="14" rx="3"/>
+    <rect x="90" y="98" width="240" height="14" rx="3"/>
+    <rect x="230" y="123" width="150" height="14" rx="3"/>
+    <rect x="300" y="148" width="115" height="14" rx="3"/>
+  </g>
+  <g fill="#006a90">
+    <circle cx="180" cy="55" r="5"/>
+    <circle cx="250" cy="80" r="5"/>
+    <circle cx="330" cy="105" r="5"/>
+    <circle cx="380" cy="130" r="5"/>
+    <circle cx="415" cy="155" r="5"/>
+  </g>
+
+  <!-- jobs that finished after it: left out whole -->
+  <g fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4">
+    <rect x="350" y="173" width="150" height="14" rx="3"/>
+    <rect x="395" y="198" width="150" height="14" rx="3"/>
+    <rect x="455" y="223" width="130" height="14" rx="3"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <circle cx="500" cy="180" r="5"/>
+    <circle cx="545" cy="205" r="5"/>
+    <circle cx="585" cy="230" r="5"/>
+  </g>
+  <text x="44" y="190" fill="currentColor" fill-opacity="0.85" font-size="12">started before, finished after:</text>
+  <text x="44" y="206" fill="currentColor" fill-opacity="0.85" font-size="12">left out whole, with every event</text>
+  <path d="M232 192 H342" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+
+  <!-- the counts -->
+  <text x="420" y="286" text-anchor="end" fill="currentColor">finished before: 130 of 155</text>
+  <text x="440" y="286" fill="currentColor">six finished after</text>
+  <text x="320" y="312" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="12">Without --until, the same database read 133 of 161.</text>
+</svg>
