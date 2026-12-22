@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>Two identical paths side by side: on the upper one a ticket card is stopped by a locked gate, on the lower one a card walks past a paper sign that only asks</title>
+  <defs>
+    <g id="card">
+      <rect x="-45" y="-30" width="90" height="60" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+      <line x1="-25" y1="-8" x2="25" y2="-8" stroke="#555f69" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-25" y1="10" x2="8" y2="10" stroke="#555f69" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="ghost">
+      <rect x="-45" y="-30" width="90" height="60" rx="8" fill="none" stroke="#d9dfe3" stroke-width="5"/>
+      <line x1="-25" y1="-8" x2="25" y2="-8" stroke="#fafcfe" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-25" y1="10" x2="8" y2="10" stroke="#fafcfe" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- two paths running the full width -->
+  <rect x="0" y="100" width="1500" height="120" fill="#deeef5"/>
+  <rect x="0" y="390" width="1500" height="120" fill="#deeef5"/>
+
+  <!-- flanks: more cards queued and delivered (non-essential) -->
+  <use href="#ghost" x="90" y="160"/>
+  <use href="#ghost" x="230" y="160"/>
+  <use href="#ghost" x="70" y="450"/>
+  <use href="#ghost" x="220" y="450"/>
+  <use href="#ghost" x="1290" y="450"/>
+  <use href="#ghost" x="1420" y="450"/>
+
+  <!-- upper path: enforced. a locked gate, the card stops -->
+  <use href="#card" x="590" y="160"/>
+  <g stroke="#11171d" stroke-width="14" stroke-linecap="round">
+    <line x1="700" y1="70" x2="700" y2="250"/>
+    <line x1="840" y1="70" x2="840" y2="250"/>
+  </g>
+  <g stroke="#006a90" stroke-width="10" stroke-linecap="round">
+    <line x1="735" y1="95" x2="735" y2="225"/>
+    <line x1="770" y1="95" x2="770" y2="225"/>
+    <line x1="805" y1="95" x2="805" y2="225"/>
+    <line x1="700" y1="95" x2="840" y2="95"/>
+    <line x1="700" y1="225" x2="840" y2="225"/>
+  </g>
+  <path d="M752 156 L752 138 A18 18 0 0 1 788 138 L788 156" fill="none" stroke="#11171d" stroke-width="9"/>
+  <rect x="738" y="154" width="64" height="50" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+  <circle cx="770" cy="179" r="7" fill="#11171d"/>
+
+  <!-- lower path: cooperative. a paper sign, the card walks past -->
+  <line x1="770" y1="360" x2="770" y2="440" stroke="#555f69" stroke-width="8" stroke-linecap="round"/>
+  <rect x="712" y="296" width="116" height="78" rx="6" fill="#fafcfe" stroke="#555f69" stroke-width="5" transform="rotate(-4 770 335)"/>
+  <g stroke="#555f69" stroke-width="6" stroke-linecap="round" transform="rotate(-4 770 335)">
+    <line x1="732" y1="318" x2="808" y2="318"/>
+    <line x1="732" y1="335" x2="796" y2="335"/>
+    <line x1="732" y1="352" x2="772" y2="352"/>
+  </g>
+  <use href="#ghost" x="590" y="450"/>
+  <path d="M640 462 Q770 500 890 462" fill="none" stroke="#f0b35a" stroke-width="9" stroke-linecap="round" stroke-dasharray="4 20"/>
+  <rect x="905" y="420" width="90" height="60" rx="8" fill="#fafcfe" stroke="#f0b35a" stroke-width="7"/>
+  <line x1="925" y1="442" x2="975" y2="442" stroke="#555f69" stroke-width="6" stroke-linecap="round"/>
+  <line x1="925" y1="460" x2="958" y2="460" stroke="#555f69" stroke-width="6" stroke-linecap="round"/>
+</svg>
