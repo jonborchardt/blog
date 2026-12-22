@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="190" viewBox="0 0 640 190" font-family="system-ui, sans-serif" font-size="13">
+  <!-- level1 of levels-of-hell: 6 bars at 60 bpm, so one beat is one second. x = 20 + beat * 25 -->
+  <g fill="currentColor" font-size="12">
+    <text x="20" y="20">Level one.</text>
+    <text x="122" y="44">The coffee is always a little too cold.</text>
+    <text x="247" y="68">Not enough to send it back.</text>
+    <text x="334" y="92">Just enough to notice.</text>
+  </g>
+  <g stroke="currentColor" stroke-opacity="0.45" fill="none">
+    <path d="M22 26v80M122 50v56M247 74v32M334 98v8"/>
+  </g>
+
+  <!-- the spoken part of each clip, first word's start to last word's end -->
+  <g fill="#deeef5" stroke="#006a90">
+    <rect x="22.2" y="106" width="17.8" height="22" rx="3"/>
+    <rect x="122.5" y="106" width="57.8" height="22" rx="3"/>
+    <rect x="246.9" y="106" width="36.5" height="22" rx="3"/>
+    <rect x="334.7" y="106" width="29.7" height="22" rx="3"/>
+  </g>
+
+  <!-- the grid: a tick per beat, a taller line per bar -->
+  <line x1="20" y1="140" x2="620" y2="140" stroke="currentColor" stroke-opacity="0.6"/>
+  <path d="M45 140v5M70 140v5M95 140v5M145 140v5M170 140v5M195 140v5M245 140v5M270 140v5M295 140v5M345 140v5M370 140v5M395 140v5M445 140v5M470 140v5M495 140v5M545 140v5M570 140v5M595 140v5" stroke="currentColor" stroke-opacity="0.5" fill="none"/>
+  <path d="M20 132v18M120 132v18M220 132v18M320 132v18M420 132v18M520 132v18M620 132v18" stroke="currentColor" stroke-opacity="0.7" fill="none"/>
+  <g fill="currentColor" opacity="0.8" font-size="12">
+    <text x="24" y="166">bar 1</text>
+    <text x="124" y="166">bar 2</text>
+    <text x="224" y="166">bar 3</text>
+    <text x="324" y="166">bar 4</text>
+    <text x="424" y="166">bar 5</text>
+    <text x="524" y="166">bar 6</text>
+  </g>
+  <g fill="currentColor" opacity="0.8" font-size="12" text-anchor="middle">
+    <text x="22" y="184" text-anchor="start">beat 0</text>
+    <text x="122" y="184">4</text>
+    <text x="247" y="184">9</text>
+    <text x="334" y="184">12.5</text>
+  </g>
+  <text x="620" y="118" fill="currentColor" opacity="0.75" font-size="12" text-anchor="end">piano answers, no voice</text>
+</svg>
