@@ -135,7 +135,7 @@ export function requireDeliverable(
 
 The approval check joined two that were already in there, the CI-head check and the policy check. The fast-job scope check came later as one more line, and it held at all four doors the day it was written.
 
-So did the one exception, which is the `preReview` flag. orch's own repository lets GitHub's CI be the authority on its test suite ([the next post](/evidence-is-executed-never-claimed/) covers that choice). To get CI's verdict before reviewers spend any time, a first pass pushes verified commits that haven't been reviewed yet to a draft PR. That pass skips the approval check, here and nowhere else. The PR stays a draft, nothing merges, and marking it ready and completing the job still need the approval of HEAD. So "only approved commits leave the machine" has a recorded exception, and it is one flag in one function, where I can find it.
+So did the one exception, which is the `preReview` flag. orch's own repository lets GitHub's CI be the authority on its test suite ([the next post](/evidence-is-executed-never-claimed/) covers that choice). To get an early CI verdict before reviewers spend any time (since narrowed to one fast check), a first pass pushes verified commits that haven't been reviewed yet to a draft PR. That pass skips the approval check, here and nowhere else. The PR stays a draft, nothing merges, and marking it ready and completing the job still need the approval of HEAD. So "only approved commits leave the machine" has a recorded exception, and it is one flag in one function, where I can find it.
 
 ## A refusal is a sentence that says what to do next
 
@@ -149,7 +149,7 @@ HEAD is 020139b but build.md describe 033d9b4; the implementation changed since 
 
 That's the message as the job's event log holds it. On the terminal it arrives on stderr behind `ValidationError:` with exit code 1. About ten seconds later the corrected report was registered and the stage completed. The PR merged 25 minutes after that.
 
-In the first ten days of recording (jobs created 2026-12-08 through 2026-12-17) there were 78 refusals, on 31 of 124 jobs.
+In the first ten days of recording (jobs created 2026-12-08 through 2026-12-17) there were 78 refusals, on a quarter of the jobs.
 
 <Figure caption="Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17. The highlighted bar is the kind quoted above.">
   <VizFigure
@@ -157,7 +157,7 @@ In the first ten days of recording (jobs created 2026-12-08 through 2026-12-17) 
     summary="Of 78 recorded refusals, 24 are a sensitive change not named in an artifact and 18 are a stage completed before its artifact was registered. Only 5 are a HEAD that moved after evidence was recorded, and 3 are a verification policy change no person had accepted."
     data={{
       caption:
-        "Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17 (78 refusals on 31 of 124 jobs)",
+        "Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17 (78 refusals, on a quarter of the jobs)",
       columns: ["Kind", "Refusals"],
       rows: [
         ["Sensitive changes not named in the artifact", 24],
@@ -180,7 +180,7 @@ In the first ten days of recording (jobs created 2026-12-08 through 2026-12-17) 
 
 Most of that is clerical. The gates spend their days telling an agent to name a file or register a document, and the agent complies in seconds. The rare serious refusal looks exactly the same from the agent's side: exit code 1 and a sentence that ends with the fix.
 
-The count covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push or at PR creation isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
+The count covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push, at PR creation or at `orch gh ci` isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
 
 ## What orch stops for
 
@@ -204,6 +204,6 @@ Sometimes prose is the right fix. In early validation runs, 3 of 28 reviewer run
 expect(text).toContain('The review file is the deliverable');
 ```
 
-That is everything a test can enforce about prose: that it's still there. Reviewers still do it now and then, and six of the 78 refusals above are that gate catching it.
+That is everything a test can enforce about prose: that it's still there. Reviewers still do it now and then: six of the 78 refusals above are a verdict recorded with no review file where it was expected.
 
 If you run agents on anything you care about, take the file that instructs them and mark each "never" and "always" as enforced or cooperative. For every cooperative one you're counting on, find the command that could refuse it, then count the doors that lead to the same place. And the day after you write a gate, spend an evening trying to walk around it with nothing but your own supported commands. I found seven ways through mine, and the fix was to move one check.
