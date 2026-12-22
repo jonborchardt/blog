@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" font-family="system-ui, sans-serif" font-size="13">
+  <text x="20" y="24" fill="currentColor">Sensitive changes not named in the artifact</text>
+  <rect x="20" y="30" width="480" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="510" y="41" fill="currentColor" font-weight="600">24</text>
+  <text x="20" y="64" fill="currentColor">Completing pr with no pr.md registered</text>
+  <rect x="20" y="70" width="180" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="210" y="81" fill="currentColor" font-weight="600">9</text>
+  <text x="20" y="104" fill="currentColor">Completing review with no consolidated.md registered</text>
+  <rect x="20" y="110" width="180" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="210" y="121" fill="currentColor" font-weight="600">9</text>
+  <text x="20" y="144" fill="currentColor">Blocking findings not answered one by one</text>
+  <rect x="20" y="150" width="140" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="170" y="161" fill="currentColor" font-weight="600">7</text>
+  <text x="20" y="184" fill="currentColor">Review file not found when recording a verdict</text>
+  <rect x="20" y="190" width="120" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="150" y="201" fill="currentColor" font-weight="600">6</text>
+  <text x="20" y="224" fill="currentColor">Artifact missing a required section</text>
+  <rect x="20" y="230" width="120" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="150" y="241" fill="currentColor" font-weight="600">6</text>
+  <text x="20" y="264" fill="currentColor">HEAD moved since the evidence was recorded</text>
+  <rect x="20" y="270" width="100" height="12" rx="2" fill="#f0b35a" stroke="#f0b35a" stroke-width="1.5"/>
+  <text x="130" y="281" fill="currentColor" font-weight="600">5</text>
+  <text x="20" y="304" fill="currentColor">Verification policy changed, no person accepted it</text>
+  <rect x="20" y="310" width="60" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="90" y="321" fill="currentColor" font-weight="600">3</text>
+  <text x="20" y="344" fill="currentColor">build.md lacks accessibility checks for a UI diff</text>
+  <rect x="20" y="350" width="60" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="90" y="361" fill="currentColor" font-weight="600">3</text>
+  <text x="20" y="384" fill="currentColor">Verdict recorded outside the review stage</text>
+  <rect x="20" y="390" width="60" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="90" y="401" fill="currentColor" font-weight="600">3</text>
+  <text x="20" y="424" fill="currentColor">Other</text>
+  <rect x="20" y="430" width="60" height="12" rx="2" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="90" y="441" fill="currentColor" font-weight="600">3</text>
+</svg>

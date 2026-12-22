@@ -1,0 +1,209 @@
+---
+title: Enforced versus cooperative
+description: Every safety rule in an agent system is either refused by a command or asked for in a prompt. How orch tells them apart, and why one predicate beats four.
+publishedAt: 2026-12-22
+series: orch
+seriesOrder: 3
+tags: [ai-assisted-coding, developer-tools, code-quality]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: Two identical paths, one above the other. On the upper path a ticket card is stopped by a locked gate; on the lower path a card walks past a paper sign that only asks
+draft: true
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import FourDoorsViz from "./four-doors-viz.svg";
+import RefusalsChart from "./refusals-chart.svg";
+
+[orch](/give-claude-code-a-backlog/) is the command-line program I use to take a ticket from a backlog to a merged pull request, with Claude Code sessions doing the writing and the reviewing. Every rule in it that keeps an agent from shipping the wrong thing is one of two kinds: a command refuses, or a prompt asks. If you write skills, `CLAUDE.md` files or subagent prompts, you have both kinds too, and "never do X" in a prompt reads like a guarantee right up until you count on it.
+
+orch's docs keep a table that says which kind each rule is. The design move under that table is the one I'd carry to any agent system: put a rule behind one predicate, so every door checks it.
+
+## Enforced means a command refuses
+
+The two definitions come from [`docs/completion.md`](https://github.com/jonborchardt/orch/blob/main/docs/completion.md):
+
+> **Enforced** means a command refuses, or the database rejects, the wrong thing. **Cooperative** means it is stated in prose for an agent to follow and at most made visible afterwards; nothing prevents it.
+
+Cooperative isn't a polite word for broken. Most of what an agent does well, it does because a prompt asked. The word marks what I can't lean on.
+
+What keeps the enforced column full is a line in orch's own `CLAUDE.md`, there since the project's first night:
+
+> Any rule that matters is enforced in TypeScript first and described in prose second.
+
+The order has a practical payoff. The session coordinating a job never works out for itself what step comes next; it asks `orch`, and `orch` answers from [a state machine](/two-planes-and-a-state-machine/). A decision record from that same night says what that buys: "The skill prose is therefore short and the behaviour is testable without a model."
+
+## The table puts the two kinds side by side
+
+At last count the table has 24 rows: 15 enforced and 9 cooperative. These are twelve of them, in the doc's own words, with the "where" column shortened.
+
+| Guarantee | Kind | Where |
+| --- | --- | --- |
+| Only a legal stage transition happens | enforced | `transition`, a pure function |
+| A stage completes only with its validated, registered artifact | enforced | `checkArtifact`, `transitionGuarded` |
+| One unfinished job per ticket | enforced | a unique index (the database rejects it) |
+| Checks are run by `orch`, from the policy at the merge base, and their validity is recomputed at every gate | enforced | `verifyJob`, `runInvalidReason` |
+| A review round cannot complete with a reviewer's committed or outstanding change | enforced | `recordVerdict`, `requireClean` |
+| A merge happens only at the head CI passed, containing the base's tip, where the user opted in | enforced | `mergeDecision`, `mergeJob` |
+| A PR that changes `.github/workflows/` is merged only by a person | enforced | `touchesWorkflows`, `mergeDecision` |
+| A review consolidation or PR body must name every sensitive change in the diff | enforced | `requireSensitiveSection` |
+| A sensitive change is not made | cooperative | "the change is labelled for review, never blocked" |
+| No process writes outside its job's worktree or into the database file | cooperative | "such a write is not counted as progress, but it is not prevented" |
+| Reviewers read the logs they are given and rerun tests rather than trusting `build.md` | cooperative | decision 040 |
+| Builders do not weaken tests | cooperative | visible afterwards: the sensitive-path label |
+
+Rows eight and nine are a pair. orch can force a review summary and a PR body to name every sensitive path the diff touches, a changed test file for example. The check is a heading and a text search for each path, and it refuses until both are there. It can't force the reviewer to be right about what they're looking at. The record that made the choice says so: "a reviewer reading the diff is the control, the CLI just makes sure the diff is on the table."
+
+Every "enforced" in that table has a floor under it, and [decision 040](https://github.com/jonborchardt/orch/blob/main/docs/decisions/040-what-stays-cooperative.md) is where it's written:
+
+> The CLI cannot stop a process from writing into any directory or the database file. It can only decline to treat such writes as progress.
+
+So enforced never means the operating system stops an agent. It means orch's commands won't count the work.
+
+## "Reviewers are read-only" took three forms before it was a refusal
+
+A reviewer that fixes what it finds puts code into the diff that nobody reviewed, so reviewers must not edit the code. That rule has had three forms, and only the third is enforced.
+
+| Step | Mechanism | Kind | What it can't stop |
+| --- | --- | --- | --- |
+| 1 | Reviewer agents have no `Edit` tool | cooperative | They keep `Write` (for the review file) and `Bash`, and either can change a source file |
+| 2 | The coordinating session is asked to run `orch factory check-readonly`, which compares a fingerprint of the worktree: HEAD plus the list of dirty files | cooperative | It ran only if the coordinator ran it; a dirty file whose content changed kept the same fingerprint |
+| 3 | A verdict is refused from a dirty worktree, and a round can't complete unless HEAD is still the reviewed commit and the tree is clean | enforced | Accepted on purpose: an edit fully reverted before the round completes, and writes into gitignored paths |
+
+The record for the first two steps says what they are: "This does not stop a process with filesystem access from writing anywhere; it detects it." And the detecting depended on an agent remembering to run a command.
+
+Step 3 came from somewhere else. Hours after step 2, I pinned every piece of evidence to a commit: a build report, a verdict and an approval each record the HEAD they describe, and a stage refuses to complete if HEAD has moved. Three days later a record noted that this already covered reviewer edits, and it opens with "No new mechanism." The rule stopped being "reviewers don't write". It became "a round can't finish with a reviewer's change in it", which is a property of the transition and needs nobody's cooperation.
+
+`check-readonly` still exists. It sits in the cooperative column, described as a diagnostic.
+
+## The approved commit had four doors and a check on two
+
+On 2026-11-13 I wrote decision 039, "Only approved commits leave the machine". `orch gh push` and `orch gh pr create` each required a registered approval and refused if HEAD carried any commit of its own after the approved one. It was a refusal, in code, by my own definition.
+
+The next day I ran a hardening pass against it. The goal was to get a job to `completed` with a commit the approver hadn't seen, using nothing but orch's supported commands and ordinary Git. From [the record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-14-delivery-gate-binds-the-approval.md):
+
+> Seven reproductions reached `completed` with a HEAD the approver never saw, using only supported commands and ordinary Git:
+
+An extra commit after the approval. A rewind. A divergence. An edited merge. A PR into another base, registered with a command that took a URL. A plain `git push` during the `ci` stage. A job resumed past `approve` that never had a decision at all.
+
+The rule was enforced, at two doors of four. A job delivers through push, PR creation, completing its `pr` stage and completing its `ci` stage. The last two went through a function named `requireDeliverable`, which checked for a clean, verified HEAD and never asked whether that HEAD was the approved one.
+
+<Figure caption="Before and after the fix. Today the four doors reach the predicate through a thin wrapper, deliveryGate.">
+  <VizFigure
+    name="Four delivery doors, before and after one predicate"
+    summary="Before, only push and PR creation checked the approval, and seven routes through the two stage-completion doors reached completed with an unapproved HEAD. After, all four doors call requireDeliverable, so what may leave the machine and what counts as delivered are decided in one place."
+  >
+    <FourDoorsViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+The fix landed within two hours, and it didn't add a check. It moved the one I had:
+
+> **The approval check lives inside `requireDeliverable`.** Push, PR creation, `pr` completion, and `ci` completion all call it, so what may leave the machine and what counts as delivered are the same predicate.
+
+The record's list of rejected options includes "A second copy of the approval check in `completeCi`." The command behind the fifth route was deleted instead of validated: "Nothing in the skill used it."
+
+This is the function today, from [`src/ops/gates.ts`](https://github.com/jonborchardt/orch/blob/main/src/ops/gates.ts):
+
+```ts
+export function requireDeliverable(
+  store: Store,
+  job: Job,
+  tree: Tree,
+  what = `completing ${job.stage}`,
+  preReview = false,
+): SkippedRun | null {
+  requireClean(tree, `${what} must describe a committed state.`);
+  if (!preReview) requireApproved(store, job, tree, what);
+  // A fast job has no reviewer behind the build gate; a resume past it must not skip its check.
+  if (job.mode === 'fast') requireFastScope(job, tree, what);
+  // GitHub's verdict counts only for the commit it was read for.
+  if (job.stage === 'ci' && job.ciHead !== tree.head) {
+    throw new ValidationError(
+      `CI was last observed for ${job.ciHead?.slice(0, 7) ?? 'no commit'} but HEAD is ` +
+        `${tree.head.slice(0, 7)}; run orch gh ci ${job.id} again.`,
+    );
+  }
+  const eff = effectivePolicy(job, tree);
+  const skip = requireVerified(store, job, tree, what, eff, true);
+  requireAuthorizedPolicy(job, tree, what, eff);
+  return skip;
+}
+```
+
+Every rule that has joined since arrived as a line in here and held at all four doors the day it was written: the fast-job scope check, the CI-head check, the policy check.
+
+So did the one exception, which is the `preReview` flag. orch's own repository lets GitHub's CI be the authority on its test suite ([the next post](/evidence-is-executed-never-claimed/) covers that choice). To get CI's verdict before reviewers spend any time, a first pass pushes verified commits that haven't been reviewed yet to a draft PR. That pass skips the approval check, here and nowhere else. The PR stays a draft, nothing merges, and marking it ready and completing the job still need the approval of HEAD. So "only approved commits leave the machine" has a recorded exception, and it is one flag in one function, where I can find it.
+
+## A refusal is a sentence that says what to do next
+
+Since 2026-12-08, a refused gate is written onto the job's own history, for this reason: "A session that was refused could still claim it registered the artifact, and the job's history had nothing to contradict it."
+
+Ticket 0488 shows a pair of them. On 2026-12-13 its first review round came back with three blocking findings. The builder fixed them, committed, and tried to register its build report and complete the stage. It was refused twice, a second and a half apart. The first refusal said `build.md` must answer each blocking finding once, by id, as fixed or as declined with a reason, and named the three it hadn't. The second:
+
+```text
+HEAD is 020139b but build.md describe 033d9b4; the implementation changed since that evidence was collected. Record it again.
+```
+
+That's the message as the job's event log holds it. On the terminal it arrives on stderr behind `ValidationError:` with exit code 1. About ten seconds later the corrected report was registered and the stage completed. The PR merged 25 minutes after that.
+
+In the first nine days of recording (jobs created 2026-12-08 through 2026-12-17) there were 78 refusals, on 31 of 124 jobs.
+
+<Figure caption="Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17. The highlighted bar is the kind quoted above.">
+  <VizFigure
+    name="Recorded gate refusals by kind"
+    summary="Of 78 recorded refusals, 24 are a sensitive change not named in an artifact and 18 are a stage completed before its artifact was registered. Only 5 are a HEAD that moved after evidence was recorded, and 3 are a verification policy change no person had accepted."
+    data={{
+      caption:
+        "Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17 (78 refusals on 31 of 124 jobs)",
+      columns: ["Kind", "Refusals"],
+      rows: [
+        ["Sensitive changes not named in the artifact", 24],
+        ["Completing pr with no pr.md registered", 9],
+        ["Completing review with no consolidated.md registered", 9],
+        ["Blocking findings not answered one by one", 7],
+        ["Review file not found when recording a verdict", 6],
+        ["Artifact missing a required section", 6],
+        ["HEAD moved since the evidence was recorded", 5],
+        ["Verification policy changed, no person accepted it", 3],
+        ["build.md lacks accessibility checks for a UI diff", 3],
+        ["Verdict recorded outside the review stage", 3],
+        ["Other", 3],
+      ],
+    }}
+  >
+    <RefusalsChart class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+Most of that is clerical. The gates spend their days telling an agent to name a file or register a document, and the agent complies in seconds. The rare serious refusal looks exactly the same from the agent's side: exit code 1 and a sentence that ends with the fix.
+
+The count has edges. It covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push or at PR creation isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
+
+## What orch stops for
+
+Some steps orch's own loop won't take. It stops and waits for me.
+
+- **Unattended merge is off for every repository until I turn it on**, one repository at a time, in my user config. The record says "no file inside a repository is consulted", so nothing a job commits can switch it on. Without it a job runs to a ready PR and stops there.
+- **A PR that changes `.github/workflows/` is merged only from the dashboard**, opted in or not. orch reads the PR's file list from GitHub at merge time and refuses if it can't read it. The record's reason: it "keeps the judge out of the defendant's hands without blocking any other change." It's the one place in orch where a path blocks.
+- **A change to the verification policy** is refused at approval and at all four doors until I accept it on the dashboard: "A human must accept it (dashboard: accept-policy) or the change must be reverted." No CLI command accepts one.
+- **A ticket's acceptance items** hold the merge until someone accepts them, and `orch job accept` exits 4 inside a factory session: "Acceptance items are decided by a person, not by a factory session".
+- **An escalation** parks the job. The controller never answers its own escalation, and resuming a job skips no gate.
+
+What's enforced in each case is the stop. orch has no way to know whose hand answers, and its records say so. The merge opt-in is a command anyone on the machine can run: "the opt-in separates repositories, not people." The acceptance check recognizes a factory session by an environment variable, and "a session that clears its own environment is outside it". That's decision 040 again: orch declines to count what goes around it, and it can't prevent it.
+
+## What is still only asked for
+
+"Builders do not weaken tests" is prose. So is "Reviewers read the logs they are given and rerun tests", and so is a subagent staying inside its worktree. Other records add their own: "Code cannot prove the challenger ran as a separate subagent." Decision 040 gives the reason for writing these down: they're listed "so nobody mistakes them for enforced".
+
+Sometimes prose is the right fix. In an early validation run, 3 of 28 reviewer runs returned their review in the reply and never wrote the file, because the harness they run under discourages report files nobody asked for. The gate held: no file, no verdict. But each one cost a correction turn. The fix was two sentences in every reviewer agent, starting "The review file is the deliverable", and one assertion in the contract test:
+
+```ts
+expect(text).toContain('The review file is the deliverable');
+```
+
+That is everything a test can enforce about prose: that it's still there. Reviewers still do it now and then, and six of the 78 refusals above are that gate catching it.
+
+If you run agents on anything you care about, take the file that instructs them and mark each "never" and "always" as enforced or cooperative. For every cooperative one you're counting on, find the command that could refuse it, then count the doors that lead to the same place. And the day after you write a gate, spend an evening trying to walk around it with nothing but your own supported commands. I found seven ways through mine, and the fix was to move one check.
