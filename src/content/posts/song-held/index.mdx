@@ -1,0 +1,25 @@
+---
+title: "held: chamber music with a low end"
+description: "A slow chamber piece in D dorian at 65 BPM for cello, violin, flute, piano and contrabass, built around a low end you can feel."
+publishedAt: 2026-12-22
+series: music
+seriesOrder: 8
+tags: [music, live-coding]
+authority: "E:\\github2\\strudle"
+hero:
+  src: ./hero.png
+  alt: A flock of fine green streaks streaming toward a bright point, with dashed teal rings spreading beside it
+draft: true
+---
+
+import Video from "@/components/blog/Video.astro";
+
+<Video youtube="v6rrWI9e_Rg" title="held: chamber music with a low end, full video" />
+
+held is modern chamber music: a slow piece in D dorian at 65 BPM for cello, violin, flute, piano, contrabass and a string bed, a minute and forty-four seconds long.
+
+It's built around a low end deep enough to feel. The bottom comes in stages: a sine on the chord root with an organ pedal an octave under it, a bowed contrabass, and a dry plucked one on the downbeat. What I learned making it is that the octave matters more than the waveform. A sine at 36.7 Hz is inaudible on a laptop, a phone or most headphones. I typed a bare 65 Hz sine and it was plainly bassy, and that settled where the sub lives. It's bone dry, too, because a long hall smears a note that low.
+
+The video plays in the swarm [world](/a-world-is-one-file/), on its own.
+
+The song is one text file, [songs/held.strudel](https://github.com/jonborchardt/strudel-bench/blob/main/songs/held.strudel), and you can [play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#held.strudel). Its strings share one hall, which is the idea behind [Mixing as a scene](/mixing-as-a-scene/).
