@@ -31,7 +31,7 @@ Commons license: 48 songs as 560 audio files, one per instrument per song. I wan
 writes songs in [strudel-bench](/a-language-on-top-of-strudel/) to be able to borrow from them. A
 drone under a techno track, say, or one wordless cry.
 
-An agent can't browse that folder. It can't listen, the stems have names like `lv` and `tr-vox2`,
+An agent can't browse that folder. It can't listen, the stems have names like `LV` and `TR Vox2`,
 and every file is a whole song long. So I built a store next door, in its own repository,
 [strudel-pack](https://github.com/jonborchardt/strudel-pack). It cuts
 every stem into short clips, writes one row of text about each clip, and gives the agent two
@@ -49,16 +49,16 @@ section markers, and every stem starts at bar 1, so the tempo alone puts a grid 
 cutter walks that grid in strides of one, two and four bars and keeps a window when the stem is
 above -55 dB for at least 75% of it. Here's the piano stem of Discipline, bars 37 to 92:
 
-<Figure caption="Discipline's piano stem on the song's bar grid, with the section markers from its MIDI file. Each row is one pass of the cutter.">
+<Figure caption="Discipline's piano stem on the song's bar grid, with the section markers from its MIDI file. Time runs down the page, and each column of boxes is one pass of the cutter.">
   <VizFigure
     name="Which one, two and four bar windows of a piano stem are kept as loops"
     summary="Across bars 37 to 92 the piano plays in four passages: bars 43 to 50, 55 to 58, 67 to 80 and 83 onward. Every one-bar and two-bar window inside a passage is kept. The four-bar pass keeps only six of fourteen windows, and drops six others where the piano plays for only half the window, because the four-bar stride does not line up with where the passages start."
   >
-    <GridViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <GridViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
-The four-bar row shows what a fixed grid costs. The piano plays through bars 55 to 58, but the
+The four-bar column shows what a fixed grid costs. The piano plays through bars 55 to 58, but the
 four-bar stride runs 53 to 56 and then 57 to 60, each window is only half full, and both are
 dropped. That passage is on the shelf as one-bar and two-bar loops and never as a four. The three
 passes also overlap, so the same bar is sold as an `l1`, inside an `l2` and maybe inside an `l4`.
@@ -85,14 +85,15 @@ first chorus:
 />
 
 Every clip on this page is by Nine Inch Nails, from the official multitrack releases of The Slip and
-Ghosts I-IV, used under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). I cut
-them and converted them to mono mp3. They carry the same license, which means attribution,
-non-commercial use, and the same terms for anything built from them.
+Ghosts I-IV, used under [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/). I cut
+them and converted them to mono mp3. The one exception is the black-ice excerpt near the end, which
+is my own song with one of their clips under it. All of it carries the same license, which means
+attribution, non-commercial use, and the same terms for anything built from them.
 
 ## Every clip is a row of text
 
 The catalog is one JSON file with a row per clip and 32 columns. This is the row for that drum loop,
-minus a few empty columns:
+minus the file path and a few empty columns:
 
 ```json
 {
@@ -111,17 +112,18 @@ The top half is what the cutter knew: which song and stem, which bars, which sec
 for a phrase, what was sung. The row of decimals is measured from the audio, and the names are
 strudel-bench's axes, the ones [the first post in this series](/a-language-on-top-of-strudel/) uses
 to set a part's density, brightness and weight. The meaning is different, though. In a song an axis
-is a knob position. Here it's a percentile: `weight: 0.95` means this loop has more energy under
-150 Hz than 95% of the clips in the store.
+is a knob position. Here it's a percentile: `weight: 0.95` means this loop keeps a larger share of
+its energy under 150 Hz than 95% of the clips in the store.
 
 The measurements are a Python port of the analyzer strudel-bench runs on its own renders, and the
-words in `feel` and `moods` are copied from the vocabulary file that [say darker](/say-darker/)
-edits a song with. That way `dark` in a search here should mean what `darker` means in an edit there. I haven't tested that the two analyzers agree on the same audio. The port follows the
-original function by function, and that's all I can claim for it.
+words in `feel` and `moods` are copied from the two vocabulary files that
+[say darker](/say-darker/) edits a song with. That way `dark` in a search here should mean what
+`darker` means in an edit there. I haven't tested that the two analyzers agree on the same audio.
+The port follows the original function by function, and that's all I can claim for it.
 
 A feel word appears when an axis sits in the bottom or top 35% of the store, and gains a `very` in
 the bottom or top 15%. A mood is a compound: a direction across several axes at once, and a clip
-gets the two it points along best.
+gets up to two, the ones it points along best.
 
 ## The words are ranks, not judgments
 
@@ -156,13 +158,13 @@ whatever the audio sounds like.
       ],
     }}
   >
-    <FeelViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <FeelViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
 The exceptions are ties. 13,491 clips measure a swing of exactly zero, share one percentile, and all
-get `straight`, so over half the store is straight and nothing is very straight. Another 6,913 are
-mono sound in a stereo file, which is why `very narrow` outnumbers `narrow` three to one.
+get `straight`, so over half the store is straight and nothing is very straight. Another 6,913 have
+no stereo width at all, which is why `very narrow` outnumbers `narrow` three to one.
 
 So a word is a claim about rank inside this store. It tells an agent which third of the shelf to
 look at, not what the clip is. The moods are shakier. 7,296 clips are `happy`, which is 28% of two
@@ -201,7 +203,7 @@ Only `export` needs the wav files, and without them it says so and stops.
     name="From stems to a line in a song"
     summary="The build turns 560 stems and one MIDI file per song into two things: a stockroom of 25,663 wav clips, 18.2 GB and outside git, and a catalog with one text row per clip, 22 MB and committed. The find command reads only the catalog. The export command copies chosen clips into the song repository as a folder holding the wav files, pack.json, strudel.json, manifest.json and LICENSE-ASSETS.md. The song names that folder in its packs list and then names a clip as a sample's sound."
   >
-    <ShopViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <ShopViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
@@ -261,7 +263,7 @@ the song lists it in its header, and from then on a clip is a sound like any oth
 ```js
 const drone = { sound: 'demon_seed_tone_l4_001', bars: 6, level: 1, brightness: .4, width: .6 };
 
-song({ /* ... */ cps: 132 / 240, key: 'A:minor', packs: ['black-ice-cuts', 'rooms'], /* ... */ }, [
+song({ /* ... */ cps: 132 / 240, key: 'A:minor', /* ... */ packs: ['black-ice-cuts', 'rooms'], /* ... */ }, [
   section('bassline', 8, { role: 'develop', progression: 'i',
     // ... drums, hats, bass, the motif
     sample: drone,
@@ -278,7 +280,7 @@ manifest and not in the catalog row, and so every sample part in black-ice write
 
 Hits and phrases don't loop, so they go in as plain Strudel. The scream from earlier is in
 black-ice too, where it swells in over a second and a half, runs through a low-pass filter and an
-echo, and plays once every eight or sixteen bars:
+echo, and plays once in each of four sections:
 
 ```js
 const ahs = (mask, speed = 1) => voice(s(AH).mask(mask).speed(speed).attack(1.5).clip(3).release(2.5), .5).lpf(1800).pan(.45);
@@ -311,7 +313,7 @@ collage, so strudel-bench's instructions carry a rule for the buyer:
 > packs first. A borrowed clip then fills one named gap the built-in sounds cannot. [...] The test:
 > with every borrowed part muted, the song still stands on its written parts.
 
-That's how it has gone. Four songs have bought 46 of the 25,663 clips. One of them is a remix
+That's how it has gone so far. As I write this, four songs have bought 46 of the 25,663 clips. One of them is a remix
 built on a single vocal on purpose, and it accounts for 36. The other three took ten between them:
 five drones, held strings, an echo and three wordless cries, most of them mixed low. The working
 notes for black-ice include a run of requests from me to turn the borrowed voice down.
