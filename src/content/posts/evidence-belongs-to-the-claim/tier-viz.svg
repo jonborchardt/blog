@@ -1,64 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" font-family="system-ui, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="system-ui, sans-serif" font-size="13">
   <defs>
     <marker id="tier-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
   </defs>
 
-  <!-- axis header -->
-  <text x="20" y="26" fill="currentColor" font-weight="600">confidence</text>
-  <g fill="currentColor" fill-opacity="0.75" font-size="11" text-anchor="middle">
-    <text x="120" y="26">0</text>
-    <text x="240" y="26">0.25</text>
-    <text x="360" y="26">0.5</text>
-    <text x="480" y="26">0.75</text>
-    <text x="600" y="26">1</text>
+  <!-- confidence axis: x = 30 + c * 300 -->
+  <text x="8" y="18" fill="currentColor" font-weight="600">confidence, 0 to 1</text>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="middle">
+    <text x="30" y="42">0</text>
+    <text x="105" y="42">0.25</text>
+    <text x="255" y="42">0.75</text>
+    <text x="330" y="42">1</text>
   </g>
-  <!-- the wall -->
-  <line x1="360" y1="34" x2="360" y2="376" stroke="#006a90" stroke-width="3" stroke-dasharray="6 4"/>
-  <text x="366" y="48" fill="#006a90" font-size="11" font-weight="600">AI guess cap</text>
+  <text x="180" y="42" fill="currentColor" font-weight="600" text-anchor="middle">0.5: guess cap</text>
+  <line x1="30" y1="52" x2="330" y2="52" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  <line x1="180" y1="46" x2="180" y2="58" stroke="#006a90" stroke-width="3"/>
 
   <!-- Row A: override -->
-  <text x="20" y="72" fill="currentColor" font-weight="600">A. AI coding tools amplify experienced engineers far more than novices</text>
-  <line x1="120" y1="100" x2="600" y2="100" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-  <circle cx="336" cy="100" r="7" fill="none" stroke="#006a90" stroke-width="2"/>
-  <text x="346" y="123" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="end">guess: partly 0.45</text>
-  <circle cx="408" cy="100" r="7" fill="#006a90"/>
-  <text x="408" y="88" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="middle">METR: wrong 0.60</text>
-  <rect x="436" y="108" width="118" height="20" rx="4" fill="#006a90"/>
-  <text x="495" y="122" fill="#fafcfe" font-size="11" font-weight="600" text-anchor="middle">PROBABLY WRONG</text>
-  <text x="20" y="146" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">the study is more confident than the guess: it decides</text>
+  <text x="8" y="88" fill="currentColor" font-weight="600">A. AI coding tools amplify experienced</text>
+  <text x="8" y="105" fill="currentColor" font-weight="600">engineers far more than novices</text>
+  <text x="200" y="128" fill="currentColor" fill-opacity="0.85">METR: wrong 0.60</text>
+  <line x1="30" y1="142" x2="330" y2="142" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  <line x1="180" y1="130" x2="180" y2="154" stroke="#006a90" stroke-width="3"/>
+  <circle cx="165" cy="142" r="7" fill="none" stroke="#006a90" stroke-width="2"/>
+  <circle cx="210" cy="142" r="7" fill="#006a90"/>
+  <text x="170" y="168" fill="currentColor" fill-opacity="0.85" text-anchor="end">guess: partly 0.45</text>
+  <rect x="196" y="154" width="128" height="22" rx="4" fill="#006a90"/>
+  <text x="260" y="170" fill="#fafcfe" font-weight="600" text-anchor="middle">PROBABLY WRONG</text>
+  <text x="8" y="196" fill="currentColor" fill-opacity="0.85" font-style="italic">the study is more confident than the</text>
+  <text x="8" y="213" fill="currentColor" fill-opacity="0.85" font-style="italic">guess, so it decides</text>
 
   <!-- Row B: held -->
-  <text x="20" y="184" fill="currentColor" font-weight="600">B. LLM output quality degrades as the context window fills</text>
-  <line x1="120" y1="212" x2="600" y2="212" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-  <circle cx="504" cy="212" r="7" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="3 2"/>
-  <text x="504" y="200" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="middle">recorded 0.80</text>
-  <path d="M494 212 L372 212" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#tier-fg)"/>
-  <circle cx="360" cy="212" r="7" fill="none" stroke="#006a90" stroke-width="2"/>
-  <text x="352" y="235" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="end">guess: right, counts 0.50</text>
-  <circle cx="264" cy="212" r="7" fill="#006a90"/>
-  <text x="264" y="200" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="middle">review: partly 0.30</text>
-  <rect x="436" y="220" width="118" height="20" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="495" y="234" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">LEANS RIGHT</text>
-  <text x="20" y="258" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">the guess stands at the cap; the weaker study is shown as context</text>
+  <text x="8" y="250" fill="currentColor" font-weight="600">B. LLM output quality degrades as the</text>
+  <text x="8" y="267" fill="currentColor" font-weight="600">context window fills</text>
+  <text x="170" y="290" fill="currentColor" fill-opacity="0.85" text-anchor="end">review: partly 0.30</text>
+  <text x="270" y="290" fill="currentColor" fill-opacity="0.85" text-anchor="middle">recorded 0.80</text>
+  <line x1="30" y1="304" x2="330" y2="304" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  <line x1="180" y1="292" x2="180" y2="316" stroke="#006a90" stroke-width="3"/>
+  <circle cx="270" cy="304" r="7" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="3 2"/>
+  <path d="M261 304 L192 304" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#tier-fg)"/>
+  <circle cx="180" cy="304" r="7" fill="none" stroke="#006a90" stroke-width="2"/>
+  <circle cx="120" cy="304" r="7" fill="#006a90"/>
+  <text x="170" y="330" fill="currentColor" fill-opacity="0.85" text-anchor="end">guess: right, counts 0.50</text>
+  <rect x="196" y="316" width="128" height="22" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="260" y="332" fill="currentColor" font-weight="600" text-anchor="middle">LEANS RIGHT</text>
+  <text x="8" y="358" fill="currentColor" fill-opacity="0.85" font-style="italic">the guess stands at the cap; the weaker</text>
+  <text x="8" y="375" fill="currentColor" fill-opacity="0.85" font-style="italic">study is kept as context</text>
 
   <!-- Row C: tie -->
-  <text x="20" y="296" fill="currentColor" font-weight="600">C. Fast automated feedback loops set the ceiling on AI coding output</text>
-  <line x1="120" y1="324" x2="600" y2="324" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
-  <circle cx="360" cy="324" r="10" fill="none" stroke="#006a90" stroke-width="2"/>
-  <circle cx="360" cy="324" r="5" fill="#006a90"/>
-  <text x="352" y="347" fill="currentColor" fill-opacity="0.85" font-size="11" text-anchor="end">guess: right, counts 0.50</text>
-  <text x="368" y="347" fill="currentColor" fill-opacity="0.85" font-size="11">Airbnb migration: right 0.50</text>
-  <rect x="436" y="300" width="118" height="20" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="495" y="314" fill="currentColor" font-size="11" font-weight="600" text-anchor="middle">LEANS RIGHT</text>
-  <text x="20" y="370" fill="currentColor" fill-opacity="0.85" font-size="12" font-style="italic">equal weight: the stronger method wins, so the study decides</text>
+  <text x="8" y="412" fill="currentColor" font-weight="600">C. Fast automated feedback loops set</text>
+  <text x="8" y="429" fill="currentColor" font-weight="600">the ceiling on AI coding output</text>
+  <text x="180" y="450" fill="currentColor" fill-opacity="0.85" text-anchor="middle">Airbnb migration: right 0.50</text>
+  <line x1="30" y1="468" x2="330" y2="468" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="180" cy="468" r="10" fill="none" stroke="#006a90" stroke-width="2"/>
+  <circle cx="180" cy="468" r="5" fill="#006a90"/>
+  <text x="164" y="494" fill="currentColor" fill-opacity="0.85" text-anchor="end">guess: right, counts 0.50</text>
+  <rect x="196" y="480" width="128" height="22" rx="4" fill="none" stroke="#006a90" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="260" y="496" fill="currentColor" font-weight="600" text-anchor="middle">LEANS RIGHT</text>
+  <text x="8" y="522" fill="currentColor" fill-opacity="0.85" font-style="italic">equal weight: the stronger method wins,</text>
+  <text x="8" y="539" fill="currentColor" fill-opacity="0.85" font-style="italic">so the study decides</text>
 
   <!-- legend -->
-  <line x1="20" y1="392" x2="620" y2="392" stroke="currentColor" stroke-opacity="0.3"/>
-  <circle cx="30" cy="412" r="6" fill="none" stroke="#006a90" stroke-width="2"/>
-  <text x="44" y="416" fill="currentColor" fill-opacity="0.85" font-size="12">AI guess</text>
-  <circle cx="130" cy="412" r="6" fill="#006a90"/>
-  <text x="144" y="416" fill="currentColor" fill-opacity="0.85" font-size="12">study verdict</text>
-  <text x="250" y="416" fill="currentColor" fill-opacity="0.85" font-size="12">labels by band: 0.9 almost certainly, 0.75 very likely,</text>
-  <text x="250" y="434" fill="currentColor" fill-opacity="0.85" font-size="12">0.6 probably, below that "leans" with a dashed border</text>
-  <text x="20" y="458" fill="currentColor" fill-opacity="0.75" font-size="11">an unknown or untestable study verdict never replaces a judgment</text>
+  <line x1="8" y1="556" x2="352" y2="556" stroke="currentColor" stroke-opacity="0.3"/>
+  <circle cx="16" cy="574" r="6" fill="none" stroke="#006a90" stroke-width="2"/>
+  <text x="30" y="579" fill="currentColor" fill-opacity="0.85">AI guess</text>
+  <circle cx="110" cy="574" r="6" fill="#006a90"/>
+  <text x="124" y="579" fill="currentColor" fill-opacity="0.85">study verdict</text>
+  <text x="8" y="602" fill="currentColor" fill-opacity="0.85">from 0.9 almost certainly, 0.75 very likely,</text>
+  <text x="8" y="619" fill="currentColor" fill-opacity="0.85">0.6 probably; below that "leans", dashed</text>
 </svg>
