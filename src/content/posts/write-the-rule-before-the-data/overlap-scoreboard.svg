@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440" font-family="system-ui, sans-serif" font-size="13">
+  <!-- panel 1: primary measure, 500 px per unit from x=170 -->
+  <text x="30" y="22" fill="currentColor" font-weight="600">Verified tickets delivered per controller-active hour</text>
+
+  <text x="30" y="54" fill="currentColor" font-size="12">1 job in flight</text>
+  <rect x="170" y="36" width="251" height="28" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="182" y="55" fill="currentColor" font-size="12">0.50: 27 tickets over 53.82 h</text>
+
+  <text x="30" y="90" fill="currentColor" font-size="12">2 jobs in flight</text>
+  <rect x="170" y="72" width="371.5" height="28" rx="3" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="182" y="91" fill="#11171d" font-size="12">0.74: 25 tickets over 33.66 h</text>
+  <line x1="421" y1="68" x2="421" y2="104" stroke="#f0b35a" stroke-width="3"/>
+  <text x="552" y="91" fill="currentColor" font-weight="600">+48%</text>
+
+  <!-- panel 2: events counted against it -->
+  <text x="30" y="142" fill="currentColor" font-weight="600">Counted against it: one square per event</text>
+  <text x="296" y="164" fill="currentColor" fill-opacity="0.8" font-size="12">1 in flight</text>
+  <text x="426" y="164" fill="currentColor" fill-opacity="0.8" font-size="12">2 in flight</text>
+  <text x="610" y="164" fill="currentColor" fill-opacity="0.8" font-size="12" text-anchor="end">more</text>
+
+  <!-- row 1: corrective tickets 0 of 27, 3 of 25 -->
+  <text x="30" y="189" fill="currentColor" font-size="12">corrective tickets</text>
+  <text x="348" y="189" fill="currentColor" font-size="12">0 of 27</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="426" y="179" width="10" height="10"/><rect x="439" y="179" width="10" height="10"/><rect x="452" y="179" width="10" height="10"/>
+  </g>
+  <text x="522" y="189" fill="currentColor" font-size="12">3 of 25</text>
+  <text x="610" y="189" fill="currentColor" font-weight="600" text-anchor="end">+3</text>
+
+  <!-- row 2: jobs with a blocking review finding 4 of 27, 7 of 25 -->
+  <text x="30" y="219" fill="currentColor" font-size="12">jobs with a blocking review finding</text>
+  <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <rect x="296" y="209" width="10" height="10"/><rect x="309" y="209" width="10" height="10"/><rect x="322" y="209" width="10" height="10"/><rect x="335" y="209" width="10" height="10"/>
+  </g>
+  <text x="348" y="219" fill="currentColor" font-size="12">4 of 27</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="426" y="209" width="10" height="10"/><rect x="439" y="209" width="10" height="10"/><rect x="452" y="209" width="10" height="10"/><rect x="465" y="209" width="10" height="10"/><rect x="478" y="209" width="10" height="10"/><rect x="491" y="209" width="10" height="10"/><rect x="504" y="209" width="10" height="10"/>
+  </g>
+  <text x="522" y="219" fill="currentColor" font-size="12">7 of 25</text>
+  <text x="610" y="219" fill="currentColor" font-weight="600" text-anchor="end">+3</text>
+
+  <!-- row 3: jobs where a person stepped in 2 of 27, 4 of 26 -->
+  <text x="30" y="249" fill="currentColor" font-size="12">jobs where a person stepped in</text>
+  <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <rect x="296" y="239" width="10" height="10"/><rect x="309" y="239" width="10" height="10"/>
+  </g>
+  <text x="348" y="249" fill="currentColor" font-size="12">2 of 27</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="426" y="239" width="10" height="10"/><rect x="439" y="239" width="10" height="10"/><rect x="452" y="239" width="10" height="10"/><rect x="465" y="239" width="10" height="10"/>
+  </g>
+  <text x="522" y="249" fill="currentColor" font-size="12">4 of 26</text>
+  <text x="610" y="249" fill="currentColor" font-weight="600" text-anchor="end">+2</text>
+
+  <!-- row 4: verification runs flagged flaky 1 of 73, 3 of 68 -->
+  <text x="30" y="279" fill="currentColor" font-size="12">verification runs flagged flaky</text>
+  <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <rect x="296" y="269" width="10" height="10"/>
+  </g>
+  <text x="348" y="279" fill="currentColor" font-size="12">1 of 73</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="426" y="269" width="10" height="10"/><rect x="439" y="269" width="10" height="10"/><rect x="452" y="269" width="10" height="10"/>
+  </g>
+  <text x="522" y="279" fill="currentColor" font-size="12">3 of 68</text>
+  <text x="610" y="279" fill="currentColor" font-weight="600" text-anchor="end">+2</text>
+
+  <!-- row 5: failed verification runs 2 of 73, 3 of 68 -->
+  <text x="30" y="309" fill="currentColor" font-size="12">failed verification runs</text>
+  <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <rect x="296" y="299" width="10" height="10"/><rect x="309" y="299" width="10" height="10"/>
+  </g>
+  <text x="348" y="309" fill="currentColor" font-size="12">2 of 73</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="426" y="299" width="10" height="10"/><rect x="439" y="299" width="10" height="10"/><rect x="452" y="299" width="10" height="10"/>
+  </g>
+  <text x="522" y="309" fill="currentColor" font-size="12">3 of 68</text>
+  <text x="610" y="309" fill="currentColor" font-weight="600" text-anchor="end">+1</text>
+
+  <line x1="30" y1="328" x2="610" y2="328" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- panel 3: moved the right way -->
+  <text x="30" y="354" fill="currentColor" font-weight="600">Moved the right way</text>
+  <text x="30" y="378" fill="currentColor" font-size="12">intervention events: 5 over 27 jobs, then 1 over 26</text>
+  <text x="30" y="400" fill="currentColor" font-size="12">blocking findings per job: 0.59, then 0.52</text>
+  <text x="30" y="422" fill="currentColor" font-size="12">time to merge: median 1.7 h, then 1.5 h; 90th percentile 5.7 h, then 3.3 h</text>
+</svg>
