@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="372" viewBox="0 0 640 372" font-family="system-ui, sans-serif" font-size="13">
+  <!-- legend -->
+  <circle cx="158" cy="18" r="5.5" fill="#006a90" stroke="#deeef5" stroke-width="1.5"/>
+  <text x="170" y="22" fill="currentColor" font-size="12">actual median</text>
+  <circle cx="286" cy="18" r="6" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="298" y="22" fill="currentColor" font-size="12">actual P70</text>
+  <path d="M396 12 L402 18 L396 24 L390 18 z" fill="currentColor"/>
+  <text x="408" y="22" fill="currentColor" font-size="12">estimate</text>
+
+  <text x="24" y="44" fill="currentColor" fill-opacity="0.8" font-size="12">estimate</text>
+  <text x="84" y="44" fill="currentColor" fill-opacity="0.8" font-size="12">jobs</text>
+
+  <!-- grid: 0.5, 1, 2, 5, 10, 20, 50 hours on a log scale -->
+  <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1">
+    <path d="M194.4 50 V304"/><path d="M254.6 50 V304"/><path d="M314.7 50 V304"/><path d="M394.3 50 V304"/>
+    <path d="M454.5 50 V304"/><path d="M514.6 50 V304"/><path d="M594.2 50 V304"/>
+  </g>
+
+  <!-- the default row: tickets filed with no estimate -->
+  <rect x="12" y="237" width="616" height="30" rx="5" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+
+  <!-- connectors from actual P70 to estimate -->
+  <g stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5">
+    <path d="M194.4 60 H270.4"/>
+    <path d="M235.2 92 H305.6"/>
+    <path d="M277.3 124 H330.6"/>
+    <path d="M300.6 156 H365.8"/>
+    <path d="M305.6 188 H410.1"/>
+    <path d="M326.9 220 H470.3"/>
+    <path d="M305.6 284 H590.6"/>
+  </g>
+  <path d="M295.4 252 H530.5" stroke="#555f69" stroke-width="1.5"/>
+
+  <!-- row labels -->
+  <g fill="currentColor">
+    <text x="24" y="64">1.2 h</text><text x="84" y="64">5</text>
+    <text x="24" y="96">1.8 h</text><text x="84" y="96">7</text>
+    <text x="24" y="128">2.4 h</text><text x="84" y="128">19</text>
+    <text x="24" y="160">3.6 h</text><text x="84" y="160">10</text>
+    <text x="24" y="192">6 h</text><text x="84" y="192">23</text>
+    <text x="24" y="224">12 h</text><text x="84" y="224">27</text>
+    <text x="24" y="288">48 h</text><text x="84" y="288">21</text>
+  </g>
+  <text x="24" y="256" fill="#11171d" font-weight="600">24 h</text>
+  <text x="84" y="256" fill="#11171d" font-weight="600">77</text>
+
+  <!-- estimates -->
+  <g fill="currentColor">
+    <path d="M270.4 54 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M305.6 86 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M330.6 118 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M365.8 150 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M410.1 182 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M470.3 214 l6 6 l-6 6 l-6 -6 z"/>
+    <path d="M590.6 278 l6 6 l-6 6 l-6 -6 z"/>
+  </g>
+  <path d="M530.5 246 l6 6 l-6 6 l-6 -6 z" fill="#11171d"/>
+
+  <!-- actual P70 -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <circle cx="194.4" cy="60" r="7.5"/>
+    <circle cx="235.2" cy="92" r="6"/>
+    <circle cx="277.3" cy="124" r="6"/>
+    <circle cx="300.6" cy="156" r="6"/>
+    <circle cx="305.6" cy="188" r="6"/>
+    <circle cx="326.9" cy="220" r="6"/>
+    <circle cx="295.4" cy="252" r="6"/>
+    <circle cx="305.6" cy="284" r="6"/>
+  </g>
+  <!-- actual median -->
+  <g fill="#006a90" stroke="#deeef5" stroke-width="1.5">
+    <circle cx="194.4" cy="60" r="4.5"/>
+    <circle cx="175" cy="92" r="5.5"/>
+    <circle cx="270.4" cy="124" r="5.5"/>
+    <circle cx="295.4" cy="156" r="5.5"/>
+    <circle cx="300.6" cy="188" r="5.5"/>
+    <circle cx="277.3" cy="220" r="5.5"/>
+    <circle cx="262.8" cy="252" r="5.5"/>
+    <circle cx="289.8" cy="284" r="5.5"/>
+  </g>
+
+  <!-- axis -->
+  <path d="M150 304 H612" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g fill="currentColor" fill-opacity="0.85" font-size="12" text-anchor="middle">
+    <text x="194.4" y="322">0.5</text><text x="254.6" y="322">1</text><text x="314.7" y="322">2</text><text x="394.3" y="322">5</text>
+    <text x="454.5" y="322">10</text><text x="514.6" y="322">20</text><text x="594.2" y="322">50</text>
+  </g>
+  <text x="381" y="342" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="12">hours, log scale</text>
+  <text x="320" y="364" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="12">The 24 h row is every ticket filed without an estimate.</text>
+</svg>

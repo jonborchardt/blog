@@ -1,0 +1,180 @@
+---
+title: Every rate as n of m
+description: "The rules behind orch's report on itself: every rate with its denominator, missing data as n/a and never 0, one cause per intervention from a closed list."
+publishedAt: 2026-12-22
+series: orch
+seriesOrder: 6
+tags: [ai-assisted-coding, developer-tools, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: Eleven sample slots in a row, ten filled and one an empty dashed outline, under the words 10 of 11, with a short bracket spanning the ten and a longer one spanning all eleven
+draft: true
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import CoverageViz from "./coverage-viz.svg";
+import CohortViz from "./cohort-viz.svg";
+import EffortViz from "./effort-viz.svg";
+
+`orch metrics` is the report [orch](https://github.com/jonborchardt/orch) prints about itself: how long jobs take, how often something had to step in, and why. orch is the local program I hand a backlog to and get verified merges back from, and [the first post](/give-claude-code-a-backlog/) follows one ticket through it. This post is about the report's form and says nothing about its findings. A system that grades its own work can flatter itself without anyone lying, just by rounding a gap to zero or dropping a denominator, and a handful of rules about how a number gets printed is what stops that. Here's one line of the output:
+
+```text
+Dependency wait (job):    median 3.5h, P90 10.9h (10 of 11)
+```
+
+Eleven jobs waited on another ticket. Ten have a recorded duration, the median and the P90 are over those ten, and the eleventh is still in the count where you can see it.
+
+## "Finished" was written down before anything was measured
+
+Before there was a report there was a ticket, 0295, asking what it would mean for orch to be finished. Its problem statement ends: "Numbers can come later; the intended outcomes cannot." The answer landed as [`docs/completion.md`](https://github.com/jonborchardt/orch/blob/main/docs/completion.md) on the evening of November 28, and the file says of itself that it "was written before any instrumentation existed (ticket 0295), so that the roadmap is aimed at outcomes and not at a list of tickets." `orch metrics` and the page of rules it follows were committed two hours later.
+
+I wanted that order because once a number exists, it's tempting to choose the target it already meets. The document doesn't allow it:
+
+> **A threshold is never invented.** Each one is exactly one of: an absolute that ticket 0295's own outcome states (the user's stated outcome, not a measurement); a first reading from recorded data, labelled as such with its source; or the literal "to be set from the first baseline". A first reading describes where `orch` was on its date. It is not a target.
+
+## Every value carries its coverage
+
+The coverage rule is one paragraph of [`docs/metrics.md`](https://github.com/jonborchardt/orch/blob/main/docs/metrics.md):
+
+> **Coverage.** Every rate, median, and P90 is printed with `n of m`: `m` samples should have a value and `n` have one. A sample whose input was not recorded is left out of the value and stays in `m`. Nothing is filled in. With no sample the value is `n/a` (`null` in JSON), never 0.
+
+<VizFigure
+  name="How one line of orch metrics counts eleven samples when only ten have a value"
+  summary="Eleven jobs should have a dependency wait and ten have one recorded. The median and P90 are taken over the ten, the P90 is the ninth smallest of them, and the eleventh sample stays in the denominator as an empty slot instead of being filled in."
+>
+  <CoverageViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+These are five more lines from the December 21 output, each trimmed to the part that matters:
+
+```text
+Creation to merge: median 1.4h, P90 9.2h (433 of 469)
+shared files 0 of 0 (n/a)
+Child wait: median 0.0s, P90 0.0s (474 of 930)
+reused: not recorded (0 covered)
+lost work: 0.0s (20 of 25 known)
+```
+
+The first is the ordinary case: 36 completed jobs have no recorded merge time, and they stay in the 469. The second is a rate with no samples, and none of zero prints `n/a`, because 0% would claim a measurement nobody took. The third is a real zero: where orch timed the wait, it was nothing. The fourth is a metric that exists only to say it can't be computed yet. The last one is zero in the 20 interruptions where the answer is known, and it says five aren't.
+
+So "it was zero", "there was nothing to measure" and "nobody recorded it" print three different ways.
+
+## Counts are exact, and durations are gaps between two timestamps
+
+The same page sorts every metric into kinds, in a column of its tables:
+
+> **Exact** means the value is a count of recorded rows or events. **Derived from wall-clock gaps** means it is the difference between two recorded timestamps, so it includes any time the machine was off, a session was waiting for a limit, or nobody was working.
+
+Nearly every duration in the report is the second kind, and that changes how you read a table sorted by hours. On December 12 I froze a report on where repeat work goes. Its top cause by hours was accessibility review sending a job back: 80 visits, 27.88 hours. One job held 17.94 of those hours, and for 11.4 of them it was parked, waiting on another ticket. The report says so in five words: "That is waiting, not work." Without that one job the cause would have ranked sixth.
+
+## A rate and its denominator describe the same jobs
+
+Any report with a date range has to decide which jobs are in the range. The rule here is that a job belongs to the window it finished in:
+
+> With `--since` or `--until`, a job is in the cohort when its finish time is in `[since, until)`. [...] A job is counted with all its events, also those outside the range, so a rate and its denominator always describe the same jobs.
+
+The docs carry a worked example. On a copy of the database, `orch metrics --until 2026-11-29T02:15:00Z` read 130 of 155 controller-run jobs finished unattended. The same copy without `--until` read 133 of 161, because six more jobs had finished after the cut-off. Both numbers moved together. Six jobs joined the denominator, and the three of them that ran unattended joined the numerator.
+
+<VizFigure
+  name="Which jobs a cut-off includes when the cohort is chosen by finish time"
+  summary="Jobs are drawn as bars from creation to finish. Those that finish before the cut-off of 2026-11-29 02:15 UTC are in the cohort, where 130 of 155 controller-run jobs finished unattended. Jobs that finish after it are left out whole, even if they started before it; counting those six as well gives 133 of 161."
+>
+  <CohortViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+Choosing by start time is where I think this goes wrong in most dashboards. The newest jobs land in the denominator before they've had time to finish, so the rate sags at the right edge of every window and then repairs itself a day later. A finished job has its whole story, so it's counted once, with all of it.
+
+## One cause per intervention, from a closed list
+
+An intervention is a job that stopped for something the controller couldn't supply: an escalation to me, or a controller run that stopped short. Each one gets exactly one cause code, and there are 24 of them, in six classes, in one TypeScript table:
+
+| Class              | Cause codes                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `inherently-human` | `acceptance-item`, `policy-authorization`, `product-decision`, `outward-action`, `manual-exercise`, `merge-authorization`, `ticket-finish`                         |
+| `recoverable`      | `review-budget`, `ci-repair-budget`, `scope-gap`, `recovery-budget`, `spec-challenge-budget`, `ci-not-reported`, `merge-conflict`, `dependency-wait`, `orch-rebuilt` |
+| `unnecessary`      | none                                                                                                                                                               |
+| `system-defect`    | `orch-defect`                                                                                                                                                      |
+| `external`         | `github`, `ci-provider`, `claude-service`, `claude-login`, `environment`, `outside-change`                                                                         |
+| `unknown`          | `unknown`                                                                                                                                                          |
+
+A cause comes only from what orch recorded: a code passed on the escalation, a constant reason orch itself wrote, a stop code, or an event type. The decision record is flat about the alternative: "Nothing is inferred from free text, by regex or by a model." Whatever the evidence doesn't name is `unknown`, and a session is told to leave the code off when none plainly fits: "a wrong code is worse than an honest `unknown`, because the next ticket counts them."
+
+`unnecessary` is empty on purpose. The code's comment reads "`unnecessary` has no code yet: no rule identifies it", and I'd sooner keep an empty class than teach something to guess which interruptions nobody needed.
+
+A closed list only stays closed if adding to it is hard to do halfway. Every stop code the controller can record has to sit in exactly one of three places: mapped to a cause, listed as deliberately unknown, or listed as not counted. A test walks them:
+
+```ts
+for (const code of STOP_CODES) {
+  const places = [
+    stopCause(code) !== 'unknown',
+    UNKNOWN_STOP_CODES.includes(code),
+    NOT_COUNTED_STOP_CODES.includes(code),
+  ];
+  expect(places.filter(Boolean), code).toHaveLength(1);
+  // ...
+}
+```
+
+Add a stop code and forget to place it, and the suite fails until you decide.
+
+## The estimate that was 24 hours because nobody said otherwise
+
+The same habits caught a number I'd been producing without looking at it. Every ticket carries an effort estimate, and on December 4 I compared estimates with what the jobs took. From the [decision record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-12-04-effort-calibration.md): "Measured on 193 completed jobs since 2026-11-25 [...] the median estimate was 11 times the actual time."
+
+<VizFigure
+  name="Estimated effort against actual time for completed jobs, by estimate, as measured on December 4, 2026"
+  summary="Estimates run from 1.2 to 48 hours, and the actual median stays between 0.4 and 1.7 hours at every one of them. The largest group, 77 jobs, sits at an estimate of 24 hours with an actual median of 1.1 hours: those are tickets filed with no estimate at all."
+  data={{
+    caption:
+      "Estimate against actual time (job start to completion, wall clock) for completed jobs since 2026-11-25, from the decision record of 2026-12-04. The rows cover 189 jobs; the record's headline count is 193.",
+    columns: ["Estimate (h)", "Jobs", "Actual median (h)", "Actual P70 (h)"],
+    rows: [
+      [1.2, 5, 0.5, 0.5],
+      [1.8, 7, 0.4, 0.8],
+      [2.4, 19, 1.2, 1.3],
+      [3.6, 10, 1.6, 1.7],
+      [6, 23, 1.7, 1.8],
+      [12, 27, 1.3, 2.3],
+      [24, 77, 1.1, 1.6],
+      [48, 21, 1.5, 1.8],
+    ],
+  }}
+>
+  <EffortViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+</VizFigure>
+
+The work took one to two hours whatever the ticket said, and the biggest row explains the gap: "A ticket filed without `--effort` was stored as `1` (24 hours)". Agents filing follow-up tickets never passed the flag, so 77 jobs carried a default that nobody had chosen. It's the same mistake as printing 0 for a missing sample, pointed the other way. A blank was stored as a value, and from then on it looked like data.
+
+I changed the default to 1.8 hours, about the 70th percentile of what jobs took, and no code rewrote a stored estimate. The record's third decision is "Calibration is a report, not an argument." `orch metrics` now prints a row per estimate, and on December 21 the 1.8 hour row read:
+
+```text
+0.075 (1.8h): median 1.0h, P70 1.8h (75 of 75), 53 within the estimate
+```
+
+The aim was written down before any of this: "about 7 of 10 tickets should finish within theirs." Read that row with its own fine print. It goes by a ticket's current estimate over the whole history, so it includes tickets I set to 1.8 hours by hand and the seven jobs in the chart above; `--since` narrows it.
+
+## The formatter is a dozen lines
+
+None of this needed a statistics library. In the metrics code a value with no sample is `null`, and the formatter's whole job is to refuse to turn that into a number:
+
+```ts
+function dur(ms: number | null): string {
+  if (ms === null) return 'n/a';
+  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
+  if (ms < 3_600_000) return `${(ms / 60_000).toFixed(1)}m`;
+  return `${(ms / 3_600_000).toFixed(1)}h`;
+}
+
+const n = String;
+const dist = (d: Dist) =>
+  `median ${dur(d.medianMs)}, P90 ${dur(d.p90Ms)} (${n(d.n)} of ${n(d.of)})`;
+
+const pct = (r: number | null) => (r === null ? 'n/a' : `${(r * 100).toFixed(1)}%`);
+const num = (x: number | null) => (x === null ? 'n/a' : x.toFixed(2));
+const cost = (c: Cost) => `${n(c.count)}, ${dur(c.ms)} (${n(c.n)} of ${n(c.of)} timed)`;
+```
+
+There's no way to call `dist` without handing it an `n` and an `of`, so there's no way to print a median that hides how many jobs it's missing.
+
+If you're about to build a dashboard for your own agents, start there, before you pick a single metric. Make "no sample" a `null` in the type and make the printer say `n/a`. Put `m` next to every `n`. Decide which window a job belongs to, and keep a list of causes short enough to test. The next post, [Write the rule before the data](/write-the-rule-before-the-data/), is what I did once I had numbers I could believe and wanted to change them.
