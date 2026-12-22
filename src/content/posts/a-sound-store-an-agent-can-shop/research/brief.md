@@ -479,3 +479,32 @@ Axis and metric from `packer/vocab/__init__.py` `AXES`; "what it reads" from the
 - The rule: a word belongs to an axis direction when that axis is the largest component of the word's vector; the strongest such word wins, and on a tie the first in file order wins. That is why high weight is `massive` (0.35, listed before `heavy` at 0.35) and high space is `dreamy` (0.35, listed before `spacious` at 0.35).
 - "Low" means a percentile of 0.35 or less, "high" 0.65 or more; "very" at 0.15 or less and 0.85 or more.
 - `drive`, the twelfth strudel-bench axis, is absent: the README says it "has no honest measurement in strudel-bench either, so it is left out". The `happy` mood's vector includes drive, so here it rests on brightness and articulation alone.
+
+## Review validation pass (2026-12-21)
+
+Second expert pass on the finished draft, against the store and strudel-bench as they stood that day. Everything not listed here was confirmed.
+
+Corrected in the post:
+
+- **Zero-width clips.** 6,913 clips have a raw width of exactly 0, but only about half come from one-channel stems (3,492); the other 3,421 come from stereo stems with identical channels. The post now says they "have no stereo width at all".
+- **The scream in black-ice.** It plays once per section in four sections (8, 8, 16 and 24 bars long), not "once every eight or sixteen bars". The echo is real: it lives in the song's voice helper, outside the quoted line.
+- **Vocabulary.** Two files are copied, not one: descriptors (feel) and overlays (moods).
+- **Moods per clip.** Up to two, those with cosine of at least 0.5: 15,217 clips have two, 7,897 have one, 2,549 have none.
+- **Weight.** The axis is the share of a clip's energy under 150 Hz, not the amount.
+- **The catalog row excerpt** also leaves out the non-empty file column.
+- **Stem names.** The names in the opening are now the source files' own (LV, TR Vox2); lv and tr-vox2 are the store's normalized forms.
+- **The song header excerpt** skips two keys between key and packs; the elision is now marked.
+
+Confirmed, worth keeping on record:
+
+- **The drone's level.** The four-bar payoff render has a per-part stem that holds the drone alone. Mix RMS -18.61 dBFS, drone -33.77: 15.2 dB under (left 15.0, right 15.3, mono sum 16.1, per bar 13.8 to 16.3). "About 15 dB" stands, for that render.
+- **Grid figure.** Four-bar windows between bars 37 and 92: six kept (45, 69, 73, 77, 85, 89), six dropped half full (41, 49, 53, 57, 65, 81), two dropped silent (37, 61).
+- **The ten non-remix clips**: five drones, one strings loop, one echo, three vocal hits.
+- **Timeline**: 4 h 46 min from the first commit to the 48-pack catalog commit.
+- **Quotes**: the skill sentence and the buyer's rule are verbatim; the elision drops three sentences ranking atmosphere, voice and riff.
+
+Open:
+
+- **License port.** The store records the unported 3.0 deed. Wikipedia's citations for both albums point at Creative Commons' "3.0 United States" deed. The post's credit now links the US deed; the store's license URL was not changed.
+- **Volatile**: the 46 clips and four songs (now timestamped in the prose), and the 15 dB figure (tied to one render).
+- The exported pack.json is written with one key per line; the post shows it compacted.
