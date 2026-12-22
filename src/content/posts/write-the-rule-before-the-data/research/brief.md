@@ -543,3 +543,8 @@ Caveats the expert named that the post does not carry (left for the author):
 - orch has run with more than one child since 12-12, so later setting-2 figures are not a clean continuation of the CI-overlap experiment.
 - The "Minimum sample" quote stops one sentence early: "Both are this record's figures, and the design ticket (0458) may revise them, with its reason, before a result is judged." A 12-12 note says they were not revised.
 - Every "as of December 21" number moves with each verification run; re-read at publish.
+
+## Follow-up, 2026-12-22 (author decisions)
+
+- Fewer numbers in the prose: the frozen experiment results stay (0.74 against 0.50 with their ticket counts, the counter-measure counts, the 0.50% lock share, the minimum sample of 20, the 3-event band). Live figures read on 2026-12-21 are now rounded shares or words, dated once per section; the load figure and its table keep the real values.
+- Scoreboard: the "flagged flaky" row (1 of 73, 3 of 68) and the "failed verification runs" row showed the same three setting-2 runs twice. They are now one row: failed verification runs 2 of 73, then 3 of 68, all 3 passed on rerun. Four rows are named as worse, matching the four measures in the report verdict.
