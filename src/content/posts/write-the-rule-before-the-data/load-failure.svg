@@ -1,61 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="system-ui, sans-serif" font-size="13">
-  <!-- 5.5 px per percentage point from x=160 -->
-  <line x1="160" y1="30" x2="160" y2="336" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="580" viewBox="0 0 400 580" font-family="system-ui, sans-serif" font-size="14">
+  <!-- bars: 6 px per percentage point from x=20 -->
 
   <!-- all repositories -->
-  <text x="30" y="22" fill="currentColor" font-weight="600">All repositories: failed verification runs</text>
-  <g fill="currentColor" font-size="12">
-    <text x="30" y="49">under 50% busy</text>
-    <text x="30" y="75">50 to 80%</text>
-    <text x="30" y="101">80% or more</text>
+  <text x="20" y="22" fill="currentColor" font-weight="600">All repositories: failed verification runs</text>
+  <g fill="currentColor">
+    <text x="20" y="48">under 50% busy: 62 of 637 (9.7%)</text>
+    <text x="20" y="92">50 to 80%: 8 of 49 (16.3%)</text>
+    <text x="20" y="136">80% or more: 19 of 55 (34.5%)</text>
   </g>
   <g fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
-    <rect x="160" y="34" width="53.4" height="20"/>
-    <rect x="160" y="60" width="91.9" height="20"/>
-    <rect x="160" y="86" width="179.9" height="20"/>
-  </g>
-  <g fill="currentColor" font-size="12">
-    <text x="221" y="49">61 of 628 (9.7%)</text>
-    <text x="260" y="75">8 of 48 (16.7%)</text>
-    <text x="348" y="101">17 of 52 (32.7%)</text>
+    <rect x="20" y="55" width="58.2" height="14"/>
+    <rect x="20" y="99" width="97.8" height="14"/>
+    <rect x="20" y="143" width="207" height="14"/>
   </g>
 
   <!-- orch -->
-  <text x="30" y="138" fill="currentColor" font-weight="600">orch</text>
-  <g fill="currentColor" font-size="12">
-    <text x="30" y="165">under 50% busy</text>
-    <text x="30" y="191">50 to 80%</text>
-    <text x="30" y="217">80% or more</text>
+  <text x="20" y="190" fill="currentColor" font-weight="600">orch</text>
+  <g fill="currentColor">
+    <text x="20" y="216">under 50% busy: 27 of 490 (5.5%)</text>
+    <text x="20" y="260">50 to 80%: 2 of 34 (5.9%)</text>
+    <text x="20" y="304">80% or more: 7 of 33 (21.2%)</text>
   </g>
   <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
-    <rect x="160" y="150" width="30.8" height="20"/>
-    <rect x="160" y="176" width="32.5" height="20"/>
-    <rect x="160" y="202" width="120.5" height="20"/>
-  </g>
-  <g fill="currentColor" font-size="12">
-    <text x="199" y="165">27 of 485 (5.6%)</text>
-    <text x="201" y="191">2 of 34 (5.9%)</text>
-    <text x="289" y="217">7 of 32 (21.9%)</text>
+    <rect x="20" y="223" width="33" height="14"/>
+    <rect x="20" y="267" width="35.4" height="14"/>
+    <rect x="20" y="311" width="127.2" height="14"/>
   </g>
 
   <!-- a second repository -->
-  <text x="30" y="254" fill="currentColor" font-weight="600">A second repository</text>
-  <g fill="currentColor" font-size="12">
-    <text x="30" y="281">under 50% busy</text>
-    <text x="30" y="307">50 to 80%</text>
-    <text x="30" y="333">80% or more</text>
+  <text x="20" y="358" fill="currentColor" font-weight="600">A second repository</text>
+  <g fill="currentColor">
+    <text x="20" y="384">under 50% busy: 30 of 119 (25.2%)</text>
+    <text x="20" y="428">50 to 80%: 4 of 9 (44.4%)</text>
+    <text x="20" y="472">80% or more: 12 of 21 (57.1%)</text>
   </g>
   <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
-    <rect x="160" y="266" width="138.6" height="20"/>
-    <rect x="160" y="292" width="275" height="20"/>
-    <rect x="160" y="318" width="289.3" height="20"/>
-  </g>
-  <g fill="currentColor" font-size="12">
-    <text x="307" y="281">29 of 115 (25.2%)</text>
-    <text x="443" y="307">4 of 8 (50.0%)</text>
-    <text x="457" y="333">10 of 19 (52.6%)</text>
+    <rect x="20" y="391" width="151.2" height="14"/>
+    <rect x="20" y="435" width="266.4" height="14"/>
+    <rect x="20" y="479" width="342.6" height="14"/>
   </g>
 
-  <text x="30" y="366" fill="currentColor" fill-opacity="0.8" font-size="12">Share of CPU time busy in a one-second sample at the start of each run.</text>
-  <text x="30" y="384" fill="currentColor" fill-opacity="0.8" font-size="12">Whole history as of December 21, 2026. An association, not a cause.</text>
+  <g fill="currentColor" fill-opacity="0.8">
+    <text x="20" y="526">Busy share of CPU time in a one-second sample</text>
+    <text x="20" y="546">at the start of each run. Whole history as of</text>
+    <text x="20" y="566">December 21, 2026. An association, not a cause.</text>
+  </g>
 </svg>
