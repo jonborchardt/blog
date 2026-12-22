@@ -43,7 +43,7 @@ The coverage rule is one paragraph of [`docs/metrics.md`](https://github.com/jon
   name="How one line of orch metrics counts eleven samples when only ten have a value"
   summary="Eleven waits should have a duration and ten have one recorded. The median and P90 are taken over the ten, the P90 is the ninth smallest of them, and the eleventh sample stays in the denominator as an empty slot instead of being filled in."
 >
-  <CoverageViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <CoverageViz class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
 </VizFigure>
 
 These are five more lines from the December 21 output, each trimmed to the part that matters:
@@ -56,7 +56,7 @@ reused: not recorded (0 covered)
 lost work: 0.0s (20 of 25 known)
 ```
 
-The first is the ordinary case: 36 completed jobs have no recorded merge time, and they stay in the 469. The second is a rate with no samples, and none of zero prints `n/a`, because 0% would claim a measurement nobody took. The third is a real zero: where orch timed the wait, it was nothing. The fourth is a metric that exists only to say it can't be computed yet. The last one is zero in the 20 interruptions where the answer is known, and it says five aren't.
+The first is the ordinary case: some completed jobs have no merge on record, and they stay in the denominator. The second is a rate with no samples, and none of zero prints `n/a`, because 0% would claim a measurement nobody took. The third is a real zero: where orch timed the wait, it was nothing. The fourth is a metric that exists only to say it can't be computed yet. The last one is zero for the interruptions where the answer is known, and it says how many aren't.
 
 So "it was zero", "there was nothing to measure" and "nobody recorded it" print three different ways.
 
@@ -66,7 +66,7 @@ The same page sorts every metric into kinds, in a column of its tables:
 
 > **Exact** means the value is a count of recorded rows or events. **Derived from wall-clock gaps** means it is the difference between two recorded timestamps, so it includes any time the machine was off, a session was waiting for a limit, or nobody was working.
 
-Nearly every duration in the report is the second kind, and that changes how you read a table sorted by hours. On December 12 I froze a report on where repeat work goes. Its top cause by hours was accessibility review sending a job back: 80 visits, 27.88 hours. One job held 17.94 of those hours, and for 11.4 of them it was parked, waiting on another ticket. The report says so in five words: "That is waiting, not work." Without that one job the cause would have ranked sixth.
+Nearly every duration in the report is the second kind, and that changes how you read a table sorted by hours. On December 12 I froze a report on where repeat work goes. Its top cause by hours was accessibility review sending a job back, at 27.88 hours. One job held 17.94 of those hours, and for most of them it was parked, waiting on another ticket. The report says so in five words: "That is waiting, not work." Without that one job the cause would have ranked sixth.
 
 ## A rate and its denominator describe the same jobs
 
@@ -74,20 +74,20 @@ Any report with a date range has to decide which jobs are in the range. The rule
 
 > With `--since` or `--until`, a job is in the cohort when its finish time is in `[since, until)`. [...] A job is counted with all its events, also those outside the range, so a rate and its denominator always describe the same jobs.
 
-The docs carry a worked example. On a copy of the database, `orch metrics --until 2026-11-29T02:15:00Z` read 130 of 155 controller-run jobs finished unattended. The same copy without `--until` read 133 of 161, because six more jobs had finished after the cut-off. Both numbers moved together. Six jobs joined the denominator, and the three of them that ran unattended joined the numerator.
+The docs carry a worked example. On a copy of the database, `orch metrics --until 2026-11-29T02:15:00Z` read 130 of 155 controller-run jobs finished unattended. The same copy without `--until` read 133 of 161, because six more jobs had finished after the cut-off. Both numbers moved together: the six joined the denominator, and the three of them that ran unattended joined the numerator.
 
 <VizFigure
   name="Which jobs a cut-off includes when the cohort is chosen by finish time"
   summary="Jobs are drawn as bars from creation to finish. Those that finish before the cut-off of 2026-11-29 02:15 UTC are in the cohort, where 130 of 155 controller-run jobs finished unattended. Jobs that finish after it are left out whole, even if they started before it; counting those six as well gives 133 of 161."
 >
-  <CohortViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <CohortViz class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
 </VizFigure>
 
 Choosing by start time is where I think this goes wrong in most dashboards. The newest jobs land in the denominator before they've had time to finish, so the rate sags at the right edge of every window and then repairs itself a day later. A finished job has its whole story, so it's counted once, with all of it.
 
 ## One cause per intervention, from a closed list
 
-An intervention is one occasion when a job needed something the controller couldn't supply: an escalation to me, a controller run that stopped short, or a step somebody took by hand. Each one gets exactly one cause code, and at last count there are 24 of them, in six classes, in one TypeScript table:
+An intervention is one occasion when a job needed something the controller couldn't supply: an escalation to me, a controller run that stopped short, or a step somebody took by hand. Each one gets exactly one cause code from a list of about two dozen, sorted into six classes in one TypeScript table:
 
 | Class              | Cause codes                                                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -141,7 +141,7 @@ The same habits caught a number I'd been producing without looking at it. Every 
     ],
   }}
 >
-  <EffortViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <EffortViz class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
 </VizFigure>
 
 The work took one to two hours whatever the ticket said, and the biggest row explains the gap: "A ticket filed without `--effort` was stored as `1` (24 hours)". Agents filing follow-up tickets never passed the flag, so 77 jobs carried a default that nobody had chosen. It's the same mistake as printing 0 for a missing sample, pointed the other way. A blank was stored as a value, and from then on it looked like data.

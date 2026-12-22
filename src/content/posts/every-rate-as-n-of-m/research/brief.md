@@ -344,4 +344,12 @@ Run read-only in the orch checkout at `8e49be1`. Every quote, date and frozen nu
 - **Formatter excerpt.** Lines are verbatim (`src/cli/metrics.ts:108-117`, `126-128`); an unrelated seven-line `counts` helper sits between them, now marked with `// ...`. `Dist` requires `n` and `of`, but one median elsewhere in the report (the untaken-spans line) is printed without `dist`, so the closing sentence is now about medians printed through `dist`.
 - **24 cause codes** is hedged "at last count" (22 until 2026-12-08).
 
-Left as written, and true: "36 completed jobs have no recorded merge time" (the numerator is jobs with a verified `pr.merged` event, with no fallback to `completedAt`, so some of the 36 may be unmerged, not unrecorded). Values that moved during the day and are dated December 21 in the post: `Creation to merge` (later `1.5h ... 437 of 473`, still a gap of 36) and the 1.8 h row (later `78 of 78`, 55 within).
+Left as written then, and true (reworded in the follow-up below): "36 completed jobs have no recorded merge time" (the numerator is jobs with a verified `pr.merged` event, with no fallback to `completedAt`, so some of the 36 may be unmerged, not unrecorded). Values that moved during the day and are dated December 21 in the post: `Creation to merge` (later `1.5h ... 437 of 473`, still a gap of 36) and the 1.8 h row (later `78 of 78`, 55 within).
+
+## Follow-up edits (2026-12-22)
+
+Author decisions applied after review; no new facts.
+
+- The first specimen line is now glossed as "some completed jobs have no merge on record, and they stay in the denominator" (was "36 completed jobs have no recorded merge time"). The numerator is jobs with a verified merge event, so "no merge on record" covers both unmerged and unrecorded.
+- Fewer numbers in running prose: the 80 visits, the 11.4 parked hours (now "most of them"; 11.4 of 17.94), the 20 and five beside the lost-work line, and "24" cause codes (now "about two dozen") are no longer stated. Output lines in code blocks are unchanged.
+- The three figures were redrawn 400 wide for phones with the same data. The coverage figure breaks the output line after the metric name.
