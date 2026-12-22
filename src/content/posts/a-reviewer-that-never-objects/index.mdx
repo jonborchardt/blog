@@ -40,9 +40,9 @@ That's all orch does with the pools: "orch never removes, reweights, or adapts a
 
 ## Sonnet asked for changes in 3 of 151 reviews, Haiku in 29 of 162
 
-For two and a half days in late November (2026-11-26 10:06 to 2026-11-28 23:14 UTC), the pools for four reviewer roles (code quality, UI design, UX and accessibility) held the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time. In that window Sonnet asked for changes in 3 of 151 reviews (2.0%) and Haiku in 29 of 162 (17.9%).
+For two and a half days in late November, the pools for four reviewer roles (code quality, UI design, UX and accessibility) held the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time. In the window where those roles' reviews carry both models (2026-11-26 10:06 to 2026-11-28 23:14 UTC), Sonnet asked for changes in 3 of 151 reviews (2.0%) and Haiku in 29 of 162 (17.9%).
 
-<Figure caption="One dot is one review with a verdict, 2026-11-26 10:06 to 2026-11-28 23:14 UTC. A filled dot means the reviewer asked for changes, not that it was right. Filled dots are grouped at the left; the order isn't chronological.">
+<Figure caption="One dot is one review with a verdict, 2026-11-26 10:06 to 2026-11-28 23:14 UTC. A filled dot means the reviewer asked for changes, not that it was right. Filled dots are grouped at the start of each row; the order isn't chronological.">
   <VizFigure
     name="Reviewer verdicts by role and model in the comparison window"
     summary="Sonnet asked for changes in 3 of 151 reviews, all three in accessibility, and in none of its 111 reviews for code quality, UI design and UX. Haiku asked for changes in 29 of 162 reviews, spread over all four roles."
@@ -58,15 +58,15 @@ For two and a half days in late November (2026-11-26 10:06 to 2026-11-28 23:14 U
       ],
     }}
   >
-    <VerdictDots class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <VerdictDots class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
-All three of Sonnet's objections were accessibility findings. In code quality, UI design and UX it reviewed 111 changes and asked for nothing, while Haiku, put on the same mix of work by a hash, asked for changes about one time in six.
+All three of Sonnet's objections came from the accessibility reviewer. In code quality, UI design and UX it reviewed 111 changes and asked for nothing, while Haiku, put on the same mix of work by a hash, asked for changes about one time in six.
 
 Reviews cluster inside jobs, so the safer cut is per job: Sonnet objected in 3 of the 55 jobs it reviewed, Haiku in 21 of 54. Those sets overlap, because 37 jobs drew both models for different roles. The direction was the same in orch's own repository (2 of 65 against 14 of 85) and in a second repository (1 of 86 against 15 of 77).
 
-On November 28 I took `sonnet` out of all four pools.
+On November 28 I took `sonnet` out of all four pools. I'd weighed its ability to find issues against the other models', found it lacking in these roles, and that was enough for me.
 
 ## Most of Haiku's objections ended in a fix the reviewer accepted
 
@@ -85,7 +85,7 @@ A rate can't tell diligence from noise. A second record helps: every blocking fi
     ],
   }}
 >
-  <FindingsBar class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <FindingsBar class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 "Real catch" is orch's term, and it means less than it sounds like: the builder changed the code and the reviewer then passed. A builder that obligingly fixes a nitpick scores as a catch. Nothing here measures whether a user would ever have met the defect.
@@ -118,7 +118,7 @@ What decided it was the zero plus what the reviewer owned. Browser caching doesn
 
 This is an objection rate under one set of prompts, not a ranking of models. Both aliases ran the same agent definitions, and different prompts could move either number. Cost wasn't measured, since orch doesn't record tokens per review. The window is two and a half days of one person's tickets in two repositories, and it can't be extended, because I ended it. `sonnet` is still in my pools for two other roles.
 
-The same draw also runs for builders, and there it has found nothing to act on: as of December 21, Opus and Fable passed their first verification run on 87.7% and 87.4% of their jobs, about 155 jobs each.
+The same draw also runs for builders, and there it has found nothing to act on: as of December 21, Opus and Fable passed their first verification run on 87.7% and 87.4% of their jobs, about 155 and 160 jobs.
 
 ## Keep score on the reviewers too
 
