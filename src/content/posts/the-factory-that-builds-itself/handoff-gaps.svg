@@ -1,62 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" font-family="system-ui, sans-serif" font-size="13">
-  <!-- x: 31.11 px per day from Nov 29 00:00 PST at x=50; y: 21.25 px per second, 0 s at y=200 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="436" viewBox="0 0 360 436" font-family="system-ui, sans-serif" font-size="13">
+  <!-- x: 16.89 px per day from Nov 29 00:00 PST at x=44; y: 45 px per second, 0 s at y=380 -->
   <g stroke="currentColor" stroke-opacity="0.15" stroke-width="1">
-    <line x1="50" y1="157.5" x2="610" y2="157.5"/>
-    <line x1="50" y1="115" x2="610" y2="115"/>
-    <line x1="50" y1="72.5" x2="610" y2="72.5"/>
-    <line x1="50" y1="30" x2="610" y2="30"/>
+    <line x1="44" y1="290" x2="348" y2="290"/>
+    <line x1="44" y1="200" x2="348" y2="200"/>
+    <line x1="44" y1="110" x2="348" y2="110"/>
+    <line x1="44" y1="20" x2="348" y2="20"/>
   </g>
-  <line x1="50" y1="200" x2="610" y2="200" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
-  <g fill="currentColor" fill-opacity="0.8" text-anchor="end" font-size="12">
-    <text x="42" y="204">0 s</text>
-    <text x="42" y="162">2 s</text>
-    <text x="42" y="119">4 s</text>
-    <text x="42" y="77">6 s</text>
-    <text x="42" y="34">8 s</text>
+  <line x1="44" y1="380" x2="348" y2="380" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="end">
+    <text x="36" y="384.5">0 s</text>
+    <text x="36" y="294.5">2 s</text>
+    <text x="36" y="204.5">4 s</text>
+    <text x="36" y="114.5">6 s</text>
+    <text x="36" y="24.5">8 s</text>
   </g>
   <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
-    <line x1="50" y1="200" x2="50" y2="206"/>
-    <line x1="267.8" y1="200" x2="267.8" y2="206"/>
-    <line x1="485.5" y1="200" x2="485.5" y2="206"/>
+    <line x1="44" y1="380" x2="44" y2="386"/>
+    <line x1="162.2" y1="380" x2="162.2" y2="386"/>
+    <line x1="280.5" y1="380" x2="280.5" y2="386"/>
   </g>
-  <g fill="currentColor" fill-opacity="0.8" font-size="12">
-    <text x="50" y="222">Nov 29</text>
-    <text x="267.8" y="222" text-anchor="middle">Dec 6</text>
-    <text x="485.5" y="222" text-anchor="middle">Dec 13</text>
+  <g fill="currentColor" fill-opacity="0.85">
+    <text x="44" y="403">Nov 29</text>
+    <text x="162.2" y="403" text-anchor="middle">Dec 6</text>
+    <text x="280.5" y="403" text-anchor="middle">Dec 13</text>
   </g>
-  <text x="610" y="242" fill="currentColor" fill-opacity="0.8" text-anchor="end" font-size="12">date of the rebuild, 2026 (PST)</text>
+  <text x="348" y="426" fill="currentColor" fill-opacity="0.85" text-anchor="end">date of the rebuild, 2026 (PST)</text>
 
   <!-- median -->
-  <line x1="50" y1="140.5" x2="610" y2="140.5" stroke="#f0b35a" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="56" y="131" fill="currentColor" font-size="12">median 2.8 s</text>
+  <line x1="44" y1="254" x2="348" y2="254" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="50" y="244" fill="currentColor">median 2.8 s</text>
 
   <!-- job set not recorded -->
-  <g fill="none" stroke="#006a90" stroke-width="2">
-    <circle cx="68.5" cy="151.1" r="5"/>
-    <circle cx="102.4" cy="146.9" r="5"/>
-    <circle cx="247.4" cy="159.6" r="5"/>
-    <circle cx="259.9" cy="140.5" r="5"/>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="54.1" cy="276.5" r="4"/>
+    <circle cx="72.5" cy="267.5" r="4"/>
+    <circle cx="151.1" cy="294.5" r="4"/>
+    <circle cx="157.9" cy="254" r="4"/>
   </g>
   <!-- no work lost -->
-  <g fill="#006a90" fill-opacity="0.8" stroke="#006a90" stroke-width="1">
-    <circle cx="289.4" cy="136.3" r="5"/>
-    <circle cx="295.6" cy="140.5" r="5"/>
-    <circle cx="309.3" cy="134.1" r="5"/>
-    <circle cx="347" cy="146.9" r="5"/>
-    <circle cx="347.9" cy="151.1" r="5"/>
-    <circle cx="349.8" cy="161.8" r="5"/>
-    <circle cx="360.7" cy="140.5" r="5"/>
-    <circle cx="383.4" cy="53.4" r="5"/>
-    <circle cx="496" cy="153.3" r="5"/>
-    <circle cx="507.8" cy="138.4" r="5"/>
-    <circle cx="526.2" cy="138.4" r="5"/>
-    <circle cx="579.7" cy="140.5" r="5"/>
+  <g fill="currentColor">
+    <circle cx="174" cy="245" r="4.5"/>
+    <circle cx="177.3" cy="254" r="4.5"/>
+    <circle cx="184.8" cy="240.5" r="4.5"/>
+    <circle cx="205.3" cy="267.5" r="4.5"/>
+    <circle cx="205.8" cy="276.5" r="4.5"/>
+    <circle cx="206.8" cy="299" r="4.5"/>
+    <circle cx="212.6" cy="254" r="4.5"/>
+    <circle cx="225" cy="69.5" r="4.5"/>
+    <circle cx="286.2" cy="281" r="4.5"/>
+    <circle cx="292.5" cy="249.5" r="4.5"/>
+    <circle cx="302.5" cy="249.5" r="4.5"/>
+    <circle cx="331.6" cy="254" r="4.5"/>
   </g>
-  <text x="373" y="58" fill="currentColor" text-anchor="end" font-size="12">6.9 s</text>
+  <text x="236" y="74" fill="currentColor">6.9 s, Dec 9</text>
 
   <!-- legend -->
-  <circle cx="446" cy="52" r="5" fill="#006a90" fill-opacity="0.8" stroke="#006a90" stroke-width="1"/>
-  <text x="458" y="56" fill="currentColor" fill-opacity="0.9" font-size="12">no work lost (12)</text>
-  <circle cx="446" cy="72" r="5" fill="none" stroke="#006a90" stroke-width="2"/>
-  <text x="458" y="76" fill="currentColor" fill-opacity="0.9" font-size="12">loss not recorded (4)</text>
+  <circle cx="58" cy="42" r="4.5" fill="currentColor"/>
+  <text x="70" y="46.5" fill="currentColor" fill-opacity="0.9">no work lost</text>
+  <circle cx="58" cy="64" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="70" y="68.5" fill="currentColor" fill-opacity="0.9">loss not recorded</text>
 </svg>

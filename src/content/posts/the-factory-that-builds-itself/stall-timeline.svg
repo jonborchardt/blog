@@ -1,98 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" font-family="system-ui, sans-serif" font-size="13">
-  <!-- 8 pm November 25 to 3 pm November 26, PST: 30.5 px per hour from x=30 -->
-  <text x="30" y="20" fill="currentColor" font-weight="600">November 25 to 26, 2026 (PST)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1016" viewBox="0 0 360 1016" font-family="system-ui, sans-serif" font-size="13">
+  <!-- panel 1: 8 pm November 25 to 3 pm November 26, PST; time runs down, 24 px per hour from y=60 -->
+  <text x="8" y="18" fill="currentColor" font-weight="600">November 25 to 26, 2026 (PST)</text>
 
-  <line x1="135" y1="66" x2="135" y2="90" stroke="#006a90" stroke-width="2"/>
-  <circle cx="135" cy="66" r="4" fill="#006a90"/>
-  <text x="135" y="42" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">11:26 pm the stop-on-rebuild</text>
-  <text x="135" y="57" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">change merges</text>
+  <line x1="70" y1="60" x2="70" y2="516" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <line x1="64" y1="60" x2="70" y2="60"/>
+    <line x1="64" y1="156" x2="70" y2="156"/>
+    <line x1="64" y1="252" x2="70" y2="252"/>
+    <line x1="64" y1="348" x2="70" y2="348"/>
+    <line x1="64" y1="444" x2="70" y2="444"/>
+  </g>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="end">
+    <text x="60" y="64.5">8 pm</text>
+    <text x="60" y="160.5">midnight</text>
+    <text x="60" y="256.5">4 am</text>
+    <text x="60" y="352.5">8 am</text>
+    <text x="60" y="448.5">noon</text>
+  </g>
+
+  <circle cx="70" cy="142.8" r="4.5" fill="currentColor"/>
+  <text x="84" y="131" fill="currentColor" fill-opacity="0.9">11:26 pm: the stop-on-rebuild</text>
+  <text x="84" y="147" fill="currentColor" fill-opacity="0.9">change merges</text>
+
+  <rect x="84" y="281" width="12" height="12" fill="#f0b35a"/>
+  <text x="104" y="292" fill="currentColor" fill-opacity="0.9">queue idle until I typed</text>
+  <text x="104" y="308" fill="currentColor" fill-opacity="0.9">orch resume</text>
 
   <g fill="#f0b35a">
-    <rect x="374" y="72" width="11" height="18"/>
-    <rect x="443.5" y="72" width="29.5" height="18"/>
-    <rect x="550" y="72" width="6" height="18"/>
+    <rect x="76" y="330.8" width="40" height="8.5"/>
+    <rect x="76" y="385.5" width="40" height="23.3"/>
+    <rect x="76" y="469.3" width="40" height="4.4"/>
   </g>
-  <g fill="currentColor" text-anchor="middle" font-size="12">
-    <text x="379.5" y="64">21 min</text>
-    <text x="458" y="64">58 min</text>
-    <text x="549" y="64">11 min</text>
+  <g fill="currentColor">
+    <text x="126" y="339.5">7:16 am, idle 21 min</text>
+    <text x="126" y="401.5">9:33 am, idle 58 min</text>
+    <text x="126" y="468">1:03 pm, idle 11 min</text>
   </g>
-  <text x="458" y="42" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">queue idle until I typed orch resume</text>
-  <rect x="560.5" y="72" width="27.5" height="18" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
 
-  <line x1="30" y1="90" x2="610" y2="90" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="76" y="477.4" width="40" height="21.8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="126" y="489" fill="currentColor" fill-opacity="0.9">the fix: ticket to merge</text>
+  <text x="126" y="505" fill="currentColor" fill-opacity="0.9">in 63 min</text>
+
+  <!-- panel 2: 1:00 to 2:20 pm enlarged; 5 px per minute from y=590 -->
+  <text x="8" y="562" fill="currentColor" font-weight="600">1:00 to 2:20 pm, enlarged</text>
+
+  <line x1="70" y1="590" x2="70" y2="990" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
   <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
-    <line x1="30" y1="90" x2="30" y2="96"/>
-    <line x1="152" y1="90" x2="152" y2="96"/>
-    <line x1="274" y1="90" x2="274" y2="96"/>
-    <line x1="396" y1="90" x2="396" y2="96"/>
-    <line x1="518" y1="90" x2="518" y2="96"/>
+    <line x1="64" y1="590" x2="70" y2="590"/>
+    <line x1="64" y1="690" x2="70" y2="690"/>
+    <line x1="64" y1="790" x2="70" y2="790"/>
+    <line x1="64" y1="890" x2="70" y2="890"/>
+    <line x1="64" y1="990" x2="70" y2="990"/>
   </g>
-  <g fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">
-    <text x="36" y="111">8 pm</text>
-    <text x="152" y="111">midnight</text>
-    <text x="274" y="111">4 am</text>
-    <text x="396" y="111">8 am</text>
-    <text x="518" y="111">noon</text>
-  </g>
-  <text x="610" y="130" fill="currentColor" fill-opacity="0.85" text-anchor="end" font-size="12">the fix: ticket to merge in 63 min</text>
-  <line x1="574" y1="92" x2="574" y2="117" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
-
-  <!-- zoom guides -->
-  <g stroke="currentColor" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4 4" fill="none">
-    <line x1="548.5" y1="143" x2="30" y2="180"/>
-    <line x1="589" y1="143" x2="610" y2="180"/>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="end">
+    <text x="60" y="594.5">1:00</text>
+    <text x="60" y="694.5">1:20</text>
+    <text x="60" y="794.5">1:40</text>
+    <text x="60" y="894.5">2:00</text>
+    <text x="60" y="994.5">2:20</text>
   </g>
 
-  <!-- 1:00 to 2:20 pm enlarged: 7.25 px per minute from x=30 -->
-  <text x="30" y="160" fill="currentColor" font-weight="600" font-size="12">1:00 to 2:20 pm, enlarged</text>
+  <rect x="76" y="606.3" width="70" height="55.1" fill="#f0b35a"/>
+  <text x="156" y="638" fill="currentColor">idle 11 min</text>
 
-  <line x1="137.3" y1="202" x2="137.3" y2="236" stroke="#006a90" stroke-width="2"/>
-  <circle cx="137.3" cy="202" r="4" fill="#006a90"/>
-  <text x="146" y="205" fill="currentColor" fill-opacity="0.9" font-size="12">1:14:48 pm ticket 0181 filed</text>
-
-  <line x1="596.1" y1="202" x2="596.1" y2="236" stroke="#006a90" stroke-width="2"/>
-  <circle cx="596.1" cy="202" r="4" fill="#006a90"/>
-  <text x="588" y="205" fill="currentColor" fill-opacity="0.9" text-anchor="end" font-size="12">2:18:05 pm merged</text>
-
-  <rect x="53.6" y="214" width="80" height="22" fill="#f0b35a"/>
-  <text x="93.6" y="229" fill="#11171d" text-anchor="middle" font-size="11">idle 11 min</text>
+  <circle cx="70" cy="664" r="4.5" fill="currentColor"/>
+  <text x="156" y="677" fill="currentColor" fill-opacity="0.9">1:14:48 pm ticket 0181 filed</text>
 
   <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
-    <rect x="203.1" y="214" width="31" height="22"/>
-    <rect x="234.1" y="214" width="176.7" height="22"/>
-    <rect x="410.8" y="214" width="54.8" height="22"/>
-    <rect x="465.6" y="214" width="6.9" height="22"/>
-    <rect x="541.6" y="214" width="31.2" height="22"/>
-    <rect x="572.8" y="214" width="12.6" height="22"/>
-    <rect x="585.4" y="214" width="7.1" height="22"/>
+    <rect x="76" y="709.4" width="70" height="21.3"/>
+    <rect x="76" y="730.7" width="70" height="122"/>
+    <rect x="76" y="852.7" width="70" height="37.7"/>
+    <rect x="76" y="890.4" width="70" height="4.8"/>
+    <rect x="76" y="942.8" width="70" height="21.5"/>
+    <rect x="76" y="964.3" width="70" height="8.7"/>
+    <rect x="76" y="973" width="70" height="4.9"/>
   </g>
-  <rect x="472.5" y="214" width="69.1" height="22" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <g text-anchor="middle" font-size="11">
-    <text x="322.5" y="229" fill="#11171d">build</text>
-    <text x="438.2" y="229" fill="#11171d">simplify</text>
-    <text x="507" y="229" fill="currentColor">CI wait</text>
+  <rect x="76" y="895.2" width="70" height="47.6" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <g text-anchor="middle">
+    <text x="111" y="796" fill="#11171d">build</text>
+    <text x="111" y="876" fill="#11171d">simplify</text>
+    <text x="111" y="923.5" fill="currentColor">CI wait</text>
   </g>
-  <g fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="11">
-    <text x="218.6" y="251">spec</text>
-    <text x="548" y="251">review</text>
-    <text x="586" y="265">approve, deliver</text>
+  <g fill="currentColor" fill-opacity="0.9">
+    <text x="156" y="724.5">spec</text>
+    <text x="156" y="897">draft PR opened</text>
+    <text x="156" y="958">review</text>
+    <text x="156" y="976">approve, deliver</text>
   </g>
-  <line x1="579" y1="238" x2="579" y2="254" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
 
-  <line x1="30" y1="276" x2="610" y2="276" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
-  <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
-    <line x1="30" y1="276" x2="30" y2="282"/>
-    <line x1="175" y1="276" x2="175" y2="282"/>
-    <line x1="320" y1="276" x2="320" y2="282"/>
-    <line x1="465" y1="276" x2="465" y2="282"/>
-    <line x1="610" y1="276" x2="610" y2="282"/>
-  </g>
-  <g fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">
-    <text x="36" y="297">1:00</text>
-    <text x="175" y="297">1:20</text>
-    <text x="320" y="297">1:40</text>
-    <text x="465" y="297">2:00</text>
-    <text x="604" y="297">2:20</text>
-  </g>
+  <circle cx="70" cy="980.4" r="4.5" fill="currentColor"/>
+  <text x="156" y="996" fill="currentColor" font-weight="600">2:18:05 pm merged</text>
 </svg>

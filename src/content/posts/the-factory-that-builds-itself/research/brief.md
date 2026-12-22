@@ -304,6 +304,12 @@ Left for the author (not changed in the post):
 - Factory jobs had already merged two PRs into orch before the rule was written; the record's "several jobs" includes those.
 - The `orch metrics` line in the post is cut before "; most commands to continue: 2".
 
+## Follow-up, 2026-12-22 (author's decisions)
+
+- **PRs #419 and #420.** "at least two of them had to" now reads "two of them I did outside it on purpose", which settles the first item left for the author above.
+- **Fewer numbers.** The post now states the merge shares in words (about six in seven over the whole history to December 20, nearly all since November 22, all but a handful of non-merge commits with a Claude co-author line) and the lost-work result as "no lost work and no duplicated jobs in the interruptions where it is known, which is four in five of them". The counts in B6 remain the source. The stall timeline and the 16 hand-off gaps stay exact.
+- **Figures.** The three figures were redrawn 360 wide for phones, same data, all times Pacific. The hand-off dots are drawn in the text color so they hold contrast in both themes.
+
 ## G. Visuals
 
 1. **Who judges what.** Two columns.
