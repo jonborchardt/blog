@@ -33,7 +33,7 @@ What keeps the enforced column full is a line in orch's own `CLAUDE.md`, there s
 
 > Any rule that matters is enforced in TypeScript first and described in prose second.
 
-The order has a practical payoff. The session coordinating a job never works out for itself what step comes next; it asks `orch`, and `orch` answers from [a state machine](/two-planes-and-a-state-machine/). A decision record from that same night says what that buys: "The skill prose is therefore short and the behaviour is testable without a model."
+The session coordinating a job never works out for itself what step comes next; it asks `orch`, and `orch` answers from [a state machine](/two-planes-and-a-state-machine/). A decision record from that same night says what that buys: "The skill prose is therefore short and the behaviour is testable without a model."
 
 ## The table puts the two kinds side by side
 
@@ -93,9 +93,9 @@ The rule was enforced, at two doors of four. A job delivers through push, PR cre
 <Figure caption="Before and after the fix. Today the four doors reach the predicate through a thin wrapper, deliveryGate.">
   <VizFigure
     name="Four delivery doors, before and after one predicate"
-    summary="Before, only push and PR creation checked the approval, and seven routes through the two stage-completion doors reached completed with an unapproved HEAD. After, all four doors call requireDeliverable, so what may leave the machine and what counts as delivered are decided in one place."
+    summary="Before, only push and PR creation checked that HEAD was the approved commit, and seven routes through the two stage-completion doors reached completed with an unapproved HEAD. After, all four doors call requireDeliverable, so what may leave the machine and what counts as delivered are decided in one place."
   >
-    <FourDoorsViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <FourDoorsViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
@@ -133,7 +133,7 @@ export function requireDeliverable(
 }
 ```
 
-Every rule that has joined since arrived as a line in here and held at all four doors the day it was written: the fast-job scope check, the CI-head check, the policy check.
+The approval check joined two that were already in there, the CI-head check and the policy check. The fast-job scope check came later as one more line, and it held at all four doors the day it was written.
 
 So did the one exception, which is the `preReview` flag. orch's own repository lets GitHub's CI be the authority on its test suite ([the next post](/evidence-is-executed-never-claimed/) covers that choice). To get CI's verdict before reviewers spend any time, a first pass pushes verified commits that haven't been reviewed yet to a draft PR. That pass skips the approval check, here and nowhere else. The PR stays a draft, nothing merges, and marking it ready and completing the job still need the approval of HEAD. So "only approved commits leave the machine" has a recorded exception, and it is one flag in one function, where I can find it.
 
@@ -149,7 +149,7 @@ HEAD is 020139b but build.md describe 033d9b4; the implementation changed since 
 
 That's the message as the job's event log holds it. On the terminal it arrives on stderr behind `ValidationError:` with exit code 1. About ten seconds later the corrected report was registered and the stage completed. The PR merged 25 minutes after that.
 
-In the first nine days of recording (jobs created 2026-12-08 through 2026-12-17) there were 78 refusals, on 31 of 124 jobs.
+In the first ten days of recording (jobs created 2026-12-08 through 2026-12-17) there were 78 refusals, on 31 of 124 jobs.
 
 <Figure caption="Recorded gate refusals by kind, jobs created 2026-12-08 through 2026-12-17. The highlighted bar is the kind quoted above.">
   <VizFigure
@@ -174,20 +174,20 @@ In the first nine days of recording (jobs created 2026-12-08 through 2026-12-17)
       ],
     }}
   >
-    <RefusalsChart class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+    <RefusalsChart class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
   </VizFigure>
 </Figure>
 
 Most of that is clerical. The gates spend their days telling an agent to name a file or register a document, and the agent complies in seconds. The rare serious refusal looks exactly the same from the agent's side: exit code 1 and a sentence that ends with the fix.
 
-The count has edges. It covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push or at PR creation isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
+The count covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push or at PR creation isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
 
 ## What orch stops for
 
 Some steps orch's own loop won't take. It stops and waits for me.
 
 - **Unattended merge is off for every repository until I turn it on**, one repository at a time, in my user config. The record says "no file inside a repository is consulted", so nothing a job commits can switch it on. Without it a job runs to a ready PR and stops there.
-- **A PR that changes `.github/workflows/` is merged only from the dashboard**, opted in or not. orch reads the PR's file list from GitHub at merge time and refuses if it can't read it. The record's reason: it "keeps the judge out of the defendant's hands without blocking any other change." It's the one place in orch where a path blocks.
+- **A PR that changes `.github/workflows/` is merged only from the dashboard**, opted in or not. orch reads the PR's file list from GitHub at merge time and refuses if it can't read it. The record's reason: it "keeps the judge out of the defendant's hands without blocking any other change." For a job that goes through review, it's the one place where a path blocks.
 - **A change to the verification policy** is refused at approval and at all four doors until I accept it on the dashboard: "A human must accept it (dashboard: accept-policy) or the change must be reverted." No CLI command accepts one.
 - **A ticket's acceptance items** hold the merge until someone accepts them, and `orch job accept` exits 4 inside a factory session: "Acceptance items are decided by a person, not by a factory session".
 - **An escalation** parks the job. The controller never answers its own escalation, and resuming a job skips no gate.
@@ -198,7 +198,7 @@ What's enforced in each case is the stop. orch has no way to know whose hand ans
 
 "Builders do not weaken tests" is prose. So is "Reviewers read the logs they are given and rerun tests", and so is a subagent staying inside its worktree. Other records add their own: "Code cannot prove the challenger ran as a separate subagent." Decision 040 gives the reason for writing these down: they're listed "so nobody mistakes them for enforced".
 
-Sometimes prose is the right fix. In an early validation run, 3 of 28 reviewer runs returned their review in the reply and never wrote the file, because the harness they run under discourages report files nobody asked for. The gate held: no file, no verdict. But each one cost a correction turn. The fix was two sentences in every reviewer agent, starting "The review file is the deliverable", and one assertion in the contract test:
+Sometimes prose is the right fix. In early validation runs, 3 of 28 reviewer runs returned their review in the reply and never wrote the file, because the harness they run under discourages report files nobody asked for. The gate held: no file, no verdict. But each one cost a correction turn. The fix was two sentences in every reviewer agent, starting "The review file is the deliverable", and one assertion in the contract test:
 
 ```ts
 expect(text).toContain('The review file is the deliverable');
