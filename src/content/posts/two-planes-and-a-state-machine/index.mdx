@@ -55,9 +55,9 @@ The agents own the content: what the spec says, the code and commits, what a rev
 
 <VizFigure
   name="The two planes of orch and the one crossing between them"
-  summary="On the left, the execution plane: a Claude Code session running the factory skill, its subagents, the documents they write, and a Git worktree. On the right, the control plane: a one-shot command-line program whose transition function writes to one SQLite file in a single transaction. The only thing that crosses is an orch command going right, and either an exit code 0 with the next step or an exit code 1 refusal coming back."
+  summary="On top, the execution plane: a Claude Code session running the factory skill, its subagents, the documents they write, and a Git worktree. Below it, the control plane: a one-shot command-line program whose transition function writes to one SQLite file in a single transaction. The only thing that crosses is an orch command going down, and either an exit code 0 with the next step or an exit code 1 refusal coming back up."
 >
-  <TwoPlanesViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <TwoPlanesViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 ## A job is a stage and a status
@@ -83,7 +83,7 @@ Each stage on the path completes only when its artifact is registered: `spec.md`
   name="The job state machine as a rail line"
   summary="Eight stations run in order down one line: spec, build, simplify, review, approve, pr, ci, completed, each labeled with the artifact it needs before the job can leave. Two return tracks lead back to build: one from review when reviewers ask for changes, and one from approve, pr and ci for rework after a failed check, a moved base or a scope gap. Any live stage can escalate to a siding called needs-human, where the job is blocked until it is resumed to the stage it came from or to a named one. The merge sits past the end of the line, outside the state machine."
 >
-  <StateMachineViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  <StateMachineViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
 A job moves by one of seven actions, and each is legal only in certain states:
