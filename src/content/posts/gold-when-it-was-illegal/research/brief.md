@@ -42,7 +42,8 @@ in the 1960s.
   back to bills.
 - The same table drives a forward stress: a forced sale of the gold position the first time gold
   doubles after inflation over three years, followed by a multi-year ban on buying it back. The
-  repo's commit records that at a fair payout this stress changed nothing.
+  repo's commit records that at a fair payout this stress changed nothing. (Jon's ruling,
+  2026-12-21: not in the post.)
 
 ## What happened, in general terms (from the repo's lessons file and scoreboard)
 

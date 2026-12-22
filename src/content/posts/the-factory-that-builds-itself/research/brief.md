@@ -243,6 +243,11 @@ export async function handOff(
 
 ## E. Timeline, UTC, all 2026-11-26
 
+The post and its figures state every clock time in Pacific time (PST, UTC-8) per Jon's ruling of
+2026-12-21: subtract 8 h from the times here and in section C. PR #187's merge becomes 11:26:56 pm
+on 2026-11-25; everything else in this table stays on 11-26. In the hand-off table, rows 2, 4, 5,
+6, 11, 12 and 14 fall on the previous calendar day (the 6.9 s hand-off is December 9).
+
 | Time     | Event                                                                       |
 | -------- | --------------------------------------------------------------------------- |
 | 04:14:34 | Ticket 0172 created                                                         |

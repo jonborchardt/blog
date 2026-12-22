@@ -81,36 +81,36 @@ Two of those stop for a person and one is put in front of the reviewers by name.
 
 The trouble I did have came from the other direction. The decision record that starts this story puts it in one line: "A controller is a long-lived process running the code it loaded." When orch merges a fix to itself I pull and rebuild, and the controller working the queue is now old code in memory over a new build on disk.
 
-On November 26 (all times UTC) a factory-built change merged at 07:26 that made the controller notice the rebuild and stop cleanly, because an old controller had already rejected a new config format and misrecorded a healthy job. The record considered going further and didn't: "Reloading or re-executing the controller was left out: stopping is simple and costs one `orch resume`."
+At 11:26 pm on November 25 (all times Pacific) a factory-built change merged that made the controller notice the rebuild and stop cleanly, because an old controller had already rejected a new config format and misrecorded a healthy job. The record considered going further and didn't: "Reloading or re-executing the controller was left out: stopping is simple and costs one `orch resume`."
 
-It did cost one command each time. The stop fired at 15:16, 17:33 and 21:03 that day, each with the message "orch was rebuilt since this controller started; run orch resume", and each time the queue sat until I noticed. The gaps before the next job was claimed were 21, 58 and 11 minutes: an hour and a half of a machine waiting for me to type two words.
+It did cost one command each time. The stop fired at 7:16 am, 9:33 am and 1:03 pm the next day, each with the message "orch was rebuilt since this controller started; run orch resume", and each time the queue sat until I noticed. The gaps before the next job was claimed were 21, 58 and 11 minutes: an hour and a half of a machine waiting for me to type two words.
 
 ## The factory merged its own fix 63 minutes later
 
-I filed ticket 0181 at 21:14:48, half a minute after the third resume. Its reason was two sentences: "Rebuilding to pick up a merged fix is routine. It should cost one step, not a stop until the person notices." A job was created for it at 21:23:26. It went through spec, build, simplify, a draft PR, the CI wait, three reviewers and an approver, and the controller merged [PR #199](https://github.com/jonborchardt/orch/pull/199) at 22:18:05, 54 minutes 38 seconds after the job began.
+I filed ticket 0181 at 1:14:48 pm, half a minute after the third resume. Its reason was two sentences: "Rebuilding to pick up a merged fix is routine. It should cost one step, not a stop until the person notices." A job was created for it at 1:23:26. It went through spec, build, simplify, a draft PR, the CI wait, three reviewers and an approver, and the controller merged [PR #199](https://github.com/jonborchardt/orch/pull/199) at 2:18:05, 54 minutes 38 seconds after the job began.
 
 <VizFigure
   name="Timeline of November 26, 2026: three stalls after rebuilds, then the fix"
-  summary="After the stop-on-rebuild change merged at 07:26 UTC, the queue sat idle three times that day, for 21, 58 and 11 minutes, about 90 minutes in all. The ticket for the fix was filed 31 seconds after the third stall ended and merged 63 minutes later, with build the longest stage."
+  summary="After the stop-on-rebuild change merged at 11:26 pm PST on November 25, the queue sat idle three times the next day, for 21, 58 and 11 minutes, about 90 minutes in all. The ticket for the fix was filed 31 seconds after the third stall ended and merged 63 minutes later, with build the longest stage."
   data={{
-    caption: "November 26, 2026, UTC: the three stalls and the stages of the job for ticket 0181",
+    caption: "November 26, 2026, PST: the three stalls and the stages of the job for ticket 0181",
     columns: ["What", "Start", "End"],
     rows: [
-      ["Stop-on-rebuild change merged (PR #187)", "07:26:56", "07:26:56"],
-      ["Stall 1: queue idle", "15:16:59", "15:38:14"],
-      ["Stall 2: queue idle", "17:33:41", "18:31:56"],
-      ["Stall 3: queue idle", "21:03:15", "21:14:17"],
-      ["Ticket 0181 filed", "21:14:48", "21:14:48"],
-      ["Job created", "21:23:26", "21:23:26"],
-      ["Stage: spec", "21:23:53", "21:28:09"],
-      ["Stage: build", "21:28:09", "21:52:32"],
-      ["Stage: simplify", "21:52:32", "22:00:05"],
-      ["Stage: pr (draft PR #199)", "22:00:05", "22:01:02"],
-      ["Stage: ci (before review)", "22:01:02", "22:10:34"],
-      ["Stage: review", "22:10:34", "22:14:52"],
-      ["Stage: approve", "22:14:52", "22:16:36"],
-      ["Stage: pr and ci (delivery)", "22:16:36", "22:17:35"],
-      ["Merged", "22:18:05", "22:18:05"],
+      ["Stop-on-rebuild change merged (PR #187)", "11:26:56 pm on November 25", "11:26:56 pm on November 25"],
+      ["Stall 1: queue idle", "7:16:59 am", "7:38:14 am"],
+      ["Stall 2: queue idle", "9:33:41 am", "10:31:56 am"],
+      ["Stall 3: queue idle", "1:03:15 pm", "1:14:17 pm"],
+      ["Ticket 0181 filed", "1:14:48 pm", "1:14:48 pm"],
+      ["Job created", "1:23:26 pm", "1:23:26 pm"],
+      ["Stage: spec", "1:23:53 pm", "1:28:09 pm"],
+      ["Stage: build", "1:28:09 pm", "1:52:32 pm"],
+      ["Stage: simplify", "1:52:32 pm", "2:00:05 pm"],
+      ["Stage: pr (draft PR #199)", "2:00:05 pm", "2:01:02 pm"],
+      ["Stage: ci (before review)", "2:01:02 pm", "2:10:34 pm"],
+      ["Stage: review", "2:10:34 pm", "2:14:52 pm"],
+      ["Stage: approve", "2:14:52 pm", "2:16:36 pm"],
+      ["Stage: pr and ci (delivery)", "2:16:36 pm", "2:17:35 pm"],
+      ["Merged", "2:18:05 pm", "2:18:05 pm"],
     ],
   }}
 >
@@ -154,27 +154,27 @@ lost work: 0.0s (20 of 25 known); duplicated jobs: 0 (20 of 25 known)
 
 <VizFigure
   name="Seconds from the old controller stopping to the new build resuming, for 16 recorded hand-offs"
-  summary="Fifteen of the 16 hand-offs between November 29 and December 16, 2026 took between 1.8 and 3.1 seconds, clustering tightly around the 2.8 second median. One, on December 10, took 6.9 seconds. No work was lost in the 12 where that is recorded; for the four earliest it was not recorded."
+  summary="Fifteen of the 16 hand-offs between November 29 and December 16, 2026 took between 1.8 and 3.1 seconds, clustering tightly around the 2.8 second median. One, on December 9, took 6.9 seconds. No work was lost in the 12 where that is recorded; for the four earliest it was not recorded."
   data={{
     caption: "Hand-offs after a rebuild, from orch's session log as of December 21, 2026",
-    columns: ["Old run stopped (UTC)", "Gap (seconds)", "Lost work"],
+    columns: ["Old run stopped (PST)", "Gap (seconds)", "Lost work"],
     rows: [
-      ["2026-11-29 22:18", 2.3, "not recorded"],
-      ["2026-12-01 00:33", 2.5, "not recorded"],
-      ["2026-12-05 16:14", 1.9, "not recorded"],
-      ["2026-12-06 01:54", 2.8, "not recorded"],
-      ["2026-12-07 00:44", 3.0, "none"],
-      ["2026-12-07 05:27", 2.8, "none"],
-      ["2026-12-07 16:03", 3.1, "none"],
-      ["2026-12-08 21:11", 2.5, "none"],
-      ["2026-12-08 21:54", 2.3, "none"],
-      ["2026-12-08 23:19", 1.8, "none"],
-      ["2026-12-09 07:36", 2.8, "none"],
-      ["2026-12-10 01:11", 6.9, "none"],
-      ["2026-12-13 16:07", 2.2, "none"],
-      ["2026-12-14 01:10", 2.9, "none"],
-      ["2026-12-14 15:18", 2.9, "none"],
-      ["2026-12-16 08:40", 2.8, "none"],
+      ["2026-11-29 2:18 pm", 2.3, "not recorded"],
+      ["2026-11-30 4:33 pm", 2.5, "not recorded"],
+      ["2026-12-05 8:14 am", 1.9, "not recorded"],
+      ["2026-12-05 5:54 pm", 2.8, "not recorded"],
+      ["2026-12-06 4:44 pm", 3.0, "none"],
+      ["2026-12-06 9:27 pm", 2.8, "none"],
+      ["2026-12-07 8:03 am", 3.1, "none"],
+      ["2026-12-08 1:11 pm", 2.5, "none"],
+      ["2026-12-08 1:54 pm", 2.3, "none"],
+      ["2026-12-08 3:19 pm", 1.8, "none"],
+      ["2026-12-08 11:36 pm", 2.8, "none"],
+      ["2026-12-09 5:11 pm", 6.9, "none"],
+      ["2026-12-13 8:07 am", 2.2, "none"],
+      ["2026-12-13 5:10 pm", 2.9, "none"],
+      ["2026-12-14 7:18 am", 2.9, "none"],
+      ["2026-12-16 12:40 am", 2.8, "none"],
     ],
   }}
 >

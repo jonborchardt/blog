@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" font-family="system-ui, sans-serif" font-size="13">
-  <!-- the whole day, 04:00 to 23:00 UTC: 30.5 px per hour from x=30 -->
-  <text x="30" y="20" fill="currentColor" font-weight="600">November 26, 2026 (UTC)</text>
+  <!-- 8 pm November 25 to 3 pm November 26, PST: 30.5 px per hour from x=30 -->
+  <text x="30" y="20" fill="currentColor" font-weight="600">November 25 to 26, 2026 (PST)</text>
 
   <line x1="135" y1="66" x2="135" y2="90" stroke="#006a90" stroke-width="2"/>
   <circle cx="135" cy="66" r="4" fill="#006a90"/>
-  <text x="135" y="42" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">07:26 the stop-on-rebuild</text>
+  <text x="135" y="42" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">11:26 pm the stop-on-rebuild</text>
   <text x="135" y="57" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-size="12">change merges</text>
 
   <g fill="#f0b35a">
@@ -29,11 +29,11 @@
     <line x1="518" y1="90" x2="518" y2="96"/>
   </g>
   <g fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">
-    <text x="36" y="111">04:00</text>
-    <text x="152" y="111">08:00</text>
-    <text x="274" y="111">12:00</text>
-    <text x="396" y="111">16:00</text>
-    <text x="518" y="111">20:00</text>
+    <text x="36" y="111">8 pm</text>
+    <text x="152" y="111">midnight</text>
+    <text x="274" y="111">4 am</text>
+    <text x="396" y="111">8 am</text>
+    <text x="518" y="111">noon</text>
   </g>
   <text x="610" y="130" fill="currentColor" fill-opacity="0.85" text-anchor="end" font-size="12">the fix: ticket to merge in 63 min</text>
   <line x1="574" y1="92" x2="574" y2="117" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
@@ -44,16 +44,16 @@
     <line x1="589" y1="143" x2="610" y2="180"/>
   </g>
 
-  <!-- 21:00 to 22:20 enlarged: 7.25 px per minute from x=30 -->
-  <text x="30" y="160" fill="currentColor" font-weight="600" font-size="12">21:00 to 22:20, enlarged</text>
+  <!-- 1:00 to 2:20 pm enlarged: 7.25 px per minute from x=30 -->
+  <text x="30" y="160" fill="currentColor" font-weight="600" font-size="12">1:00 to 2:20 pm, enlarged</text>
 
   <line x1="137.3" y1="202" x2="137.3" y2="236" stroke="#006a90" stroke-width="2"/>
   <circle cx="137.3" cy="202" r="4" fill="#006a90"/>
-  <text x="146" y="205" fill="currentColor" fill-opacity="0.9" font-size="12">21:14:48 ticket 0181 filed</text>
+  <text x="146" y="205" fill="currentColor" fill-opacity="0.9" font-size="12">1:14:48 pm ticket 0181 filed</text>
 
   <line x1="596.1" y1="202" x2="596.1" y2="236" stroke="#006a90" stroke-width="2"/>
   <circle cx="596.1" cy="202" r="4" fill="#006a90"/>
-  <text x="588" y="205" fill="currentColor" fill-opacity="0.9" text-anchor="end" font-size="12">22:18:05 merged</text>
+  <text x="588" y="205" fill="currentColor" fill-opacity="0.9" text-anchor="end" font-size="12">2:18:05 pm merged</text>
 
   <rect x="53.6" y="214" width="80" height="22" fill="#f0b35a"/>
   <text x="93.6" y="229" fill="#11171d" text-anchor="middle" font-size="11">idle 11 min</text>
@@ -89,10 +89,10 @@
     <line x1="610" y1="276" x2="610" y2="282"/>
   </g>
   <g fill="currentColor" fill-opacity="0.8" text-anchor="middle" font-size="12">
-    <text x="36" y="297">21:00</text>
-    <text x="175" y="297">21:20</text>
-    <text x="320" y="297">21:40</text>
-    <text x="465" y="297">22:00</text>
-    <text x="604" y="297">22:20</text>
+    <text x="36" y="297">1:00</text>
+    <text x="175" y="297">1:20</text>
+    <text x="320" y="297">1:40</text>
+    <text x="465" y="297">2:00</text>
+    <text x="604" y="297">2:20</text>
   </g>
 </svg>

@@ -26,7 +26,7 @@ Header: `visual: { composition: 'overlay', worlds: ['orrery', 'sediment'] }` wit
 
 Speech. From the upload description: "Words: written for this song. Voice: synthetic speech (Azure AI Speech), one clip per line, placed by hand on the beat; nobody's recorded voice is in it." The pack's license field reads "Azure AI Speech synthetic voice output; Microsoft product terms", and its license note says the reading that those terms allow the audio in published media "has not been checked again here". There is no license link to give, so the credit paragraph carries none.
 
-No Nine Inch Nails clips. Kit: a CC0 jazz kit from Freesound. Piano: the public Strudel piano pack. Bass: a General MIDI soundfont.
+No Nine Inch Nails clips. Kit: GBS Jazz (pack jazz), Figure Drum Kits by tripjazz, Freesound, CC0 (lib/kits.json and samples/user/jazz/LICENSE-ASSETS.md in E:\github2\strudle). Piano: the public Strudel piano pack. Bass: a General MIDI soundfont.
 
 ## Links
 

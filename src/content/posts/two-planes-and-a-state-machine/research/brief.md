@@ -188,7 +188,9 @@ required checks pass on GitHub; merging happens after that and is recorded on th
   caveat: "Evidence only: `cli` means "through the CLI", which a `/factory` session uses too, so
   it never proves a person acted."
 
-Caveat that must stay: leaving `needs-human` is the ordinary `resume` action. The code does not
+Caveat (Jon's ruling, 2026-12-21: the post leaves this out. It describes `needs-human` as where
+a job waits for a person, links to /enforced-versus-cooperative/ for which guarantees are
+enforced, and does not claim the opposite): leaving `needs-human` is the ordinary `resume` action. The code does not
 check that a person issued it. What holds the stage is that no automatic transition leaves it,
 the skill's instruction for that step is "release the job ... report ... stop", and the controller
 passes the ticket over. So "a session does not resume its own escalation" is cooperative, not
@@ -295,6 +297,7 @@ recorded. The event is "Evidence only: nothing decides from it".
 - STAGES has nine values: eight on the path plus `needs-human`. Say "eight stages and a ninth for
   a person", not "nine stages".
 - Do not say a job in `needs-human` cannot be resumed by an agent: the code does not prevent it.
+  Per Jon's ruling the post does not say that it can be, either.
 - Do not say orch has no long-running process at all: the controller runs in the foreground for
   as long as its command runs, and the dashboard and recovery worker are opt-in.
 - `completed` means PR ready and required checks passing, not merged.

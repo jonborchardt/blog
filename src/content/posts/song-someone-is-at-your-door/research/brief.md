@@ -37,7 +37,7 @@ Slot check for this song: only the kit drives events (kick, snare, hat); the bas
 
 Speech. From the upload description: "Words: written for this song. Voices: synthetic whispered speech (Azure AI Speech), one clip per line, placed by hand on the beat; nobody's recorded voice is in it." The pack's license field reads "Azure AI Speech synthetic voice output; Microsoft product terms". There is no license link to give, so the credit paragraph carries none.
 
-No Nine Inch Nails clips. Kit: a CC0 boom-bap kit and toms from Freesound.
+No Nine Inch Nails clips. Kit: Boom Bap (pack boom), with toms and a crash from GBS Jazz (pack jazz), both Figure Drum Kits by tripjazz, Freesound, CC0 (lib/kits.json and the packs' LICENSE-ASSETS.md in E:\github2\strudle).
 
 ## Links
 

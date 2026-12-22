@@ -82,7 +82,7 @@ Step 3 came from somewhere else. Hours after step 2, I pinned every piece of evi
 
 On 2026-11-13 I wrote decision 039, "Only approved commits leave the machine". `orch gh push` and `orch gh pr create` each required a registered approval and refused if HEAD carried any commit of its own after the approved one. It was a refusal, in code, by my own definition.
 
-The next day I ran a hardening pass against it. The goal was to get a job to `completed` with a commit the approver hadn't seen, using nothing but orch's supported commands and ordinary Git. From [the record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-14-delivery-gate-binds-the-approval.md):
+The next day I ran a hardening pass against it using agents. The goal was to get a job to `completed` with a commit the approver hadn't seen, using nothing but orch's supported commands and ordinary Git. From [the record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-14-delivery-gate-binds-the-approval.md):
 
 > Seven reproductions reached `completed` with a HEAD the approver never saw, using only supported commands and ordinary Git:
 
