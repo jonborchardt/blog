@@ -1,0 +1,333 @@
+---
+title: A world is one file
+description: "Every strudel-bench music video is drawn by one file with three functions and no clock of its own. What that design buys, and the one thing it doesn't."
+publishedAt: 2026-12-22
+series: strudel-bench
+seriesOrder: 6
+tags: [live-coding, graphics, music]
+authority: "E:\\github2\\strudle"
+hero:
+  src: ./hero.png
+  alt: "A single code file named tunnel.mjs opens onto a tunnel of concentric rings, one of them lit, and a film strip of frames showing the same tunnel runs off to both sides."
+draft: true
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import Video from "@/components/blog/Video.astro";
+import DriversViz from "./drivers-viz.svg";
+import FluxViz from "./flux-viz.svg";
+import worlds from "./worlds.jpg";
+import crawl from "./crawl.png";
+
+Every finished song in strudel-bench has a music video, and none of them is a screen recording. The
+picture is computed from the song. The same text file that makes the sound also says when every kick
+lands, which part carries the tune and where the loud section is, and a small program turns that
+into frames. Here's one, for a one-chord industrial track called machine:
+
+<Video
+  youtube="_ID1R7MytHk"
+  title="machine: the song's music video, drawn by the tunnel world"
+  caption="machine, drawn by tunnel. Every kick throws a bright ring at the camera, and it arrives a beat and a half later, on the grid."
+/>
+
+I call that program a world. Tunnel is one. There are 28 at last count, from a weaving loom to a
+petri dish to a rave seen over a crowd of sock monkeys. This post is about how they're designed:
+what a world is handed, what it's forbidden to touch, and what that buys. It ends on the thing the
+design didn't give me, which is a picture that looks like it's in time.
+
+## A song already knows its shape
+
+The earlier posts in this series covered [the language](/a-language-on-top-of-strudel/) a song is
+written in: named sections, each with parts (drums, bass, melody, pad), each part with axis values.
+That structure is most of what a visual needs. Before anything is drawn, a function called
+`composeVisual` reads the built song and returns a score: a mood, a palette taken from the song's
+average axes, every section with its energy against the loudest one, and a cast.
+
+The cast is what lets one world play any song. A world doesn't know what `melody2` is. It knows a
+handful of jobs: an impulse, a ground, a line, a field, a transition, grain. The cast gives each
+part of the song a job the world has room for, and gives each drum voice a role inside its job. The
+song checker prints the result on one line. For a rave track called neon, trimmed:
+
+```text
+visual: rave (happy, cool) · drums → impulse (bd pulse, sd impact, hh grain) · bass → ground
+  · pad → field · fx → transition · melody → line · perc → grain · peak drop2; climax drop
+```
+
+Next to the score is the event stream: every hit of every part, tagged with its part, its note, its
+gain and the time it sounds. Both are plain data, and between them they hold everything a world
+will ever know about the music.
+
+## Three functions and no clock
+
+A world is one file that exports three functions:
+
+```js
+export default {
+  name: "tunnel",
+  init(score, rng, size) {}, // build a state from the score
+  step(state, dt, events, clock) {}, // advance the state by dt
+  draw(state, ctx, w, h) {}, // repaint the frame from the state
+};
+```
+
+`init` builds a state. `step` advances it by a fixed sixtieth of a second, given the events that
+fell due in that step and a clock that says where in the song this is: section, bar, beat, energy,
+whether a riser is running. `draw` paints a canvas from the state. Every world keeps the same rules:
+
+- **State is the memory.** Not the canvas, not a closure. A world that accumulates, like ink
+  painting one sheet for the whole song, repaints from its state, so any frame can be rebuilt from
+  nothing.
+- **Randomness comes from a seeded generator kept inside the state.** `step` isn't handed one, so
+  there's nowhere else to get it.
+- **Units are the canvas height, never pixels**, so a 320-pixel stage and a 1080p export agree.
+- **Meaning comes from the cast and the clock.** A world never asks which instrument a sound is. It
+  asks which job the part has.
+
+Tunnel was the first world, and its `step` still shows what the job is. This is the part that
+handles drums and bass, trimmed:
+
+```js
+for (const e of events) {
+  const slot = s.slotOf[e.layer] ?? DEFAULT_SLOT[e.kind] ?? "grain";
+  const g = clamp(e.gain * e.velocity, 0, 1.5);
+  if (slot === "impulse") {
+    if (e.role === "pulse") {
+      s.pulse = Math.max(s.pulse, 0.9 * g);
+      s.lurch = Math.max(s.lurch, 0.5 * g);
+      // thrown from a beat and a half out: it arrives on the grid
+      s.kicks.push({ z: Z_NEAR + SPACING * KICK_BEATS, hot: 1 });
+    } else if (e.role === "impact") {
+      s.dent = Math.max(s.dent, g);
+      s.dentPhase = rand(s) * TAU;
+      c.vx += (rand(s) < 0.5 ? -1 : 1) * 2.2 * g;
+      c.vy += (rand(s) - 0.5) * 0.8 * g;
+    }
+  } else if (slot === "ground") {
+    // a low note widens the tunnel
+    if (e.note !== null) s.radiusTo = lerp(1.3, 0.8, (e.note - 24) / 36);
+  }
+}
+```
+
+A kick pushes a ring into the state. A snare dents the wall and shoves the camera sideways, by an
+amount that comes from `rand(s)`, the generator in the state. A bass note sets the radius the tunnel
+eases toward. Nothing here draws, reads a time, or knows there's a browser, so a world can't tell
+who is calling it.
+
+<Figure caption="The same world file is driven three ways. It can't tell them apart, which is why they agree.">
+  <VizFigure
+    name="One world file and its three drivers"
+    summary="A song file yields a score and an event stream. Both feed one world file with three functions: init, step and draw. Three separate drivers call that file: the live stage on the audio clock in steps of a sixtieth of a second, the video export at 30 frames a second with no page, and npm run world, which writes stills at chosen seconds. The world has no clock and no randomness of its own, so all three produce the same picture."
+  >
+    <DriversViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+"One file" is the rule, and a few worlds bend it. One is a faked 1993 shooter that needs a folder of
+five modules, one is a configuration of another, and six draw their people through
+[limner](/limner/), which is the next post.
+
+## The tests take the clock away
+
+Every world has a test file, and every one of them carries the same helper:
+
+```js
+const forbid = (obj, key) => {
+  const was = obj[key];
+  obj[key] = () => {
+    throw new Error(`${key} called inside the world`);
+  };
+  return () => {
+    obj[key] = was;
+  };
+};
+
+const undo = [forbid(Math, "random"), forbid(Date, "now"), forbid(performance, "now")];
+```
+
+With those three replaced by functions that throw, the test runs a short song through the world in
+Node and draws it onto a fake canvas that only counts calls. A world that reaches for the wall clock
+or for `Math.random` fails on the spot, and the error says which one it reached for.
+
+A second test runs the same song twice and compares the two states as JSON strings, which must be
+equal. It runs once more with a different seed, and that state must differ. Then it sends the state
+through JSON and back, which fails if a function, a `NaN` or an `Infinity` has crept in.
+
+These tests pin state, not pixels. Nothing compares a live frame with an exported one, and the test
+file's own header says who checks the rest: "Human eyes judge the look."
+
+## The video is the same run with nobody watching
+
+A world that can't tell who is calling it doesn't need to be captured. The export reads every hit
+out of the song, builds the same performance object the live page uses, and steps it at exactly 30
+frames a second, handing each frame to the browser's own video encoder. A second and a half of
+title card goes in front and three seconds of tail behind, for the reverb. The frame is 1920 by
+1080. The commit that added it says: "Never a recording of the page: the fixed step, the
+deterministic worlds and the score make the offline run the live one."
+
+That commit landed at 11:44 on the night the first world was committed at 10:16. Forty-two minutes
+later came the first real failure, and it had nothing to do with graphics. The export assembled the
+whole file in memory before saving it, and a fifteen-minute song "failed to allocate its in-memory
+buffer at 90%". The fix streams the file out as it's assembled, so the length of a video is limited
+by the disk and not by a browser tab. The MP4 carries H.264 video with Opus audio, because the
+browsers on my Windows machine encode no AAC.
+
+The same property carries
+[the listen page](https://jonborchardt.github.io/strudel-bench/listen.html#machine.strudel&grid),
+which mounts every world on one song at once and steps them all, so flipping channels shows a world
+that's already in the same bar.
+
+## Two worlds in one frame
+
+Some videos show two worlds. The piece that does it is called the director, and it's a world itself:
+the same three functions, running two children. It steps both on every step and draws the second
+over the first at an opacity that rises and falls over eight bars. A loud section lets the second
+world nearly take the frame, and a quiet one barely shows it. The breath is computed from the song's
+position, not from time, so live and export agree. When a song file says "orrery, with sediment
+breathing over it", this is what that means.
+
+The director is what survived an afternoon. The first version tiled several worlds as a mosaic, and
+came out the same day because it "read as a dashboard, not a performance". A round portal went 24
+minutes after that. More than half of the songs that name a world also switch the director off.
+
+## Which world a song gets
+
+The song says. A `visual` key in the song's header names one world, or two for the director:
+
+```js
+visual: { world: 'train', composition: 'single' }
+visual: { composition: 'overlay', worlds: ['orrery', 'sediment'], every: 16 }
+```
+
+A song that says nothing gets a seeded draw: every world is scored against the song's features, and
+the song's seed picks from the odds. That's repeatable, and it's close to a lottery. With 28 worlds
+the favorite for neon sits at 9%. The draw also changes whenever a world is added, so every song
+with a published video pins its world.
+
+## The worlds, by name
+
+Many of these were built for one song, and the [Music](/series/music/) series introduces each of
+those with the song it was made for. The frames below came from running a song through each world with no page
+open.
+
+<Figure caption="One frame from each of the 28 worlds, in the order of the table below, left to right and top to bottom." width="wide" zoom>
+  <img
+    src={worlds.src}
+    width={worlds.width}
+    height={worlds.height}
+    alt="A grid of 28 small frames, one per world, each labeled with its name: rings in a tunnel, an ink painting, rock strata, a schematic panel, a flock, orbiting bodies, a loom, a branching plant, a crowd at a rave, a ring of players, a landscape from a train window, a common room, an arcade racer, a lone performer on a stage, a petri dish, a portrait, a fashion shoot, dancers on a night street, two code editors, two robot family trees, a wallpaper pattern, an evidence board, a pixelated corridor shooter, a cuckoo clock lighthouse, colliding bodies in space and a frozen lake."
+  />
+</Figure>
+
+| World         | What it is                                                                 |
+| ------------- | -------------------------------------------------------------------------- |
+| `tunnel`      | A wall of rings rushing at the camera at the tempo                         |
+| `ink`         | The song paints one sheet, and the last frame is the painting              |
+| `sediment`    | Rock strata rising through the frame, a layer per section                  |
+| `signal`      | An instrumented panel, every part a node on a schematic                    |
+| `swarm`       | One flock streaming after the melody                                       |
+| `orrery`      | A celestial system: the bass is the gravity, every line a body in orbit    |
+| `loom`        | A weaving machine making cloth, each part driving a mechanism              |
+| `growth`      | One organism grown tip by tip, the song's history standing as a plant      |
+| `rave`        | The stage seen over a crowd of sock monkeys                                |
+| `combo`       | A small band in a ring, each body the instrument it plays                  |
+| `train`       | The view out a train window, a landscape per section                       |
+| `parlor`      | The common room of an old folks' home, every part a resident               |
+| `outrun`      | A 1995 arcade racer driven by the music, a checkpoint at every boundary    |
+| `cabaret`     | One old performer alone on a proscenium                                    |
+| `dish`        | A petri dish under a microscope, a species per part                        |
+| `faces`       | Portraits, one face close up, cutting on the snare                         |
+| `tableau`     | A fashion-editorial video: recurring actors on three sets                  |
+| `undead`      | A night-street dance video after Thriller, one step a beat                 |
+| `coder`       | An editor where a universe's simulation is written live: hats type         |
+| `coder2`      | The same editor writing a language model instead                           |
+| `family`      | A family tree of robot portraits: kicks are births                         |
+| `familywheel` | That family tree as a wheel, every generation a ring further out           |
+| `wallpaper`   | An ornamental wallpaper that breathes with the bass and flips at the drums |
+| `caseboard`   | A detective's evidence board: snares pin up photos, the melody runs yarn   |
+| `crawl`       | A 1993 demon shooter that the song is playing                              |
+| `kookoo`      | A carved cuckoo clock built as a lighthouse station                        |
+| `accretion`   | A dark universe that builds itself, every collision on a downbeat          |
+| `permafrost`  | A frozen wilderness where the music is the weather                         |
+
+## On the beat and still not visibly in time
+
+Determinism gets you a picture that's correct. It doesn't get you one that looks synced, and I
+learned the difference from crawl: a software-rendered 1993 demon shooter in which the song is the
+player. The level is built from the score, a sector per section and a door on the bar lines that
+matter, and the drums are the trigger finger.
+
+<Figure caption="crawl, playing neon. Rendered offline for this post, not captured from a screen.">
+  <img
+    src={crawl.src}
+    width={crawl.width}
+    height={crawl.height}
+    alt="A chunky-pixel first-person view down a corridor in the style of a 1993 shooter, with a weapon at the bottom of the frame and a status bar under it."
+  />
+</Figure>
+
+It looked like the game. As a music visual it didn't work, and my note that evening said so: it's
+just not synced enough. Timing is the obvious suspect, and timing is the one thing that can't be
+off here, because every event is delivered on the step its audio time passes. Five minutes later I
+had a better description: I don't think it's a timing thing, I think you just can't see what's
+syncopated.
+
+So the agent measured that. A scratch script rendered the world offline at 30 frames a second and
+compared how much of the picture changes in the frames just after each kind of onset with how much
+it changes on an average frame. At 1.0 the onset is invisible.
+
+<Figure caption="crawl on neon, seconds 20 to 70, at three points in one evening. The numbers survive in that session's output; the script that made them wasn't kept.">
+  <VizFigure
+    name="How visible each kind of onset is in crawl, at three points in one evening"
+    summary="As first built, no onset changed the picture much more than an average frame did: a hat 1.04 times, a kick 1.26 times. After a rewrite that gave every onset one large effect, snares reached 1.66 and kicks 1.52. After a last round of fixes the ratios fell back toward where they started, with kicks at 1.39 and hats at 1.07."
+    data={{
+      caption: "Frame change just after an onset, as a multiple of the average frame change (1.0 means invisible)",
+      columns: ["Onset", "As first built", "After the rewrite", "After the last fixes"],
+      rows: [
+        ["kick", "1.26", "1.52", "1.39"],
+        ["snare", "1.13", "1.66", "1.28"],
+        ["hat", "1.04", "1.16", "1.07"],
+        ["bass", "1.13", "1.30", "1.16"],
+        ["melody", "1.14", "1.27", "1.07"],
+      ],
+    }}
+  >
+    <FluxViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+As first built, a hat scored 1.04. That stretch of neon has 401 hats, every one of them on time,
+and the picture changed 4% more than it would have anyway. A kick managed 1.26. The rewrite gave
+each onset one job that is large and happens every time, and the world's header still lists them:
+"every kick is a shot and a dash, every snare destroys something, every hat is a step for everything
+alive, every melody note is something thrown at the walker". Snares went to 1.66 and kicks to 1.52.
+
+That's one world, two songs and one evening, so I'd trust the direction more than the digits. The
+measure is crude, too. Its denominator is the average frame, so a busier scene lowers every ratio.
+My second round of notes asked for things in the room that were ready to explode, in place of
+explosions from nothing, and for the camera to stop lurching forward on a hit. Those fixes made the
+average frame busier and pulled the ratios most of the way back down. The number went up and then
+down, and my verdict didn't flip either time: crawl was committed as "not good enough yet", and no
+song pins it.
+
+The rules came through, and they're now in the instructions an agent reads before it builds a
+world:
+
+- One large thing per onset, every time. A small or only-sometimes mapping does not register.
+- The effect needs a visible cause already in the scene.
+- One instrument, one actor.
+- Do not lurch the camera's position on a hit.
+
+A tool came through as well. Coding agents wrote every one of these files, and an agent has no
+screen. Because a world runs anywhere, `npm run world` can push a song through one with no page open
+and write out stills at the seconds you ask for, a map of the pixels that change and change straight
+back, or how long a draw takes. Every still in this post came from it. The same instructions end on
+a sentence I'd put at the bottom of any brief for visual work: "Say what you rendered and looked at,
+and what you could not judge: you cannot hear the song."
+
+That's the split I've settled into. The contract makes a world checkable by a machine: same song,
+same state, on any clock. Whether a kick looks like a kick is still mine to say, by watching with
+the sound on. If you build audio-reactive graphics, take the three functions and the forbidden
+clock. And when the picture feels late, don't reach for the timing first. Check whether there's
+anything to see.
