@@ -17,13 +17,13 @@ import CoverageViz from "./coverage-viz.svg";
 import CohortViz from "./cohort-viz.svg";
 import EffortViz from "./effort-viz.svg";
 
-`orch metrics` is the report [orch](https://github.com/jonborchardt/orch) prints about itself: how long jobs take, how often something had to step in, and why. orch is the local program I hand a backlog to and get verified merges back from, and [the first post](/give-claude-code-a-backlog/) follows one ticket through it. This post is about the report's form and says nothing about its findings. A system that grades its own work can flatter itself without anyone lying, just by rounding a gap to zero or dropping a denominator, and a handful of rules about how a number gets printed is what stops that. Here's one line of the output:
+`orch metrics` is the report [orch](https://github.com/jonborchardt/orch) prints about itself: how long jobs take, how often something had to step in, and why. orch is the local program I hand a backlog to and get verified merges back from, and [the first post](/give-claude-code-a-backlog/) follows one ticket through it. This post is about the report's form and says nothing about its findings. A system that grades its own work can flatter itself without anyone lying, just by rounding a gap to zero or dropping a denominator, and a handful of rules about how a number gets printed is what stops that. Here's one line of the output, as it read on December 21:
 
 ```text
 Dependency wait (job):    median 3.5h, P90 10.9h (10 of 11)
 ```
 
-Eleven jobs waited on another ticket. Ten have a recorded duration, the median and the P90 are over those ten, and the eleventh is still in the count where you can see it.
+Eleven times, a job stopped to wait on another ticket. Ten of those waits have a recorded duration, the median and the P90 are over those ten, and the eleventh is still in the count where you can see it.
 
 ## "Finished" was written down before anything was measured
 
@@ -41,7 +41,7 @@ The coverage rule is one paragraph of [`docs/metrics.md`](https://github.com/jon
 
 <VizFigure
   name="How one line of orch metrics counts eleven samples when only ten have a value"
-  summary="Eleven jobs should have a dependency wait and ten have one recorded. The median and P90 are taken over the ten, the P90 is the ninth smallest of them, and the eleventh sample stays in the denominator as an empty slot instead of being filled in."
+  summary="Eleven waits should have a duration and ten have one recorded. The median and P90 are taken over the ten, the P90 is the ninth smallest of them, and the eleventh sample stays in the denominator as an empty slot instead of being filled in."
 >
   <CoverageViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
@@ -51,7 +51,7 @@ These are five more lines from the December 21 output, each trimmed to the part 
 ```text
 Creation to merge: median 1.4h, P90 9.2h (433 of 469)
 shared files 0 of 0 (n/a)
-Child wait: median 0.0s, P90 0.0s (474 of 930)
+Child wait: median 0.0s, P90 0.0s (472 of 928)
 reused: not recorded (0 covered)
 lost work: 0.0s (20 of 25 known)
 ```
@@ -87,7 +87,7 @@ Choosing by start time is where I think this goes wrong in most dashboards. The 
 
 ## One cause per intervention, from a closed list
 
-An intervention is a job that stopped for something the controller couldn't supply: an escalation to me, or a controller run that stopped short. Each one gets exactly one cause code, and there are 24 of them, in six classes, in one TypeScript table:
+An intervention is one occasion when a job needed something the controller couldn't supply: an escalation to me, a controller run that stopped short, or a step somebody took by hand. Each one gets exactly one cause code, and at last count there are 24 of them, in six classes, in one TypeScript table:
 
 | Class              | Cause codes                                                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -152,7 +152,7 @@ I changed the default to 1.8 hours, about the 70th percentile of what jobs took,
 0.075 (1.8h): median 1.0h, P70 1.8h (75 of 75), 53 within the estimate
 ```
 
-The aim was written down before any of this: "about 7 of 10 tickets should finish within theirs." Read that row with its own fine print. It goes by a ticket's current estimate over the whole history, so it includes tickets I set to 1.8 hours by hand and the seven jobs in the chart above; `--since` narrows it.
+The aim was written down before any of this: "about 7 of 10 tickets should finish within theirs." Read that row with its own fine print. It goes by a ticket's current estimate over the whole history, so it includes tickets I set to 1.8 hours by hand and jobs that finished before the default changed; `--since` narrows it.
 
 ## The formatter is a dozen lines
 
@@ -170,11 +170,13 @@ const n = String;
 const dist = (d: Dist) =>
   `median ${dur(d.medianMs)}, P90 ${dur(d.p90Ms)} (${n(d.n)} of ${n(d.of)})`;
 
+// ...
+
 const pct = (r: number | null) => (r === null ? 'n/a' : `${(r * 100).toFixed(1)}%`);
 const num = (x: number | null) => (x === null ? 'n/a' : x.toFixed(2));
 const cost = (c: Cost) => `${n(c.count)}, ${dur(c.ms)} (${n(c.n)} of ${n(c.of)} timed)`;
 ```
 
-There's no way to call `dist` without handing it an `n` and an `of`, so there's no way to print a median that hides how many jobs it's missing.
+There's no way to call `dist` without handing it an `n` and an `of`, so a median printed through it can't hide how many samples it's missing.
 
 If you're about to build a dashboard for your own agents, start there, before you pick a single metric. Make "no sample" a `null` in the type and make the printer say `n/a`. Put `m` next to every `n`. Decide which window a job belongs to, and keep a list of causes short enough to test. The next post, [Write the rule before the data](/write-the-rule-before-the-data/), is what I did once I had numbers I could believe and wanted to change them.

@@ -331,3 +331,17 @@ git grep for each quoted phrase
 ## Blog-side spot check (2026-12-21)
 
 Re-read directly in the orch checkout and found as quoted above: the formatter (`src/cli/metrics.ts:108-128`), the Cohort, Coverage and Exact/Derived rules (`docs/metrics.md`), the 130 of 155 example, the class and cause tables (`src/core/intervention.ts`), the stop-code test, the effort decision's table and Cause paragraph, the two intervention-cause sentences, the 7 of 10 aim (`docs/tickets.md`), the long-visits paragraph of `docs/rework-report.md`, and `docs/completion.md:3-5,13`. Not re-run by the blog side: `orch metrics` itself and `orch ticket show 0295`.
+
+## Validation pass on the finished draft (2026-12-21)
+
+Run read-only in the orch checkout at `8e49be1`. Every quote, date and frozen number in the draft was confirmed. Corrections applied to the post:
+
+- **Dependency wait counts waits, not jobs.** The denominator is `job.waiting` events, one sample per event (`src/ops/metrics.ts:821-828`), so a job that waited twice counts twice. A sample is null when the awaited ticket has no `ticket.completed` at or after the wait began. The post now says "eleven times, a job stopped to wait", and the figure summary says "eleven waits".
+- **The lead line is a dated reading.** `Dependency wait (job)` read `(10 of 11)` in the brief's run and `median 3.4h, P90 10.9h (11 of 12)` a few hours later. The post now dates the line December 21. The coverage figure is correct for 10 of 11: median between the 5th and 6th, P90 the 9th (`ceil(0.9 n)`, nearest rank).
+- **Child wait line.** The draft had `(474 of 930)`, which matched neither the brief's run nor a later one. It is back to the brief's `(472 of 928)` so the block is one run's output.
+- **An intervention is an incident, and it has a third root.** A non-controller action linked to nothing (resume, cancel, merge, policy acceptance, reopen) is an intervention of its own (`src/core/intervention.ts:323-326`), and a job can have several. The post's definition now reads "one occasion when a job needed something the controller couldn't supply" and adds "a step somebody took by hand".
+- **The 1.8 h row.** It covers the ticket's current effort over the whole history. "The seven jobs in the chart" was an inference (a later re-estimate moves a job between rows); `orch metrics --until 2026-12-05` shows nine jobs in that row before the change. The post now says "jobs that finished before the default changed". The row also holds tickets re-estimated down from the old default.
+- **Formatter excerpt.** Lines are verbatim (`src/cli/metrics.ts:108-117`, `126-128`); an unrelated seven-line `counts` helper sits between them, now marked with `// ...`. `Dist` requires `n` and `of`, but one median elsewhere in the report (the untaken-spans line) is printed without `dist`, so the closing sentence is now about medians printed through `dist`.
+- **24 cause codes** is hedged "at last count" (22 until 2026-12-08).
+
+Left as written, and true: "36 completed jobs have no recorded merge time" (the numerator is jobs with a verified `pr.merged` event, with no fallback to `completedAt`, so some of the 36 may be unmerged, not unrecorded). Values that moved during the day and are dated December 21 in the post: `Creation to merge` (later `1.5h ... 437 of 473`, still a gap of 36) and the 1.8 h row (later `78 of 78`, 55 within).
