@@ -697,3 +697,14 @@ Caveats confirmed and left as they are: the one-line exemption omits two conditi
 Cross-post notes (not changed here): post 1 says the red run was "on the base commit" (looser than base source under HEAD's tests) and describes the simplify commit as three strings becoming one constant (the diff replaces a four-entry table with a one-branch function). Post 3's "refused at approval and at all four doors" agrees with item 4.
 
 Not verified: when the second repository's policy gained its `regression` block; who typed the 0474 retype (`actor: null`); GitHub's branch-protection settings themselves.
+
+---
+
+## 8. Follow-up edits (2026-12-22)
+
+The author's decisions, applied to the draft without a recount. The counts in sections 2 and 7 stay as the record; the post now carries fewer of them.
+
+1. **The sentence about bug fixes merged outside orch is gone.** The post now says only that the claim is orch's repository only, that the gate is opt-in per repository, and that a second repository has only just started recording pairs. Caveat 5's count of bug fixes merged elsewhere is no longer in the post.
+2. **Live tallies softened to words.** Regression records by status: "nearly every record was `passed`, with a few `not-red` or `not-green`". Bug-fix jobs: "every bug-fix job merged since the gate went on", orch's repository only (qualifier b). Compared merges: "every merge that orch made and compared, a little over 200 of them", most `prevented` and the rest `detected`, and "about as many again" recorded before the first compared merge (qualifier a). Workflow stops: "a handful of jobs". The count is still dated once, late on 2026-12-21.
+3. **Ticket 0370 and 0474 numbers are unchanged**: they are the post's evidence.
+4. **The three figures were redrawn 360 wide** for phones, with the same data and labels. The run timeline now runs top to bottom. In the red-and-green figure each row's label sits above its pair of boxes, and the 0474 green column is three dashed "never run" boxes where it was one. The merge figure wraps its labels.
