@@ -4,6 +4,7 @@
  * the problem, and the fix so a coding agent can act on it without reading this code.
  */
 import { JSDOM } from "jsdom";
+import { hasMarkdownCopy, markdownFile } from "./llms";
 
 export interface DistPage {
   /** Path relative to dist, e.g. "about/index.html" or "404.html". */
@@ -19,6 +20,8 @@ export interface DistCheckInput {
   base: string;
   /** e.g. "https://jonborchardt.github.io" */
   site: string;
+  /** The text of dist/llms.txt. */
+  llmsTxt: string;
 }
 
 export interface DistCheckResult {
@@ -37,7 +40,7 @@ function routeToFile(pathname: string, base: string): string | undefined {
   return rel; // an asset such as rss.xml, og/x.png, _astro/x.css
 }
 
-export function checkDist({ pages, files, base, site }: DistCheckInput): DistCheckResult {
+export function checkDist({ pages, files, base, site, llmsTxt }: DistCheckInput): DistCheckResult {
   const errors: string[] = [];
   const fileSet = new Set(files);
   const docs = new Map(pages.map((p) => [p.file, parse(p.html)]));
@@ -221,6 +224,35 @@ export function checkDist({ pages, files, base, site }: DistCheckInput): DistChe
       errors.push(
         `${file}: missing og:image → BaseLayout falls back to /og/site.jpg; check meta.image`,
       );
+    }
+
+    // --- agent-readable copy ----------------------------------------------------------------------
+    // Every page has a Markdown copy beside it, links it from its head, and is listed in llms.txt,
+    // so a new kind of page cannot be left out. 404.html is exempt (see hasMarkdownCopy).
+    if (hasMarkdownCopy(file)) {
+      const md = markdownFile(file);
+      if (!fileSet.has(md)) {
+        errors.push(
+          `${file}: no Markdown copy at ${md} → the check-dist integration writes one per page (pageMarkdown in src/lib/llms.ts); make sure nothing skips this page`,
+        );
+      }
+      const alternates = [
+        ...doc.querySelectorAll("head link[rel=alternate][type='text/markdown']"),
+      ].map((l) => l.getAttribute("href") ?? "");
+      if (alternates.length !== 1) {
+        errors.push(
+          `${file}: ${alternates.length} <link rel="alternate" type="text/markdown"> in <head> (expected 1) → the check-dist integration inserts it before </head> (withMarkdownLink in src/lib/llms.ts); give the page a <head> and do not add the link by hand`,
+        );
+      } else if (alternates[0] !== `${base}/${md}`) {
+        errors.push(
+          `${file}: text/markdown alternate link "${alternates[0]}" is not this page's copy → it must be "${base}/${md}"`,
+        );
+      }
+      if (!llmsTxt.includes(`(${site}${base}/${md})`)) {
+        errors.push(
+          `${file}: ${site}${base}/${md} is not linked from llms.txt → llmsTxt in src/lib/llms.ts lists every page; make sure nothing filters this one out`,
+        );
+      }
     }
   }
 

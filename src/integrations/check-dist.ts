@@ -2,6 +2,8 @@
  * Astro integration: after `astro build`, parse every emitted HTML page and fail the build on
  * broken internal links/fragments, images without alt or dimensions, missing SEO essentials,
  * hardcoded non-base links, and any admin output. Pure rules live in src/lib/dist-checks.ts.
+ * Before checking it writes the agent-readable output (builders in src/lib/llms.ts): a Markdown
+ * copy beside every page that has none, a head link to it, and llms.txt.
  * Runs only during `astro build`; `astro dev` is unaffected.
  */
 import { execFile } from "node:child_process";
@@ -13,6 +15,14 @@ import { promisify } from "node:util";
 import type { AstroIntegration } from "astro";
 import { checkDist as runChecks, collectExternalLinks, hoistBodyStyles } from "../lib/dist-checks";
 import { checkExternalLinks } from "../lib/external-links";
+import {
+  hasMarkdownCopy,
+  llmsTxt,
+  markdownFile,
+  pageMarkdown,
+  pageUrl,
+  withMarkdownLink,
+} from "../lib/llms";
 
 /**
  * W3C markup validation of the built HTML via the Nu checker (the same engine as
@@ -63,23 +73,39 @@ export function checkDist(): AstroIntegration {
       },
       "astro:build:done": async ({ dir, logger }) => {
         const root = fileURLToPath(dir);
-        const files = (await readdir(root, { recursive: true, withFileTypes: true }))
-          .filter((e) => e.isFile())
-          .map((e) => relative(root, join(e.parentPath, e.name)).split("\\").join("/"))
-          .filter((f) => !f.startsWith(".prerender"));
+        const listFiles = async () =>
+          (await readdir(root, { recursive: true, withFileTypes: true }))
+            .filter((e) => e.isFile())
+            .map((e) => relative(root, join(e.parentPath, e.name)).split("\\").join("/"))
+            .filter((f) => !f.startsWith(".prerender"));
+        const emitted = new Set(await listFiles());
+        const origin = `${site}${base}`;
         const pages = await Promise.all(
-          files
+          [...emitted]
             .filter((f) => f.endsWith(".html"))
             .map(async (file) => {
               const raw = await readFile(join(root, file), "utf8");
               // Astro renders some <style> elements into the body — invalid HTML. Move them to
               // <head> before checking (and shipping); see hoistBodyStyles.
-              const html = hoistBodyStyles(raw);
+              let html = hoistBodyStyles(raw);
+              if (hasMarkdownCopy(file)) {
+                // Every page gets a Markdown copy beside it and a head link to it. Posts already
+                // have theirs (raw MDX, from src/pages/[slug]/index.md.ts); the rest is converted.
+                const md = markdownFile(file);
+                if (!emitted.has(md)) {
+                  await writeFile(join(root, md), pageMarkdown(html, pageUrl(file, origin)));
+                }
+                html = withMarkdownLink(html, `${base}/${md}`);
+              }
               if (html !== raw) await writeFile(join(root, file), html);
               return { file, html };
             }),
         );
-        const { errors, stats } = runChecks({ pages, files, base, site });
+        const llms = llmsTxt(pages, origin);
+        await writeFile(join(root, "llms.txt"), llms);
+        // List dist again so the checks see what is on disk, not what was meant to be written.
+        const files = await listFiles();
+        const { errors, stats } = runChecks({ pages, files, base, site, llmsTxt: llms });
         errors.push(...(await w3cMarkupErrors(root)));
         if (errors.length) {
           logger.error(`${errors.length} problem(s) in the built site:\n- ${errors.join("\n- ")}`);
