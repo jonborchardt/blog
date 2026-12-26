@@ -1,0 +1,25 @@
+name: Fast
+
+# The fast tier a factory job's pull request waits for before review: factory.json names it in
+# verification.preReviewChecks. Runs on every pull request event, drafts included. Not on push:
+# main gets the full build job (deploy.yml), which also builds, runs e2e and deploys.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
