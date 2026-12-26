@@ -8,20 +8,42 @@ const SITE = "https://example.test";
 const page = (
   file: string,
   body: string,
-  opts: { path?: string; head?: string; canonical?: boolean } = {},
+  opts: { path?: string; head?: string; canonical?: boolean; mdLink?: string | false } = {},
 ) => ({
   file,
   html: `<!doctype html><html><head><title>${file}</title>
     <meta name="description" content="A description that is long enough.">
     ${opts.canonical === false ? "" : `<link rel="canonical" href="${SITE}${BASE}${opts.path ?? "/" + file.replace(/index\.html$/, "")}">`}
-    <meta property="og:image" content="${SITE}${BASE}/og/site.png">${opts.head ?? ""}</head>
+    <meta property="og:image" content="${SITE}${BASE}/og/site.png">${opts.head ?? ""}${mdLinkTag(file, opts.mdLink)}</head>
     <body>${body}</body></html>`,
 });
 
+const mdFile = (file: string) => file.replace(/\.html$/, ".md");
+const mdLinkTag = (file: string, href?: string | false) =>
+  file === "404.html" || href === false
+    ? ""
+    : `<link rel="alternate" type="text/markdown" href="${href ?? `${BASE}/${mdFile(file)}`}">`;
+/** llms.txt lines for these dist files, as the build writes them. */
+const llmsFor = (files: string[]) =>
+  files.map((f) => `- [${f}](${SITE}${BASE}/${mdFile(f)}): d`).join("\n");
+
 const NOINDEX = `<meta name="robots" content="noindex, nofollow">`;
 
-const run = (pages: ReturnType<typeof page>[], files: string[] = []) =>
-  checkDist({ pages, files: [...files, ...pages.map((p) => p.file)], base: BASE, site: SITE });
+/** Every page gets its Markdown copy and llms.txt line unless `agent` takes them away. */
+const run = (
+  pages: ReturnType<typeof page>[],
+  files: string[] = [],
+  agent: { noCopy?: string; unlisted?: string } = {},
+) => {
+  const html = pages.map((p) => p.file);
+  return checkDist({
+    pages,
+    files: [...files, ...html, ...html.filter((f) => f !== agent.noCopy).map(mdFile)],
+    base: BASE,
+    site: SITE,
+    llmsTxt: llmsFor(html.filter((f) => f !== agent.unlisted)),
+  });
+};
 
 describe("checkDist", () => {
   it("passes a clean site and reports stats", () => {
@@ -136,15 +158,17 @@ describe("checkDist", () => {
   it("flags missing SEO essentials", () => {
     const r = checkDist({
       pages: [{ file: "x/index.html", html: `<html><head></head><body></body></html>` }],
-      files: ["x/index.html"],
+      files: ["x/index.html", "x/index.md"],
       base: BASE,
       site: SITE,
+      llmsTxt: llmsFor(["x/index.html"]),
     });
     expect(r.errors.map((e) => e.split(" → ")[0])).toEqual([
       "x/index.html: missing <title>",
       "x/index.html: missing meta description",
       'x/index.html: canonical "undefined" is not under https://example.test/blog/',
       "x/index.html: missing og:image",
+      'x/index.html: 0 <link rel="alternate" type="text/markdown"> in <head> (expected 1)',
     ]);
     for (const e of r.errors) expect(e).toContain(" → ");
   });
@@ -152,6 +176,58 @@ describe("checkDist", () => {
   it("flags a noindex page that still claims a canonical", () => {
     const r = run([page("resume/index.html", "", { head: NOINDEX })]);
     expect(r.errors[0]).toMatch(/noindex but still declares canonical .* → drop the canonical/);
+  });
+
+  it("flags a page with no Markdown copy", () => {
+    const r = run([page("projects/orch/index.html", "")], [], {
+      noCopy: "projects/orch/index.html",
+    });
+    expect(r.errors).toEqual([
+      expect.stringContaining(
+        "projects/orch/index.html: no Markdown copy at projects/orch/index.md → ",
+      ),
+    ]);
+  });
+
+  it("flags a page with no text/markdown alternate link, two of them, or one that points elsewhere", () => {
+    const link = mdLinkTag("a/index.html");
+    const r = run([
+      page("a/index.html", "", { mdLink: false }),
+      page("b/index.html", "", { head: link }),
+      page("museum/demo.html", "", { mdLink: "/blog/museum/index.md" }),
+      page("c/index.html", "", { mdLink: "/c/index.md" }),
+    ]);
+    expect(r.errors).toEqual([
+      expect.stringContaining('a/index.html: 0 <link rel="alternate" type="text/markdown"> in'),
+      expect.stringContaining('b/index.html: 2 <link rel="alternate" type="text/markdown"> in'),
+      expect.stringContaining(
+        'museum/demo.html: text/markdown alternate link "/blog/museum/index.md" is not this page\'s copy → it must be "/blog/museum/demo.md"',
+      ),
+      expect.stringContaining('c/index.html: text/markdown alternate link "/c/index.md" is not'),
+    ]);
+    for (const e of r.errors) expect(e).toContain(" → ");
+  });
+
+  it("flags a page that llms.txt does not list", () => {
+    const r = run([page("index.html", ""), page("series/x/index.html", "")], [], {
+      unlisted: "series/x/index.html",
+    });
+    expect(r.errors).toEqual([
+      expect.stringContaining(
+        "series/x/index.html: https://example.test/blog/series/x/index.md is not linked from llms.txt → ",
+      ),
+    ]);
+  });
+
+  it("asks nothing agent-readable of 404.html", () => {
+    const r = checkDist({
+      pages: [page("404.html", "", { canonical: false, head: NOINDEX })],
+      files: ["404.html"],
+      base: BASE,
+      site: SITE,
+      llmsTxt: "",
+    });
+    expect(r.errors).toEqual([]);
   });
 
   it("flags admin output", () => {
