@@ -46,6 +46,9 @@ Produced by the authority agent's scratchpad script (imports `limner/index.mjs`,
 - `dressed.png` 1500x328: `archetype({ cast: 'editorial', seed: 5, name: 'braided' })` dressed: `{}`; grin + severeBlackSuit; deadpan + oversizedGraphicHoodie + bucketHat; smirk + streetPuffer + beanie; wideEyed + denimFashion + wideBrimFelt; squint + minimalTurtleneck + lighting noir.
 - `figure.png` 1540x492: renderFigure at one scale on one floor: halflings 4, gnomes 2, dwarves 7, humans 3, elves 3, orcs 5, dragonborn 2.
 - `robot.png` 1200x388: `archetype({ cast: 'robots', seed: 1, name: 'butler' })`, expressions deadpan, grin, squint, wideEyed.
+- `casts.png` 1500x668 (added 2026-12-24): `dress(archetype({ cast, seed: 1, name }), {})` for all six archetype names of `elves` (top) and `orcs` (bottom).
+- `bust-figure.png` 1100x620 (added 2026-12-24): `person({ cast: 'humans', seed: 3 })` as a bust (portraitOps + toSvg) beside `renderFigure`.
+- `expressions.png` 1500x297 (added 2026-12-24): `archetype({ cast: 'editorial', seed: 5, name: 'plainContrast' })` dressed with deadpan, grin, openMouth, sneer, wideEyed, snarl; each bust cropped to the face (view box 60 50 280 290 of the 400x480 bust).
 - `hero.png` 1500x600: steampunks 12, tieflings 9, elves 3, robots 6 (centre), dwarves 7, aliens 4, punks 15.
 
 ## Validation pass (2026-10-25)

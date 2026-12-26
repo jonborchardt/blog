@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="240" viewBox="0 0 520 240" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="sbw-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- 1: the word -->
+  <rect x="20" y="62" width="116" height="44" rx="22" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="78" y="90" text-anchor="middle" fill="#11171d" font-size="17" font-weight="600">darker</text>
+  <path d="M144 84 H168" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#sbw-fg)"/>
+  <!-- 2: the deltas it stands for -->
+  <rect x="176" y="40" width="150" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g fill="currentColor">
+    <text x="190" y="74">brightness</text>
+    <text x="312" y="74" text-anchor="end" font-weight="600">−0.30</text>
+    <text x="190" y="106">register</text>
+    <text x="312" y="106" text-anchor="end" font-weight="600">−0.10</text>
+  </g>
+  <path d="M190 85 H312" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+  <path d="M334 84 H358" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#sbw-fg)"/>
+  <!-- 3: the number in the song file -->
+  <rect x="366" y="40" width="136" height="88" rx="10" fill="#fafcfe" stroke="#555f69" stroke-width="2"/>
+  <g font-family="ui-monospace, Consolas, monospace">
+    <text x="380" y="68" fill="#555f69">brightness:</text>
+    <text x="380" y="106" fill="#555f69" font-size="17">.7</text>
+    <path d="M378 100 H402" stroke="#555f69" stroke-width="2"/>
+    <text x="474" y="106" fill="#11171d" font-size="17" font-weight="700" text-anchor="end">.4</text>
+  </g>
+  <path d="M414 100 H440" stroke="#555f69" stroke-width="2"/>
+  <path d="M434 94 L441 100 L434 106" fill="none" stroke="#555f69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="482" y="92" width="8" height="15" fill="#f0b35a"/>
+
+  <g text-anchor="middle" fill="currentColor">
+    <text x="78" y="166" font-weight="600">1. Say darker</text>
+    <text x="78" y="186" font-size="12" opacity="0.8">or punchy, wide, sparse,</text>
+    <text x="78" y="202" font-size="12" opacity="0.8">or many more</text>
+    <text x="251" y="166" font-weight="600">2. It's a set of deltas</text>
+    <text x="251" y="186" font-size="12" opacity="0.8">from a JSON table</text>
+    <text x="434" y="166" font-weight="600">3. The file changes</text>
+    <text x="434" y="186" font-size="12" opacity="0.8">only the numbers</text>
+  </g>
+  <text x="260" y="222" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">"much" doubles it. "slightly" halves it.</text>
+</svg>

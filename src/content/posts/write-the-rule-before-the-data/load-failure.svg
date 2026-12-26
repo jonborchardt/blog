@@ -42,7 +42,7 @@
 
   <g fill="currentColor" fill-opacity="0.8">
     <text x="20" y="526">Busy share of CPU time in a one-second sample</text>
-    <text x="20" y="546">at the start of each run. Whole history as of</text>
-    <text x="20" y="566">December 21, 2026. An association, not a cause.</text>
+    <text x="20" y="546">at the start of each run, over the whole history.</text>
+    <text x="20" y="566">An association, not a cause.</text>
   </g>
 </svg>

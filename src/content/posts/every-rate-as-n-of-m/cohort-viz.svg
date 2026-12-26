@@ -6,7 +6,7 @@
   </defs>
 
   <!-- the cut-off -->
-  <text x="250" y="22" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">--until 2026-11-29T02:15:00Z</text>
+  <text x="250" y="22" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">the --until cut-off</text>
   <path d="M250 34 V286" stroke="#f0b35a" stroke-width="3" stroke-linecap="round"/>
 
   <!-- time axis -->

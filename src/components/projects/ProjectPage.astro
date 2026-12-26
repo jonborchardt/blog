@@ -1,0 +1,108 @@
+---
+/**
+ * Frame of a project page (/projects/<id>/): meta from the registry, logo, headline, links and
+ * hero on top; the page's own FeatureRows in the default slot; then the closing call to action
+ * (`cta` slot holds its sentence). The links, top and bottom, include the project's series.
+ */
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BackToTop from "@/components/BackToTop.astro";
+import ProjectLinks from "@/components/projects/ProjectLinks.astro";
+import ProjectLogo from "@/components/projects/ProjectLogo.astro";
+import type { ProjectId } from "@/config/projects";
+import { getSeriesHero, seriesPath } from "@/lib/posts";
+import { getProject, projectHero, projectPath, projectSeries } from "@/lib/projects";
+import { href } from "@/lib/url";
+
+interface Props {
+  id: ProjectId;
+  /** The h1: the project's promise in one line. */
+  headline: string;
+  /** One or two sentences under the headline; a `lede` slot replaces it when the text needs a link. */
+  lede?: string;
+  /** Heading of the closing call to action. */
+  ctaTitle: string;
+}
+const { id, headline, lede, ctaTitle } = Astro.props;
+const project = getProject(id);
+const hero = projectHero(project);
+// Things made with the project (strudel-bench's songs) get their own box, last on the page.
+const madeWithId = await projectSeries(project, "madeWith");
+const madeWith = madeWithId && {
+  id: madeWithId,
+  hero: await getSeriesHero(madeWithId),
+};
+---
+
+<BaseLayout
+  meta={{
+    // Name plus tagline: a bare name can equal its series' title (WorldLock), and titles are unique.
+    title: `${project.name}: ${project.tagline.replace(/\.$/, "")}`,
+    description: project.description,
+    path: projectPath(id),
+    // hero.src.src is already base-prefixed, so absolutize it directly (as series pages do).
+    image: new URL(hero.src.src, Astro.site).toString(),
+    imageAlt: hero.alt,
+    imageWidth: hero.src.width,
+    imageHeight: hero.src.height,
+  }}
+>
+  <div class="max-w-page mx-auto">
+    <p class="text-primary eyebrow">
+      <a href={href("/projects/")} class="inline-block min-h-6 hover:underline">← All projects</a>
+    </p>
+    <header class="mt-6">
+      <ProjectLogo project={project} />
+      <h1 class="text-display max-w-wide mt-4 font-semibold">{headline}</h1>
+      <p class="text-muted-foreground mt-4 max-w-prose text-lg"><slot name="lede">{lede}</slot></p>
+      <ProjectLinks project={project} class="mt-6" />
+    </header>
+    <Image
+      src={hero.src}
+      alt={hero.alt}
+      width={1500}
+      height={600}
+      loading="eager"
+      class="mt-10 w-full rounded-xl border"
+    />
+
+    <div class="mt-16 space-y-20">
+      <slot />
+    </div>
+
+    <section class="bg-muted mt-20 rounded-xl px-6 py-10 text-center">
+      <h2 class="text-featured font-semibold">{ctaTitle}</h2>
+      <div class="text-muted-foreground mx-auto mt-3 max-w-prose text-lg">
+        <slot name="cta" />
+      </div>
+      <ProjectLinks project={project} class="mt-6 justify-center" />
+    </section>
+
+    {
+      madeWith && (
+        <section class="bg-accent border-primary mt-10 grid gap-6 rounded-xl border-2 p-6 md:grid-cols-5 md:items-center">
+          <Image
+            src={madeWith.hero.src}
+            alt={madeWith.hero.alt}
+            widths={[480, 800]}
+            sizes="(min-width: 48rem) 24rem, 100vw"
+            class="aspect-card w-full rounded-md border object-cover md:col-span-2"
+          />
+          <div class="md:col-span-3">
+            <h2 class="text-featured font-semibold">Made with {project.name}</h2>
+            <p class="text-muted-foreground mt-3 text-lg">
+              A separate series holds one short note per released song: what the song is, the idea
+              behind it, and its video.
+            </p>
+            <p class="mt-5">
+              <a href={href(seriesPath(madeWith.id))} class="btn-primary">
+                Listen to the music
+              </a>
+            </p>
+          </div>
+        </section>
+      )
+    }
+  </div>
+  <BackToTop />
+</BaseLayout>

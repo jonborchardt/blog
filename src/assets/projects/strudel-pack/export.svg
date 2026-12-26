@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="spe-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- the library: a wall of clips, two chosen -->
+  <g fill="currentColor" opacity="0.3">
+    <rect x="24" y="34" width="24" height="16" rx="3"/><rect x="54" y="34" width="24" height="16" rx="3"/><rect x="84" y="34" width="24" height="16" rx="3"/><rect x="114" y="34" width="24" height="16" rx="3"/><rect x="144" y="34" width="24" height="16" rx="3"/>
+    <rect x="24" y="58" width="24" height="16" rx="3"/><rect x="54" y="58" width="24" height="16" rx="3"/><rect x="114" y="58" width="24" height="16" rx="3"/><rect x="144" y="58" width="24" height="16" rx="3"/>
+    <rect x="24" y="82" width="24" height="16" rx="3"/><rect x="54" y="82" width="24" height="16" rx="3"/><rect x="84" y="82" width="24" height="16" rx="3"/><rect x="114" y="82" width="24" height="16" rx="3"/><rect x="144" y="82" width="24" height="16" rx="3"/>
+    <rect x="24" y="106" width="24" height="16" rx="3"/><rect x="54" y="106" width="24" height="16" rx="3"/><rect x="84" y="106" width="24" height="16" rx="3"/><rect x="144" y="106" width="24" height="16" rx="3"/>
+    <rect x="24" y="130" width="24" height="16" rx="3"/><rect x="54" y="130" width="24" height="16" rx="3"/><rect x="84" y="130" width="24" height="16" rx="3"/><rect x="114" y="130" width="24" height="16" rx="3"/><rect x="144" y="130" width="24" height="16" rx="3"/>
+    <rect x="24" y="154" width="24" height="16" rx="3"/><rect x="54" y="154" width="24" height="16" rx="3"/><rect x="84" y="154" width="24" height="16" rx="3"/><rect x="114" y="154" width="24" height="16" rx="3"/><rect x="144" y="154" width="24" height="16" rx="3"/>
+  </g>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <rect x="84" y="58" width="24" height="16" rx="3"/>
+    <rect x="114" y="106" width="24" height="16" rx="3"/>
+  </g>
+  <path d="M182 102 H222" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#spe-fg)"/>
+  <!-- the exported folder -->
+  <path d="M236 30 H318 L330 42 H496 V196 H236 Z" fill="#fafcfe" stroke="#555f69" stroke-width="2" stroke-linejoin="round"/>
+  <text x="250" y="62" fill="#11171d" font-weight="700">nin-slip/</text>
+  <path d="M250 72 H482" stroke="#555f69" stroke-width="1" stroke-dasharray="3 3"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#11171d">
+    <text x="250" y="92">discipline_drums_l2_015.wav</text>
+    <text x="250" y="110">discipline_bass_l2_009.wav</text>
+    <text x="250" y="128">pack.json</text>
+    <text x="250" y="146">strudel.json</text>
+    <text x="250" y="164">manifest.json</text>
+    <text x="268" y="182" font-weight="700">LICENSE-ASSETS.md</text>
+  </g>
+  <circle cx="256" cy="178" r="5" fill="#f0b35a" stroke="#11171d" stroke-width="1.500"/>
+  <g text-anchor="middle" fill="currentColor">
+    <text x="96" y="218" font-weight="600">The library</text>
+    <text x="96" y="237" font-size="12" opacity="0.8">every clip, cataloged</text>
+    <text x="366" y="218" font-weight="600">Your song's repo</text>
+    <text x="366" y="237" font-size="12" opacity="0.8">only the clips you chose</text>
+  </g>
+</svg>

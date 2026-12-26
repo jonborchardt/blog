@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectCard from "@/components/projects/ProjectCard.astro";
+import { getProjects } from "@/lib/projects";
+
+const projects = getProjects();
+---
+
+<BaseLayout
+  meta={{
+    title: "Projects",
+    description:
+      "Tools you can pick up and use: an unattended software factory, a music language, a sample library, a portrait library and an AR app.",
+    path: "/projects/",
+  }}
+>
+  <div class="max-w-page mx-auto">
+    <h1 class="text-display font-semibold">Projects</h1>
+    <p class="text-muted-foreground mt-3 max-w-prose">
+      Tools you can pick up and use. Each one has its source on GitHub and a page here that says
+      what it does and where to get it.
+    </p>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </div>
+</BaseLayout>

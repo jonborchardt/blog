@@ -1,73 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
-  <title>A stack of ticket cards feeds one card along a track of eight stations to a merge point on a main branch, where a long printed receipt hangs</title>
+  <title>A stack of ticket cards labeled backlog sits under a moon; an arrow carries them through a large check mark to a stack labeled merged under a rising sun</title>
   <defs>
     <g id="card">
-      <rect x="-70" y="-45" width="140" height="90" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
-      <line x1="-50" y1="-20" x2="20" y2="-20" stroke="#006a90" stroke-width="6" stroke-linecap="round"/>
-      <line x1="-50" y1="2" x2="48" y2="2" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round"/>
-      <line x1="-50" y1="22" x2="34" y2="22" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-75" y="-50" width="150" height="100" rx="10" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+      <path d="M-45 -16 H45 M-45 14 H12" fill="none" stroke="#555f69" stroke-width="8" stroke-linecap="round"/>
     </g>
     <g id="ghost">
-      <rect x="-70" y="-45" width="140" height="90" rx="8" fill="#fafcfe" stroke="#d9dfe3" stroke-width="4"/>
-      <line x1="-50" y1="-20" x2="20" y2="-20" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round"/>
-      <line x1="-50" y1="2" x2="48" y2="2" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-60" y="-40" width="120" height="80" rx="9" fill="none" stroke="#d9dfe3" stroke-width="5"/>
+      <path d="M-36 -12 H36 M-36 12 H8" fill="none" stroke="#d9dfe3" stroke-width="7" stroke-linecap="round"/>
     </g>
   </defs>
   <rect width="1500" height="600" fill="#fafcfe"/>
 
-  <!-- flanks: more of the backlog on the left, the branch running on to the right -->
-  <use href="#ghost" transform="translate(90 330) rotate(-8)"/>
-  <use href="#ghost" transform="translate(205 470) rotate(6)"/>
-  <use href="#ghost" transform="translate(150 190) rotate(4)"/>
-  <use href="#ghost" transform="translate(1370 420) rotate(-5) scale(0.8)"/>
+  <!-- flanks: more tickets waiting and more merged (non-essential) -->
+  <use href="#ghost" x="110" y="200" transform="rotate(-6 110 200)"/>
+  <use href="#ghost" x="200" y="380" transform="rotate(5 200 380)"/>
+  <use href="#ghost" x="1300" y="210" transform="rotate(4 1300 210)"/>
+  <use href="#ghost" x="1390" y="390" transform="rotate(-5 1390 390)"/>
 
-  <!-- main branch -->
-  <line x1="0" y1="130" x2="1500" y2="130" stroke="#11171d" stroke-width="6"/>
-  <g fill="#fafcfe" stroke="#11171d" stroke-width="5">
-    <circle cx="80" cy="130" r="11"/><circle cx="270" cy="130" r="11"/><circle cx="470" cy="130" r="11"/><circle cx="670" cy="130" r="11"/>
-    <circle cx="860" cy="130" r="11"/><circle cx="1250" cy="130" r="11"/><circle cx="1420" cy="130" r="11"/>
+  <!-- night to morning -->
+  <path d="M452 122 Q750 30 1052 122" fill="none" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <path d="M420 92 A40 40 0 1 0 452 158 A32 32 0 0 1 420 92 Z" fill="#deeef5" stroke="#11171d" stroke-width="6" stroke-linejoin="round"/>
+  <g stroke="#f0b35a" stroke-width="7" stroke-linecap="round">
+    <path d="M1090 70 V52 M1090 190 V208 M1030 130 H1012 M1150 130 H1168 M1048 88 L1035 75 M1132 88 L1145 75 M1048 172 L1035 185 M1132 172 L1145 185"/>
   </g>
+  <circle cx="1090" cy="130" r="34" fill="#f0b35a" stroke="#11171d" stroke-width="6"/>
 
-  <!-- the track from the backlog to the merge point -->
-  <path d="M470 400 H930 Q1040 400 1040 150" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round"/>
-  <g stroke="#006a90" stroke-width="6" stroke-linecap="round">
-    <line x1="567" y1="382" x2="567" y2="418"/><line x1="622" y1="382" x2="622" y2="418"/><line x1="677" y1="382" x2="677" y2="418"/>
-    <line x1="732" y1="382" x2="732" y2="418"/><line x1="787" y1="382" x2="787" y2="418"/><line x1="842" y1="382" x2="842" y2="418"/>
-    <line x1="897" y1="382" x2="897" y2="418"/>
-  </g>
-  <g fill="#deeef5" stroke="#006a90" stroke-width="5">
-    <circle cx="540" cy="400" r="14"/><circle cx="595" cy="400" r="14"/><circle cx="650" cy="400" r="14"/><circle cx="705" cy="400" r="14"/><circle cx="760" cy="400" r="14"/>
-  </g>
-  <g fill="#fafcfe" stroke="#006a90" stroke-width="5">
-    <circle cx="815" cy="400" r="14"/><circle cx="870" cy="400" r="14"/><circle cx="925" cy="400" r="14"/>
-  </g>
+  <!-- backlog in -->
+  <use href="#card" x="400" y="340" transform="rotate(-7 400 340)"/>
+  <use href="#card" x="412" y="328" transform="rotate(4 412 328)"/>
+  <use href="#card" x="424" y="316"/>
+  <text x="420" y="446" text-anchor="middle" font-family="IBM Plex Sans" font-size="32" font-weight="600" fill="#11171d">backlog</text>
 
-  <!-- the backlog -->
-  <use href="#card" transform="translate(384 436) rotate(-9)"/>
-  <use href="#card" transform="translate(392 418) rotate(-3)"/>
-  <use href="#card" transform="translate(398 400) rotate(3)"/>
+  <!-- checked on the way -->
+  <path d="M528 320 H946" fill="none" stroke="#006a90" stroke-width="10" stroke-linecap="round"/>
+  <path d="M934 296 L974 320 L934 344 Z" fill="#006a90"/>
+  <circle cx="750" cy="320" r="70" fill="#006a90" stroke="#fafcfe" stroke-width="10"/>
+  <path d="M716 322 L740 348 L788 294" fill="none" stroke="#fafcfe" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- the ticket in flight -->
-  <use href="#card" transform="translate(705 318) scale(0.72)"/>
-  <line x1="705" y1="352" x2="705" y2="384" stroke="#11171d" stroke-width="4" stroke-dasharray="6 6"/>
-
-  <!-- merge point -->
-  <circle cx="1040" cy="130" r="24" fill="#f0b35a" stroke="#11171d" stroke-width="5"/>
-
-  <!-- the receipt -->
-  <line x1="1060" y1="143" x2="1078" y2="176" stroke="#11171d" stroke-width="4"/>
-  <g transform="translate(-14 0)">
-  <path d="M1080 176 H1200 V520 l-12 -14 l-12 14 l-12 -14 l-12 14 l-12 -14 l-12 14 l-12 -14 l-12 14 l-12 -14 l-12 14 Z" fill="#fafcfe" stroke="#11171d" stroke-width="4" stroke-linejoin="round"/>
-  <g stroke-width="6" stroke-linecap="round">
-    <line x1="1100" y1="208" x2="1160" y2="208" stroke="#11171d"/>
-    <line x1="1100" y1="240" x2="1180" y2="240" stroke="#d9dfe3"/>
-    <line x1="1100" y1="266" x2="1166" y2="266" stroke="#d9dfe3"/>
-    <line x1="1100" y1="292" x2="1176" y2="292" stroke="#d9dfe3"/>
-    <line x1="1100" y1="330" x2="1150" y2="330" stroke="#006a90"/>
-    <line x1="1100" y1="356" x2="1180" y2="356" stroke="#d9dfe3"/>
-    <line x1="1100" y1="382" x2="1170" y2="382" stroke="#d9dfe3"/>
-    <line x1="1100" y1="420" x2="1140" y2="420" stroke="#d9dfe3"/>
-  </g>
-  <path d="M1112 462 l14 14 l30 -34" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <!-- verified merges out -->
+  <use href="#card" x="1066" y="340"/>
+  <use href="#card" x="1078" y="328"/>
+  <use href="#card" x="1090" y="316"/>
+  <circle cx="1156" cy="270" r="24" fill="#006a90" stroke="#fafcfe" stroke-width="6"/>
+  <path d="M1145 271 L1153 280 L1168 261" fill="none" stroke="#fafcfe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1080" y="446" text-anchor="middle" font-family="IBM Plex Sans" font-size="32" font-weight="600" fill="#11171d">merged</text>
 </svg>

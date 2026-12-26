@@ -41,10 +41,10 @@ export const series = {
   "strudel-bench": {
     title: "Strudel Bench",
     description:
-      "A tour of strudel-bench, my language on top of Strudel: words that edit a song, the editor, mixing as a scene, then visuals, limner, a sound store and speech.",
+      "A tour of strudel-bench, my language on top of Strudel: words that edit a song, the editor, mixing as a scene, then visuals, limner, a sound library and speech.",
     hero: {
       src: "series/strudel-bench.png",
-      alt: "Word pills feeding a stack of axis sliders that raise a strip of section blocks into an energy arc",
+      alt: "A sound wave is held across a workbench like a piece being worked on, one stretch of it marked and tagged darker, above a command prompt",
     },
   },
   "sierra-games": {
@@ -71,7 +71,7 @@ export const series = {
       "orch is my local software factory for Claude Code: give it a backlog, get verified merges. What it promises, how it works, and what I learned building it.",
     hero: {
       src: "series/orch.png",
-      alt: "Ticket cards pass through three checked gates and join a main branch line, leaving a receipt",
+      alt: "An orchard on a hill with nobody in it: every tree carries a check mark, and a crate of picked fruit waits beside the largest tree",
     },
   },
   music: {
@@ -80,7 +80,7 @@ export const series = {
       "Very short notes, one for each song I've released with strudel-bench: what the song is, the idea behind it, and its video.",
     hero: {
       src: "series/music.png",
-      alt: "Small video frames with play buttons sit like notes on a five-line staff, one of them lit",
+      alt: "strudel-bench marks sit like notes on a staff, each with a stem, one of them lit",
     },
   },
 } as const satisfies SeriesRegistry;

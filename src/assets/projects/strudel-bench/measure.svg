@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="232" viewBox="0 0 520 232" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <g id="sbm-track"><rect width="220" height="8" rx="4" fill="currentColor" opacity="0.2"/></g>
+  </defs>
+  <!-- the card header: A/B and measure -->
+  <text x="24" y="32" fill="currentColor" font-weight="700">Mix: drop</text>
+  <rect x="330" y="16" width="52" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="1.500" opacity="0.7"/>
+  <text x="356" y="32" text-anchor="middle" fill="currentColor" font-size="12">A/B</text>
+  <rect x="392" y="16" width="104" height="24" rx="12" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="444" y="32" text-anchor="middle" fill="#11171d" font-size="12">measure</text>
+  <path d="M24 52 H496" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+  <!-- a level slider per part, and what the render measured -->
+  <g fill="currentColor">
+    <text x="24" y="82">drums</text><text x="24" y="116">bass</text><text x="24" y="150">melody</text><text x="24" y="184">pad</text>
+  </g>
+  <use href="#sbm-track" x="100" y="74"/><use href="#sbm-track" x="100" y="108"/>
+  <use href="#sbm-track" x="100" y="142"/><use href="#sbm-track" x="100" y="176"/>
+  <g fill="#006a90">
+    <rect x="100" y="74" width="160" height="8" rx="4"/><rect x="100" y="108" width="130" height="8" rx="4"/>
+    <rect x="100" y="142" width="110" height="8" rx="4"/><rect x="100" y="176" width="70" height="8" rx="4"/>
+  </g>
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="2">
+    <circle cx="260" cy="78" r="8"/><circle cx="230" cy="112" r="8"/><circle cx="210" cy="146" r="8"/><circle cx="170" cy="180" r="8"/>
+  </g>
+  <g font-family="ui-monospace, Consolas, monospace" fill="currentColor" text-anchor="end">
+    <text x="496" y="82">-4.1 dB</text><text x="496" y="116">-7.8 dB</text><text x="496" y="150">-11.2 dB</text><text x="496" y="184">-15.6 dB</text>
+  </g>
+  <text x="24" y="216" fill="currentColor" font-size="12" opacity="0.8">Each part rendered alone, read against the whole mix.</text>
+</svg>

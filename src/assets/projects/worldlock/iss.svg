@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the track across the sky -->
+  <path d="M30 170 Q260 20 490 150" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6" opacity="0.6"/>
+  <!-- fetched fixes -->
+  <g fill="#006a90">
+    <circle cx="122" cy="121" r="7"/>
+    <circle cx="237" cy="92" r="7"/>
+    <circle cx="352" cy="97" r="7"/>
+  </g>
+  <!-- the fix that has not arrived yet -->
+  <circle cx="467" cy="138" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity="0.7"/>
+  <!-- the station, drawn where it is now -->
+  <g transform="translate(412 114) rotate(20)">
+    <rect x="-27" y="-9" width="16" height="18" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+    <rect x="11" y="-9" width="16" height="18" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+    <rect x="-11" y="-3" width="22" height="6" fill="#f0b35a" stroke="#11171d" stroke-width="1.500"/>
+  </g>
+  <g text-anchor="middle" fill="currentColor">
+    <text x="122" y="148" font-size="12" opacity="0.8">fix</text>
+    <text x="237" y="119" font-size="12" opacity="0.8">+3 s</text>
+    <text x="352" y="124" font-size="12" opacity="0.8">+6 s</text>
+    <text x="467" y="165" font-size="12" opacity="0.8">next fix</text>
+    <text x="412" y="76" font-weight="600">ISS, drawn now</text>
+  </g>
+  <text x="260" y="204" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">A new position every 3 seconds, extrapolated in between</text>
+</svg>

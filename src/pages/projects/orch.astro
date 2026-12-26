@@ -1,0 +1,326 @@
+---
+import FeatureRow from "@/components/projects/FeatureRow.astro";
+import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Delegate from "@/assets/projects/orch/delegate.svg";
+import Enforce from "@/assets/projects/orch/enforce.svg";
+import Inspect from "@/assets/projects/orch/inspect.svg";
+import Receipt from "@/assets/projects/orch/receipt.svg";
+
+// Commands as orch's README writes them.
+const queue = [
+  'orch ticket add "Fix verification race" --priority P1',
+  "orch ticket ready",
+  "orch start",
+  "orch stop next",
+];
+const reviewers = [
+  ["Before the build", ["spec challenger"]],
+  ["On every diff", ["simplifier", "security", "correctness", "code quality"]],
+  ["When the diff renders UI", ["three UI reviewers"]],
+  ["Last", ["approver"]],
+] as const;
+const repair = [
+  "checks fail on the PR head",
+  "1. re-run once",
+  "2. repair: build, review, approval",
+  "3. still stuck: needs-human",
+];
+const install = [
+  [
+    "Install orch",
+    [
+      "# needs Node.js 24+, Git, the GitHub CLI and Claude Code (both signed in)",
+      "git clone https://github.com/jonborchardt/orch && cd orch",
+      "npm install && npm run build && npm link",
+      "orch install",
+      "orch doctor",
+    ],
+  ],
+  [
+    "Set up one repository",
+    [
+      "cd ~/code/my-app",
+      "orch init --from-package-json",
+      'git add factory.json && git commit -m "Add factory verification policy" && git push',
+      "orch init --check",
+    ],
+  ],
+  [
+    "File one small ticket and run it",
+    [
+      'orch ticket add "Fix the typo in the footer"',
+      "orch do 1",
+      "# or: 'orch start' to work every ready ticket in priority order",
+    ],
+  ],
+] as const;
+
+// The category table of orch's README ("Who it isn't for"), wording unchanged.
+const compareColumns = [
+  "Kind of tool",
+  "Who decides the steps",
+  "Who runs the checks",
+  "What stops a wrong merge",
+  "What runs unattended",
+];
+const compareRows = [
+  [
+    "Cloud, tracker and open-source agents",
+    "the agent",
+    "the agent, then CI",
+    "branch rules: human review, or auto-merge on green",
+    "one task, to a PR or, with auto-merge, merged",
+  ],
+  [
+    "Claude Code, worktree GUIs",
+    "the person and agent",
+    "the agent, or the person",
+    "a person, or branch rules and a policy check",
+    "sessions and cloud threads",
+  ],
+  ["Spec frameworks", "a written procedure", "the agent", "human review", "one feature's steps"],
+  [
+    "Review bots",
+    "(review only)",
+    "an LLM reading the diff",
+    "a person, or a required check if configured",
+    "a review per PR",
+  ],
+  [
+    "Merge queues",
+    "(merge only)",
+    "CI, on the merged result",
+    "the queue's test of the merged result",
+    "merging approved PRs",
+  ],
+  [
+    "Gas Town",
+    "agents, from procedures",
+    "the merging agent",
+    "the merging agent's judgment",
+    "a daemon and supervising agents",
+  ],
+  [
+    "AO",
+    "an orchestrating agent",
+    "GitHub",
+    "a person asks for each merge",
+    "many sessions, under a daemon",
+  ],
+  [
+    "orch",
+    "code",
+    "orch, pinned to a commit, then GitHub",
+    "code: exact-head merge, verified evidence",
+    "a backlog, to merged if opted in",
+  ],
+];
+---
+
+<ProjectPage
+  id="orch"
+  headline="Give Claude Code a backlog. Get verified merges."
+  lede="orch is a local command-line program that takes small tickets from your backlog to merged pull requests. Claude Code does the writing and the judging. Tested TypeScript decides what counts. Unattended, not unchecked."
+  ctaTitle="Start with one ticket"
+>
+  <FeatureRow eyebrow="Delegate the work" title="Your part is three steps">
+    <p>
+      Writing code got fast. Getting it safely merged still takes a person's evening. orch runs that
+      part.
+    </p>
+    <p>
+      File a small ticket, run <code>orch start</code>, and read the result. In between, separate
+      Claude Code sessions write a spec, build it in its own Git worktree, and review it. When a job
+      does stop for you, it says why and what you can do.
+    </p>
+    <Fragment slot="graphic"><Delegate /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Enforce the process" title="A prompt asks. A gate refuses." flip>
+    <p>
+      A full job moves through eight stages, and it can't leave one until orch has the evidence that
+      stage owes. orch runs your repository's committed checks itself, so "tests passed" is a
+      recorded run and never an agent's word.
+    </p>
+    <p>
+      Reviews and the approval apply to one exact commit. Reviewers can't edit the code, and rework
+      loops have a budget. The agents make the judgments, and code checks that each one was made.
+    </p>
+    <Fragment slot="graphic"><Enforce /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Preserve the evidence" title="Every merge leaves a receipt">
+    <p>
+      orch waits for GitHub's required checks on the exact head of the pull request, merges that
+      head, then reads the merge back and compares the merged tree with the tree it verified.
+    </p>
+    <p>
+      What it checked goes into the pull request as a receipt: the commit, the runs, the review
+      rounds, and any decision a person made. Months later you can still see why a change landed.
+    </p>
+    <Fragment slot="graphic"><Receipt /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Inspect the outcome" title="See everything it did" flip>
+    <p>
+      <code>orch ui</code> opens a dashboard of what needs you, each repository, and every job, ticket
+      and human decision. A job's page shows its stage timeline and, for each verification run, the command,
+      the exit code and the commit.
+    </p>
+    <p>
+      Because every step is recorded, the process is something you can measure and not just trust:
+      how many jobs finish with nobody touching them, how long a ticket takes, and how often each
+      reviewer asks for changes.
+    </p>
+    <Fragment slot="graphic"><Inspect /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Queue the backlog" title="One queue for every repository">
+    <p>
+      Tickets from all your repositories sit in one queue with priorities and dependencies, and a
+      dependency can cross from one repository to another.
+    </p>
+    <p>
+      orch works out which tickets are ready and takes the best one first. <code
+        >orch stop next</code
+      >{" "}
+      finishes the current ticket and starts no other. It isn't a daemon: nothing keeps running after
+      the command exits.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {queue.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Review independently" title="A panel reads every change" flip>
+    <p>
+      A spec challenger questions the plan before any code is written. After each build a simplifier
+      and three reviewers read the diff for security, correctness and code quality, and three more
+      join when the change renders UI.
+    </p>
+    <p>
+      Each runs in its own Claude Code session. Findings send the job back to build, within a
+      budget, and an approver makes the last call.
+    </p>
+    <Fragment slot="graphic">
+      <dl class="space-y-3 text-sm">
+        {
+          reviewers.map(([when, who]) => (
+            <div>
+              <dt class="text-muted-foreground">{when}</dt>
+              <dd class="mt-1 flex flex-wrap gap-2">
+                {who.map((name) => (
+                  <span class="bg-accent rounded-full border px-3 py-1 font-medium">{name}</span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Repair and recover" title="A red check gets fixed or handed to you">
+    <p>
+      When GitHub's checks fail on the pull request, orch re-runs them once. If they fail again it
+      starts a bounded repair cycle through build, review and approval.
+    </p>
+    <p>
+      Every retry has a limit, and the state lives in a database, the job's artifacts and Git, so a
+      stopped run picks up where it left off. A decision that belongs to a person is marked{" "}
+      <code>needs-human</code> and waits for you.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {repair.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <section>
+    <p class="text-primary eyebrow">Compared with other tools</p>
+    <h2 class="text-featured mt-1 font-semibold">Where the merge decision lives</h2>
+    <p class="text-muted-foreground mt-3 max-w-prose text-lg">
+      Every tool that ships agent-written code puts the decision to merge somewhere: in an agent's
+      judgment, in a person, or in branch rules. orch puts it in code that checks the evidence and
+      the exact commit.
+    </p>
+    <div
+      class="mt-6 overflow-x-auto rounded-xl border"
+      role="region"
+      aria-label="Comparison of orch with other kinds of tools"
+      tabindex="0"
+    >
+      <table class="w-full text-left text-sm">
+        <thead class="bg-muted">
+          <tr>
+            {
+              compareColumns.map((column) => (
+                <th scope="col" class="px-4 py-3 font-semibold">
+                  {column}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {
+            compareRows.map(([tool, ...cells]) => (
+              <tr class:list={[tool === "orch" && "bg-accent font-medium"]}>
+                <th scope="row" class="min-w-40 px-4 py-3 font-semibold">
+                  {tool}
+                </th>
+                {cells.map((cell) => (
+                  <td class="min-w-36 px-4 py-3">{cell}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text-muted-foreground mt-3 text-sm">
+      Categories from orch's own survey of the field. Each named comparison, with its source and how
+      it was checked, is in{" "}
+      <a
+        href="https://github.com/jonborchardt/orch/blob/main/docs/landscape.md"
+        target="_blank"
+        rel="noopener"
+        class="text-link">the landscape document</a
+      >.
+    </p>
+  </section>
+
+  <section class="max-w-prose">
+    <h2 class="text-title font-semibold">Who it's for</h2>
+    <p class="text-muted-foreground mt-2">
+      orch is built for a solo developer with GitHub repositories, Claude Code signed in, a backlog
+      of small tickets, and checks they trust. The controller and its record stay on your machine:
+      there is no hosted service.
+    </p>
+  </section>
+
+  <Fragment slot="cta">
+    <p>
+      Auto-merge is off until you turn it on, one repository at a time. Point orch at a repository
+      whose checks you trust and give it one small ticket. One ticket taken to a pull request with
+      passing checks is a complete first run.
+    </p>
+    <div class="text-foreground text-left text-base">
+      {
+        install.map(([step, lines]) => (
+          <>
+            <h3 class="mt-4 font-medium">{step}</h3>
+            <div class="code-card bg-background mt-2">
+              {lines.map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+          </>
+        ))
+      }
+    </div>
+  </Fragment>
+</ProjectPage>

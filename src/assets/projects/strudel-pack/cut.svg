@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="226" viewBox="0 0 520 226" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <g id="spc-w">
+      <rect x="5" y="-15" width="5" height="30" rx="2"/><rect x="13" y="-9" width="5" height="18" rx="2"/>
+      <rect x="21" y="-19" width="5" height="38" rx="2"/><rect x="29" y="-7" width="5" height="14" rx="2"/>
+      <rect x="37" y="-13" width="5" height="26" rx="2"/><rect x="45" y="-5" width="5" height="10" rx="2"/>
+    </g>
+  </defs>
+  <!-- bar numbers and grid -->
+  <g text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">
+    <text x="91.500" y="16">1</text><text x="146.500" y="16">2</text><text x="201.500" y="16">3</text><text x="256.500" y="16">4</text>
+    <text x="311.500" y="16">5</text><text x="366.500" y="16">6</text><text x="421.500" y="16">7</text><text x="476.500" y="16">8</text>
+  </g>
+  <path d="M64 24 V182 M119 24 V182 M174 24 V182 M229 24 V182 M284 24 V182 M339 24 V182 M394 24 V182 M449 24 V182 M504 24 V182" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/>
+  <!-- the stem: plays bars 1-2 and 5-8, rests in 3-4 -->
+  <g fill="currentColor" opacity="0.75">
+    <use href="#spc-w" x="64" y="50"/><use href="#spc-w" x="119" y="50"/>
+    <use href="#spc-w" x="284" y="50"/><use href="#spc-w" x="339" y="50"/><use href="#spc-w" x="394" y="50"/><use href="#spc-w" x="449" y="50"/>
+  </g>
+  <path d="M178 50 H280" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+  <!-- row labels -->
+  <g text-anchor="middle" fill="currentColor">
+    <text x="34" y="54">stem</text>
+    <text x="34" y="101" font-weight="600">l1</text>
+    <text x="34" y="135" font-weight="600">l2</text>
+    <text x="34" y="169" font-weight="600">l4</text>
+  </g>
+  <!-- kept windows -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <rect x="67" y="84" width="49" height="24" rx="5"/><rect x="122" y="84" width="49" height="24" rx="5"/>
+    <rect x="287" y="84" width="49" height="24" rx="5"/><rect x="342" y="84" width="49" height="24" rx="5"/>
+    <rect x="397" y="84" width="49" height="24" rx="5"/><rect x="452" y="84" width="49" height="24" rx="5"/>
+    <rect x="67" y="118" width="104" height="24" rx="5"/>
+    <rect x="287" y="118" width="104" height="24" rx="5"/><rect x="397" y="118" width="104" height="24" rx="5"/>
+    <rect x="287" y="152" width="214" height="24" rx="5"/>
+  </g>
+  <!-- dropped windows -->
+  <g fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="4 4" opacity="0.45">
+    <rect x="177" y="84" width="49" height="24" rx="5"/><rect x="232" y="84" width="49" height="24" rx="5"/>
+    <rect x="177" y="118" width="104" height="24" rx="5"/>
+    <rect x="67" y="152" width="214" height="24" rx="5"/>
+  </g>
+  <text x="64" y="208" fill="currentColor" font-size="12" opacity="0.8">A window is kept when the stem plays for 75% of it or more.</text>
+</svg>

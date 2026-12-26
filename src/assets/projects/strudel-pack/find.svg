@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <!-- a terminal -->
+  <rect x="16" y="12" width="488" height="226" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M16 40 H504" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <circle cx="34" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="48" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="62" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <g font-family="ui-monospace, Consolas, monospace" fill="currentColor">
+    <text x="34" y="64">$ python -m packer find role=drums kind=l2</text>
+    <text x="50" y="83">pack=discipline section=chorus --sort rmsDb --desc</text>
+  </g>
+  <g fill="currentColor" font-size="12" opacity="0.75">
+    <text x="40" y="112">sound</text>
+    <text x="268" y="112">section</text>
+    <text x="482" y="112" text-anchor="end">rmsDb</text>
+  </g>
+  <!-- the top match -->
+  <rect x="28" y="121" width="464" height="26" rx="6" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12">
+    <g fill="#11171d">
+      <text x="40" y="139">discipline_drums_l2_015</text>
+      <text x="268" y="139">Chorus 1</text>
+      <text x="482" y="139" text-anchor="end">-16.35</text>
+    </g>
+    <g fill="currentColor">
+      <text x="40" y="165">discipline_drums_l2_016</text>
+      <text x="268" y="165">Chorus 1</text>
+      <text x="482" y="165" text-anchor="end">-16.41</text>
+      <text x="40" y="189">discipline_drums_l2_030</text>
+      <text x="268" y="189">Chorus 2</text>
+      <text x="482" y="189" text-anchor="end">-16.41</text>
+    </g>
+  </g>
+  <path d="M34 203 H486" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+  <text x="34" y="223" fill="currentColor" font-size="12" opacity="0.8">Reads the catalog only. No audio on disk needed.</text>
+</svg>

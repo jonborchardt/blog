@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <!-- one real clip: its axes as percentiles of the whole catalog, and the words they spell -->
+  <text x="24" y="26" font-family="ui-monospace, Consolas, monospace" fill="currentColor">11_ghosts_ii_ab_gtr_l2_002</text>
+  <g fill="currentColor" font-size="12" opacity="0.75" text-anchor="middle">
+    <text x="150" y="50">0</text><text x="250" y="50">middle</text><text x="350" y="50">1</text>
+  </g>
+  <path d="M250 56 V204" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+  <g fill="currentColor" opacity="0.18">
+    <rect x="150" y="62" width="200" height="12" rx="6"/><rect x="150" y="86" width="200" height="12" rx="6"/>
+    <rect x="150" y="110" width="200" height="12" rx="6"/><rect x="150" y="134" width="200" height="12" rx="6"/>
+    <rect x="150" y="158" width="200" height="12" rx="6"/><rect x="150" y="182" width="200" height="12" rx="6"/>
+  </g>
+  <!-- brightness .16, weight .66, space .88, articulation .69, organicness .79, width .73 -->
+  <g fill="#006a90">
+    <rect x="182" y="62" width="68" height="12" rx="6"/>
+    <rect x="250" y="86" width="32" height="12" rx="6"/>
+    <rect x="250" y="110" width="76" height="12" rx="6"/>
+    <rect x="250" y="134" width="38" height="12" rx="6"/>
+    <rect x="250" y="158" width="58" height="12" rx="6"/>
+    <rect x="250" y="182" width="46" height="12" rx="6"/>
+  </g>
+  <g fill="currentColor" text-anchor="end" font-size="12">
+    <text x="140" y="73">brightness</text><text x="140" y="97">weight</text><text x="140" y="121">space</text>
+    <text x="140" y="145">articulation</text><text x="140" y="169">organicness</text><text x="140" y="193">width</text>
+  </g>
+  <g fill="currentColor" font-weight="600">
+    <text x="364" y="73">dark</text><text x="364" y="97">massive</text><text x="364" y="121">very dreamy</text>
+    <text x="364" y="145">punchy</text><text x="364" y="169">human</text><text x="364" y="193">wide</text>
+  </g>
+  <text x="24" y="232" fill="currentColor" font-size="12" opacity="0.8">moods</text>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <rect x="72" y="216" width="78" height="24" rx="12"/><rect x="160" y="216" width="84" height="24" rx="12"/>
+  </g>
+  <g fill="#11171d" text-anchor="middle" font-size="12">
+    <text x="111" y="232">ominous</text><text x="202" y="232">cinematic</text>
+  </g>
+</svg>

@@ -7,6 +7,8 @@ import { getSeriesHero, getSeriesPosts, postPath, seriesPath } from "@/lib/posts
 import { formatDate, isoDate } from "@/lib/dates";
 import { readingTime } from "@/lib/reading-time";
 import { href } from "@/lib/url";
+import ProjectIcon from "@/components/projects/ProjectIcon.astro";
+import { projectPath, projectsForSeries } from "@/lib/projects";
 
 export function getStaticPaths() {
   return SERIES_IDS.map((slug) => ({ params: { slug } }));
@@ -16,6 +18,7 @@ const id = Astro.params.slug as SeriesId;
 const info = series[id];
 const posts = await getSeriesPosts(id);
 const hero = await getSeriesHero(id);
+const related = projectsForSeries(id);
 ---
 
 <BaseLayout
@@ -40,6 +43,23 @@ const hero = await getSeriesHero(id);
     <p class="text-muted-foreground mt-2 text-sm">
       {posts.length === 1 ? "1 part" : `${posts.length} parts`}
     </p>
+    {
+      // One quiet line, not cards: the posts stay the first big thing on the page.
+      related.length > 0 && (
+        <p class="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 text-sm">
+          <span>{related.length === 1 ? "Related project:" : "Related projects:"}</span>
+          {related.map((project) => (
+            <a
+              href={href(projectPath(project.id))}
+              class="text-foreground inline-flex min-h-6 items-center gap-1.5 hover:underline"
+            >
+              <ProjectIcon project={project} />
+              {project.name}
+            </a>
+          ))}
+        </p>
+      )
+    }
     <div class="mt-10 border-t pt-8">
       {
         posts.length ? (

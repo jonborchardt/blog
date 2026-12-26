@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A waveform ruled into bars drops a slice onto shelves of loop tiles, and a search picks one out</title>
+  <defs>
+    <g id="W" fill="#006a90">
+      <rect x="6" y="-30" width="7" height="60" rx="3"/><rect x="18" y="-17" width="7" height="34" rx="3"/>
+      <rect x="30" y="-42" width="7" height="84" rx="3"/><rect x="42" y="-13" width="7" height="26" rx="3"/>
+      <rect x="54" y="-35" width="7" height="70" rx="3"/><rect x="66" y="-22" width="7" height="44" rx="3"/>
+      <rect x="78" y="-45" width="7" height="90" rx="3"/><rect x="90" y="-15" width="7" height="30" rx="3"/>
+    </g>
+    <g id="w">
+      <rect x="3" y="-15" width="5" height="30" rx="2"/><rect x="13" y="-8" width="5" height="16" rx="2"/>
+      <rect x="23" y="-19" width="5" height="38" rx="2"/><rect x="33" y="-6" width="5" height="12" rx="2"/>
+      <rect x="43" y="-13" width="5" height="26" rx="2"/><rect x="53" y="-10" width="5" height="20" rx="2"/>
+    </g>
+    <g id="l1">
+      <rect width="70" height="90" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
+      <text x="10" y="24" font-family="IBM Plex Sans" font-size="18" font-weight="700" fill="#555f69">l1</text>
+      <use href="#w" x="5" y="58" fill="#006a90"/>
+    </g>
+    <g id="l2">
+      <rect width="130" height="90" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
+      <text x="10" y="24" font-family="IBM Plex Sans" font-size="18" font-weight="700" fill="#555f69">l2</text>
+      <g fill="#006a90"><use href="#w" x="5" y="58"/><use href="#w" x="65" y="58"/></g>
+    </g>
+    <g id="l4">
+      <rect width="250" height="90" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
+      <text x="10" y="24" font-family="IBM Plex Sans" font-size="18" font-weight="700" fill="#555f69">l4</text>
+      <g fill="#006a90"><use href="#w" x="5" y="58"/><use href="#w" x="65" y="58"/><use href="#w" x="125" y="58"/><use href="#w" x="185" y="58"/></g>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the slice being cut: two bars -->
+  <rect x="600" y="36" width="200" height="128" rx="10" fill="#deeef5" stroke="#006a90" stroke-width="4"/>
+
+  <!-- the stem, ruled into bars, running off both edges -->
+  <g>
+    <use href="#W" x="0" y="100"/><use href="#W" x="100" y="100"/><use href="#W" x="200" y="100"/>
+    <use href="#W" x="300" y="100"/><use href="#W" x="400" y="100"/><use href="#W" x="500" y="100"/>
+    <use href="#W" x="600" y="100"/><use href="#W" x="700" y="100"/><use href="#W" x="800" y="100"/>
+    <use href="#W" x="900" y="100"/><use href="#W" x="1000" y="100"/><use href="#W" x="1100" y="100"/>
+    <use href="#W" x="1200" y="100"/><use href="#W" x="1300" y="100"/><use href="#W" x="1400" y="100"/>
+  </g>
+  <path d="M100 40 V160 M200 40 V160 M300 40 V160 M400 40 V160 M500 40 V160 M900 40 V160 M1000 40 V160 M1100 40 V160 M1200 40 V160 M1300 40 V160 M1400 40 V160" stroke="#555f69" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- the drop -->
+  <path d="M700 172 V214" stroke="#006a90" stroke-width="6" stroke-linecap="round"/>
+  <path d="M686 208 L700 228 L714 208 Z" fill="#006a90"/>
+
+  <!-- flank stock, fainter -->
+  <g opacity="0.35">
+    <use href="#l2" x="40" y="240"/><use href="#l1" x="190" y="240"/>
+    <use href="#l2" x="1230" y="240"/><use href="#l1" x="1380" y="240"/>
+    <use href="#l1" x="60" y="390"/><use href="#l2" x="150" y="390"/>
+    <use href="#l4" x="1240" y="390"/>
+  </g>
+
+  <!-- shelf one -->
+  <use href="#l4" x="330" y="240"/>
+  <use href="#l2" x="635" y="240"/>
+  <use href="#l1" x="820" y="240"/>
+  <use href="#l2" x="910" y="240"/>
+  <use href="#l1" x="1060" y="240"/>
+  <path d="M0 336 H1500" stroke="#11171d" stroke-width="8"/>
+
+  <!-- shelf two, with the pick -->
+  <use href="#l2" x="330" y="390"/>
+  <use href="#l1" x="480" y="390"/>
+  <g transform="translate(600 390)">
+    <rect width="130" height="90" rx="8" fill="#f0b35a" stroke="#11171d" stroke-width="4"/>
+    <text x="10" y="24" font-family="IBM Plex Sans" font-size="18" font-weight="700" fill="#11171d">l2</text>
+    <g fill="#11171d"><use href="#w" x="5" y="58"/><use href="#w" x="65" y="58"/></g>
+  </g>
+  <use href="#l4" x="780" y="390"/>
+  <use href="#l1" x="1050" y="390"/>
+  <path d="M0 486 H1500" stroke="#11171d" stroke-width="8"/>
+
+  <!-- the search that found it -->
+  <path d="M665 494 V514" stroke="#11171d" stroke-width="4" stroke-linecap="round"/>
+  <rect x="500" y="514" width="500" height="56" rx="28" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
+  <circle cx="538" cy="540" r="10" fill="none" stroke="#006a90" stroke-width="4"/>
+  <path d="M546 548 L556 558" stroke="#006a90" stroke-width="4" stroke-linecap="round"/>
+  <text x="576" y="550" font-family="IBM Plex Sans" font-size="24" fill="#11171d">role=drums  kind=l2  section=chorus</text>
+</svg>

@@ -1,6 +1,6 @@
 ---
 title: "There's More Than Two Levels of Hell: spoken jazz noir"
-description: "Spoken-word jazz noir in D minor at 60 BPM: a calm voice reads fifteen levels of hell like an official directory while the band thins out."
+description: "Spoken-word jazz noir: a calm voice reads fifteen levels of hell like an official directory while the band thins out."
 publishedAt: 2026-11-12
 series: music
 seriesOrder: 14
@@ -9,19 +9,29 @@ authority: "E:\\github2\\strudle"
 hero:
   src: ./hero.png
   alt: A small blue sphere glowing on black, with seven white stars around it joined by thin lines into crossing shapes
+heroVideo:
+  youtube: "hxNdqusOZLo"
+  title: "There's More Than Two Levels of Hell: spoken jazz noir, full video"
 draft: true
 ---
 
-import Video from "@/components/blog/Video.astro";
+import Callout from "@/components/blog/Callout.astro";
 
-<Video youtube="hxNdqusOZLo" title="There's More Than Two Levels of Hell: spoken jazz noir, full video" />
+There's More Than Two Levels of Hell is spoken-word jazz noir, where a calm woman reads fifteen levels like an official directory over piano, upright bass and a barely-there jazz kit.
 
-There's More Than Two Levels of Hell is spoken-word jazz noir: six minutes and forty-eight seconds in D minor at 60 BPM, where a calm woman reads fifteen levels like an official directory over piano, upright bass and a barely-there jazz kit.
+The words get worse and the music stays pleasant but thins as the list descends: both piano hands and full kit for six levels, single keys over one bass note a bar by level ten, two piano notes in seven bars at level fifteen. She doesn't notice. Every line is hand-placed, so no two pauses match.
 
-The words get worse and the music stays pleasant but thins as the list descends: both piano hands and full kit for six levels, single keys over one bass note a bar by ten, two piano notes in seven bars at fifteen. She doesn't notice. Every line is hand-placed, so no two pauses match.
+This is the first song where I used text to speech. Nobody recorded her: each line is typed, synthesized by a computer voice and placed in the song like any other part. I wanted the list to be depressing and the voice not to care.
 
-The video plays in the orrery and sediment [worlds](/a-world-is-one-file/).
+The video is drawn from the song's notes by two [worlds](/the-music-video-is-computed-from-the-song/): orrery, where every line is a body in orbit, and sediment, rock strata rising a layer per section.
 
-The words were written for this song. The voice is synthetic speech from Azure AI Speech, one clip per line, and nobody's recorded voice is in it. The drum kit is GBS Jazz, from Figure Drum Kits by tripjazz on Freesound, released CC0. The piano is the public Strudel piano pack and the bass a General MIDI soundfont.
+<Callout variant="tip" title="If you liked this song, try:">
 
-The song is one text file, [songs/levels-of-hell.strudel](https://github.com/jonborchardt/strudel-bench/blob/main/songs/levels-of-hell.strudel), and you can [play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#levels-of-hell.strudel). How a spoken line becomes a part is in [Text to speech as an instrument](/text-to-speech-as-an-instrument/).
+- [Someone Is at Your Door](/song-someone-is-at-your-door/), whispered jazz-funk about things slightly out of place
+- [The Next Thing](/song-the-next-thing/), brass band funk under four parents' instructions
+
+</Callout>
+
+## The song is code
+
+The song is one text file of code: you can [play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#levels-of-hell.strudel), or [read the source on GitHub](https://github.com/jonborchardt/strudel-bench/blob/main/songs/levels-of-hell.strudel). How a spoken line becomes a part is in [Text to speech as an instrument](/text-to-speech-as-an-instrument/).

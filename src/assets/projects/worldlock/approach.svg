@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="wla-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- three looks at the same tower on one drive: far, nearer, nearly there -->
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="2">
+    <rect x="24" y="20" width="124" height="176" rx="12"/>
+    <rect x="198" y="20" width="124" height="176" rx="12"/>
+    <rect x="372" y="20" width="124" height="176" rx="12"/>
+  </g>
+  <!-- the ground in each view -->
+  <g fill="#deeef5">
+    <path d="M26 150 H146 V184 a10 10 0 0 1 -10 10 H36 a10 10 0 0 1 -10 -10 Z"/>
+    <path d="M200 150 H320 V184 a10 10 0 0 1 -10 10 H210 a10 10 0 0 1 -10 -10 Z"/>
+    <path d="M374 150 H494 V184 a10 10 0 0 1 -10 10 H384 a10 10 0 0 1 -10 -10 Z"/>
+  </g>
+  <g stroke="#555f69" stroke-width="1.500" stroke-dasharray="4 4">
+    <path d="M26 150 H146 M200 150 H320 M374 150 H494"/>
+  </g>
+  <!-- the road -->
+  <g fill="none" stroke="#555f69" stroke-width="1.500" opacity="0.7">
+    <path d="M74 194 L85 150 M98 194 L87 150"/>
+    <path d="M244 194 L258 150 M276 194 L262 150"/>
+    <path d="M410 194 L430 150 M458 194 L438 150"/>
+  </g>
+  <!-- the tower, growing -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <rect x="84" y="132" width="4" height="18"/>
+    <rect x="254" y="92" width="12" height="58"/>
+    <rect x="422" y="42" width="24" height="108"/>
+  </g>
+  <g text-anchor="middle" font-size="12" font-weight="600" fill="#11171d">
+    <text x="86" y="122">Home 300 km</text>
+    <text x="260" y="82">Home 40 km</text>
+    <text x="434" y="36">Home 5 km</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" opacity="0.6">
+    <path d="M156 108 H188" marker-end="url(#wla-fg)"/>
+    <path d="M330 108 H362" marker-end="url(#wla-fg)"/>
+  </g>
+  <text x="260" y="230" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">One tower on one drive: it grows as the distance on its label drops.</text>
+</svg>

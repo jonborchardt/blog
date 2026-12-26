@@ -10,7 +10,8 @@
  * directory so they go through the asset pipeline and get a hashed, cacheable URL.
  *
  * Props:
- * - `clips` — `{ src, label }[]`; `src` is an imported audio URL, `label` names what is heard.
+ * - `clips` — `{ src, label, loop? }[]`; `src` is an imported audio URL, `label` names what is heard,
+ *   `loop` repeats the clip until it is stopped (for a clip cut to a whole number of bars).
  * - `label?` — accessible name for the group (default "Audio examples"). Give one when a page has
  *   several SoundBites, so they are told apart in a list of landmarks.
  * - `note?` — one short line under the buttons (clip length, what to listen for).
@@ -35,6 +36,7 @@
 export interface Clip {
   src: string;
   label: string;
+  loop?: boolean;
 }
 interface Props {
   clips: Clip[];
@@ -53,6 +55,7 @@ const { clips, label = "Audio examples", note } = Astro.props;
           class="sb-btn border-border text-primary hover:bg-accent inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm"
           data-src={clip.src}
           data-label={clip.label}
+          data-loop={clip.loop ? "" : undefined}
           aria-pressed="false"
           aria-label={`Play ${clip.label}`}
         >
@@ -69,7 +72,7 @@ const { clips, label = "Audio examples", note } = Astro.props;
 
 <script>
   // One clip at a time across the page: starting another stops the one playing.
-  let current: { audio: HTMLAudioElement; btn: HTMLButtonElement } | null = null;
+  let current: { btn: HTMLButtonElement; halt: () => void } | null = null;
 
   const PLAY = "▶"; // triangle
   const STOP = "■"; // square
@@ -84,10 +87,46 @@ const { clips, label = "Audio examples", note } = Astro.props;
 
   function stop() {
     if (!current) return;
-    current.audio.pause();
-    current.audio.currentTime = 0;
+    current.halt();
     show(current.btn, false);
     current = null;
+  }
+
+  // autoplay policy does not apply (every start is a click), so a failure is the file
+  function fail(btn: HTMLButtonElement) {
+    stop();
+    btn.title = "this clip could not be played";
+  }
+
+  // A looping clip is decoded and played through Web Audio, which repeats it sample for sample;
+  // an <audio> element leaves an audible gap at the seam.
+  let ctx: AudioContext | undefined;
+  const decoded = new Map<string, Promise<AudioBuffer>>();
+
+  async function playLoop(btn: HTMLButtonElement, src: string) {
+    const audioCtx = (ctx ??= new AudioContext());
+    void audioCtx.resume();
+    const mine = { btn, halt: () => {} };
+    current = mine;
+    show(btn, true);
+    try {
+      if (!decoded.has(src))
+        decoded.set(
+          src,
+          fetch(src)
+            .then((r) => r.arrayBuffer())
+            .then((bytes) => audioCtx.decodeAudioData(bytes)),
+        );
+      const buffer = await decoded.get(src)!;
+      if (current !== mine) return; // stopped or replaced while it loaded
+      const node = new AudioBufferSourceNode(audioCtx, { buffer, loop: true });
+      node.connect(audioCtx.destination);
+      node.start();
+      mine.halt = () => node.stop();
+    } catch {
+      decoded.delete(src);
+      if (current === mine) fail(btn);
+    }
   }
 
   for (const group of document.querySelectorAll<HTMLElement>(".soundbite")) {
@@ -100,14 +139,21 @@ const { clips, label = "Audio examples", note } = Astro.props;
         const wasMine = current?.btn === btn;
         stop();
         if (wasMine) return; // pressing the playing button stops it
-        audio.src = btn.dataset.src ?? "";
-        current = { audio, btn };
+        const src = btn.dataset.src ?? "";
+        if (btn.dataset.loop !== undefined) {
+          void playLoop(btn, src);
+          return;
+        }
+        audio.src = src;
+        current = {
+          btn,
+          halt: () => {
+            audio.pause();
+            audio.currentTime = 0;
+          },
+        };
         show(btn, true);
-        audio.play().catch(() => {
-          // autoplay policy does not apply (this is a click), so a failure here is the file
-          stop();
-          btn.title = "this clip could not be played";
-        });
+        audio.play().catch(() => fail(btn));
       });
     }
   }

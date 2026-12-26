@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>An agent asks "next?" through a gap in a wall; on the other side a row of states answers, with one move allowed and another crossed out</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- flanks: more questions on the left, the line of states running on to the right (non-essential) -->
+  <g fill="none" stroke="#d9dfe3" stroke-width="5">
+    <rect x="60" y="130" width="150" height="80" rx="18"/>
+    <rect x="120" y="400" width="150" height="80" rx="18"/>
+    <path d="M1100 315 H1500"/>
+  </g>
+  <g fill="#d9dfe3">
+    <circle cx="1250" cy="315" r="16"/>
+    <circle cx="1390" cy="315" r="16"/>
+  </g>
+
+  <!-- the agent, asking -->
+  <line x1="425" y1="258" x2="425" y2="226" stroke="#11171d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="425" cy="218" r="10" fill="#006a90"/>
+  <rect x="350" y="256" width="150" height="124" rx="28" fill="#deeef5" stroke="#11171d" stroke-width="6"/>
+  <circle cx="400" cy="306" r="10" fill="#11171d"/>
+  <circle cx="450" cy="306" r="10" fill="#11171d"/>
+  <line x1="402" y1="346" x2="448" y2="346" stroke="#11171d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M500 150 H632 A18 18 0 0 1 650 168 V214 A18 18 0 0 1 632 232 H548 L516 262 L522 232 H500 A18 18 0 0 1 482 214 V168 A18 18 0 0 1 500 150 Z" fill="#fafcfe" stroke="#11171d" stroke-width="5" stroke-linejoin="round"/>
+  <text x="566" y="204" text-anchor="middle" font-family="IBM Plex Sans" font-size="36" font-weight="600" fill="#11171d">next?</text>
+  <text x="425" y="432" text-anchor="middle" font-family="IBM Plex Sans" font-size="30" fill="#555f69">agent</text>
+
+  <!-- the wall, with one crossing -->
+  <g stroke="#11171d" stroke-width="12" stroke-linecap="round">
+    <line x1="700" y1="90" x2="700" y2="262"/>
+    <line x1="700" y1="368" x2="700" y2="510"/>
+  </g>
+  <path d="M528 315 H748" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 20"/>
+
+  <!-- the state machine, deciding -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M830 315 H1028" stroke="#006a90" stroke-width="10"/>
+    <path d="M930 285 C930 220 970 190 1026 186" stroke="#555f69" stroke-width="8"/>
+  </g>
+  <path d="M1016 296 L1046 315 L1016 334 Z" fill="#006a90"/>
+  <circle cx="800" cy="315" r="30" fill="#006a90"/>
+  <circle cx="930" cy="315" r="34" fill="#f0b35a" stroke="#11171d" stroke-width="6"/>
+  <circle cx="1070" cy="315" r="30" fill="#deeef5" stroke="#006a90" stroke-width="6"/>
+  <circle cx="1070" cy="184" r="30" fill="#fafcfe" stroke="#555f69" stroke-width="6"/>
+  <path d="M1054 318 L1066 330 L1088 302" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1056 170 L1084 198 M1084 170 L1056 198" fill="none" stroke="#11171d" stroke-width="8" stroke-linecap="round"/>
+  <text x="935" y="432" text-anchor="middle" font-family="IBM Plex Sans" font-size="30" fill="#555f69">state machine</text>
+</svg>

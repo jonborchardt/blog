@@ -1,6 +1,6 @@
 ---
 title: "strata: a refrain buried and recovered"
-description: "Fifteen minutes of dark ambient in D minor: one refrain lost and rebuilt over three movements, in a solar system with rock strata rising over it."
+description: "Dark ambient: one refrain lost and rebuilt over three movements, in a solar system with rock strata rising over it."
 publishedAt: 2026-09-22
 series: music
 seriesOrder: 4
@@ -9,19 +9,27 @@ authority: "E:\\github2\\strudle"
 hero:
   src: ./hero.png
   alt: A blue central mass on black with four glowing bodies on thin elliptical orbits and stars joined by lines
+heroVideo:
+  youtube: "R6JjapnyOMU"
+  title: "strata: a refrain buried and recovered, full video"
 draft: true
 ---
 
-import Video from "@/components/blog/Video.astro";
+import Callout from "@/components/blog/Callout.astro";
 
-<Video youtube="R6JjapnyOMU" title="strata: a refrain buried and recovered, full video" />
+strata is dark ambient ritual music: three movements for kalimba, timpani, frame drums, bowed strings and drone.
 
-strata is dark ambient ritual music: fifteen and a half minutes in D minor at 76 BPM, in three movements, for kalimba, timpani, frame drums, bowed strings and drone.
+Its one refrain exists in four written states, from a three-note skeleton (root, sixth, octave) up to the full line, and the piece loses it and builds it back. The tune itself never changes. The scale around it does, so the same notes sound grave, then darker, then warm. The repeating bass figure uses only the root, fourth and fifth, the notes all three scales share.
 
-One refrain is buried and recovered. It exists in four written states, from three notes (root, sixth, octave) up to the full line, and the piece loses it and builds it back. The line never changes on the page. The mode changes under it instead, D aeolian, then phrygian, then dorian, so the same notes read grave, then darker, then warm. The bass ostinato uses only the root, fourth and fifth, the degrees all three modes share. The climax crackled in the browser at first. Each timpani sample rang for 11 seconds, about thirty hidden voices stacked up, and the audio thread ran at 110%. Cutting each hit to its written length fixed it.
+The video layers two new worlds, the programs that turn the song's notes into a picture. The base is [orrery](/the-music-video-is-computed-from-the-song/#the-worlds-by-name), a celestial system where the bass is the gravity: a low note makes the central mass heavier, so the orbits tighten and speed up. Each melodic part is a body in orbit, as far out as its pitch is high. Every note also places a star, so a chord draws a polygon, and a snare is a meteor. [sediment](/the-music-video-is-computed-from-the-song/#the-worlds-by-name) fades in over it and out again every eight bars: the song as rock strata rising through the frame, one layer per section, each as thick as that section's share of the song.
 
-The video plays in two worlds at once, both new. The base is [orrery](/a-world-is-one-file/#the-worlds-by-name), a celestial system where the bass is the gravity: a low note makes the central mass heavier, so the orbits tighten and speed up. Each melodic part is a body in orbit, as far out as its pitch is high. Every note also places a star, so a chord draws a polygon, and a snare is a meteor. Breathing in over it every eight bars is [sediment](/a-world-is-one-file/#the-worlds-by-name): the song as rock strata rising through the frame, one layer per section, each as thick as that section's share of the song.
+<Callout variant="tip" title="If you liked this song, try:">
 
-The rooms are impulse responses of the Genesis 6 Studio live room by Daniel Johnston and Jack Lyons Concert Hall by Alexander Duffell, from OpenAIR at the University of York ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- [ascent](/song-ascent/), three notes carried from a stone cave to orbit
+- [arrival](/song-arrival/), an orchestral first-contact film cue
 
-The song is one text file, [songs/strata.strudel](https://github.com/jonborchardt/strudel-bench/blob/main/songs/strata.strudel), and you can [play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#strata.strudel). Its 24 sections are plain named blocks, the kind [A language on top of Strudel](/a-language-on-top-of-strudel/) describes.
+</Callout>
+
+## The song is code
+
+The whole song is a single text file of code. [Play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#strata.strudel), or [read the source on GitHub](https://github.com/jonborchardt/strudel-bench/blob/main/songs/strata.strudel). Each of its 24 sections is a named block of code, the kind [A language on top of Strudel](/a-language-on-top-of-strudel/) describes.

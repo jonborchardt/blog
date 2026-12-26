@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="system-ui, sans-serif" font-size="13">
   <!-- time runs down: y(t) = 48 + (minutes after 15:05) * 12 -->
-  <text x="8" y="20" fill="currentColor" fill-opacity="0.85">UTC, 2026-12-05</text>
+  <text x="8" y="20" fill="currentColor" fill-opacity="0.85">Times in UTC</text>
 
   <!-- axis -->
   <line x1="46" y1="60" x2="46" y2="620" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>

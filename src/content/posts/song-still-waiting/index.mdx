@@ -1,6 +1,6 @@
 ---
 title: "still waiting: a recital that won't resolve"
-description: "A tired recital for piano and cello in 3/4 that holds off its cadence until bar 46, played inside a cuckoo clock built as a lighthouse."
+description: "A tired recital for piano and cello that holds off its home chord until near the end, played inside a cuckoo clock built as a lighthouse."
 publishedAt: 2026-12-09
 series: music
 seriesOrder: 17
@@ -9,19 +9,28 @@ authority: "E:\\github2\\strudle"
 hero:
   src: ./hero.png
   alt: A carved wooden cuckoo clock built as a striped lighthouse with a clock face, a cottage on its left, market stalls on its right and a row of brass bells below
+heroVideo:
+  youtube: "o5OH9DyERIY"
+  title: "still waiting: a recital that won't resolve, full video"
 draft: true
 ---
 
-import Video from "@/components/blog/Video.astro";
+import Callout from "@/components/blog/Callout.astro";
 
-<Video youtube="o5OH9DyERIY" title="still waiting: a recital that won't resolve, full video" />
+still waiting is a small chamber piece for piano, cello, two hummed voices, a sea made of noise and a bell buoy.
 
-still waiting is a small chamber piece: two minutes and forty-two seconds in A minor, in 3/4 at 60 BPM, for piano, cello, two hummed voices, a sea made of noise and a bell buoy.
+Its four-bar phrase lands on E and waits: the home chord, A minor, doesn't arrive until near the end, and every waiting bar is written 120 to 300 milliseconds late. The players hum the tune. Their voices were breaths at first, and are now oohs and a closed hum.
 
-The song file calls it "a small recital for piano and cello, played carefully by two people thoroughly tired of the piece." Its four-bar phrase lands on E and waits: A minor doesn't arrive until bar 46 of 54, and every waiting bar is written 120 to 300 milliseconds late. The players hum the tune. They breathed at first, until I asked to "remove the breaths, use the oohs and the closed hum instead."
+The video is drawn from the song by [kookoo](/the-music-video-is-computed-from-the-song/#the-worlds-by-name), a world built for it: the inside of a carved cuckoo clock made as a lighthouse station, where every part works one mechanism. The piano strikes the bells. The cello opens the keeper's door, and he stays out with his lantern as long as the note sounds. The closed hum sends a boy along the track on his cart, the ooh stands the fishwife up behind her stall, the sea steams the boat along, and the bell buoy calls the gull out. The lamp turns once every four bars, and the clock face runs through the hour before six over the whole song.
 
-The video plays in [kookoo](/a-world-is-one-file/#the-worlds-by-name), a world built for this song: a carved cuckoo clock made as a lighthouse station, where every part works one mechanism. The piano strikes the bells. The cello opens the keeper's door, and he stays out with his lantern as long as the note sounds. The hum sends a boy along the track on his cart, the open voice stands the fishwife up behind her stall, the sea steams the boat along, and the bell buoy calls the gull out. The lamp turns once every four bars, and the dial runs the hour before six over the whole song.
+<Callout variant="tip" title="If you liked this song, try:">
 
-The bell is a tubular bell from VCSL, released CC0. The church is an impulse response of St Andrew's Church by Damian T. Murphy, from OpenAIR at the University of York ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- [arrival](/song-arrival/), an orchestral first-contact film cue
+- [held](/song-held/), slow chamber music with a low end you can feel
+- [Lights In The Sky (Orchestral)](/song-lights-in-the-sky-orchestral/), an orchestral score under a Nine Inch Nails vocal
 
-The song is one text file, [songs/still-waiting.strudel](https://github.com/jonborchardt/strudel-bench/blob/main/songs/still-waiting.strudel), and you can [play and edit it in your browser](https://jonborchardt.github.io/strudel-bench/#still-waiting.strudel). Its eight sections are plain named blocks, the kind [A language on top of Strudel](/a-language-on-top-of-strudel/) describes.
+</Callout>
+
+## The song is code
+
+All of it is code in one text file, which you can [play and edit in your browser](https://jonborchardt.github.io/strudel-bench/#still-waiting.strudel) or [read on GitHub](https://github.com/jonborchardt/strudel-bench/blob/main/songs/still-waiting.strudel). Its eight sections are named blocks of code, which [A language on top of Strudel](/a-language-on-top-of-strudel/) explains.

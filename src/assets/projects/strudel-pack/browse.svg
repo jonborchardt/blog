@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="236" viewBox="0 0 520 236" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <g id="spb-play">
+      <circle r="10" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+      <path d="M-3 -5 L5 0 L-3 5 Z" fill="#006a90"/>
+    </g>
+  </defs>
+  <!-- the catalog page: a browser window with a filterable table and a player per row -->
+  <rect x="16" y="12" width="488" height="212" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M16 40 H504" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <circle cx="34" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="48" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="62" cy="26" r="4" fill="currentColor" opacity="0.4"/>
+  <g fill="currentColor" font-size="12" opacity="0.75">
+    <text x="62" y="62">sound</text><text x="262" y="62">feel</text><text x="424" y="62">brightness</text>
+  </g>
+  <!-- filter boxes under the headers -->
+  <g fill="none" stroke="currentColor" stroke-width="1.500" opacity="0.6">
+    <rect x="60" y="70" width="180" height="22" rx="5"/><rect x="260" y="70" width="144" height="22" rx="5"/>
+  </g>
+  <rect x="422" y="70" width="66" height="22" rx="5" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="430" y="85" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#11171d">&lt;.3</text>
+  <g font-size="12" fill="currentColor" opacity="0.7">
+    <text x="68" y="85">ab_gtr</text>
+  </g>
+  <path d="M28 102 H492 M28 138 H492 M28 174 H492" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+  <use href="#spb-play" x="40" y="120"/><use href="#spb-play" x="40" y="156"/><use href="#spb-play" x="40" y="192"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="currentColor">
+    <text x="62" y="124">11_ghosts_ii_ab_gtr_l2_001</text>
+    <text x="62" y="160">11_ghosts_ii_ab_gtr_l2_002</text>
+    <text x="62" y="196">11_ghosts_ii_ab_gtr_l2_003</text>
+  </g>
+  <g font-size="12" fill="currentColor">
+    <text x="262" y="124">busy, dark, massive</text>
+    <text x="262" y="160">dark, massive, punchy</text>
+    <text x="262" y="196">busy, dark, smooth</text>
+  </g>
+  <!-- brightness cells: all in the darkest third -->
+  <g fill="currentColor" opacity="0.18">
+    <rect x="424" y="114" width="64" height="10" rx="5"/><rect x="424" y="150" width="64" height="10" rx="5"/><rect x="424" y="186" width="64" height="10" rx="5"/>
+  </g>
+  <g fill="#006a90">
+    <rect x="424" y="114" width="12" height="10" rx="5"/><rect x="424" y="150" width="10" height="10" rx="5"/><rect x="424" y="186" width="16" height="10" rx="5"/>
+  </g>
+</svg>

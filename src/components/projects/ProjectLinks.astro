@@ -1,0 +1,49 @@
+---
+/** A project's outbound links: GitHub, YouTube when set, and its series once that has a post. */
+import { seriesPath } from "@/lib/posts";
+import { projectSeries, type Project } from "@/lib/projects";
+import { href } from "@/lib/url";
+
+interface Props {
+  project: Project;
+  class?: string;
+}
+const { project, class: className } = Astro.props;
+const seriesId = await projectSeries(project);
+const madeWithId = await projectSeries(project, "madeWith");
+---
+
+<ul class:list={["flex flex-wrap gap-3", className]}>
+  <li>
+    <a href={project.github} target="_blank" rel="noopener" class="btn-primary"
+      >{project.name} on GitHub</a
+    >
+  </li>
+  {
+    project.youtube && (
+      <li>
+        <a href={project.youtube} target="_blank" rel="noopener" class="btn-outline">
+          Watch on YouTube
+        </a>
+      </li>
+    )
+  }
+  {
+    seriesId && (
+      <li>
+        <a href={href(seriesPath(seriesId))} class="btn-outline">
+          {madeWithId ? "Read how it works" : "Read the series"}
+        </a>
+      </li>
+    )
+  }
+  {
+    madeWithId && (
+      <li>
+        <a href={href(seriesPath(madeWithId))} class="btn-outline">
+          Listen to the music
+        </a>
+      </li>
+    )
+  }
+</ul>
