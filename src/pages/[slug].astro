@@ -149,20 +149,30 @@ const image = ogImage ? new URL(ogImage.src, Astro.site).toString() : `/og/${pos
               </span>
             </a>
             <dialog class="video-dialog" aria-label={heroVideo.title}>
-              <button type="button" class="video-dialog-close" aria-label="Close video">
-                <svg
-                  aria-hidden="true"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
+              <div class="video-dialog-bar">
+                {/* The way through when the embed is blocked (an extension, a network filter). */}
+                <a
+                  href={`https://www.youtube.com/watch?v=${heroVideo.youtube}`}
+                  target="_blank"
+                  rel="noopener"
                 >
-                  <path d="M5 5l10 10M15 5L5 15" />
-                </svg>
-              </button>
+                  Watch on YouTube
+                </a>
+                <button type="button" class="video-dialog-close" aria-label="Close video" autofocus>
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M5 5l10 10M15 5L5 15" />
+                  </svg>
+                </button>
+              </div>
               <div class="video-dialog-frame" />
             </dialog>
           </>

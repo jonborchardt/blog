@@ -2,7 +2,7 @@ import type { ImageMetadata } from "astro";
 import { z } from "astro/zod";
 import { projects, type ProjectId } from "@/config/projects";
 import { SERIES_IDS, type SeriesId } from "@/config/series";
-import { getSeriesPosts } from "@/lib/posts";
+import { asset, getSeriesPosts } from "@/lib/posts";
 import { SLUG_PATTERN } from "@/lib/reserved-slugs";
 
 // alt ≤ 100: the dist check's limit for every <img>, caught here before a two-minute build.
@@ -37,12 +37,6 @@ export type Project = z.infer<typeof projectSchema>;
 export type ProjectRegistry = readonly Project[];
 
 export const projectPath = (id: string): string => `/projects/${id}/`;
-
-const assetImages = import.meta.glob<ImageMetadata>("/src/assets/projects/**/*.{png,svg}", {
-  eager: true,
-  import: "default",
-});
-const asset = (path: string): ImageMetadata | undefined => assetImages[`/src/assets/${path}`];
 
 /**
  * Registry checks, run by every page that shows a project so an invalid registry fails the build.

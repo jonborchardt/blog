@@ -37,10 +37,11 @@ const png = async (name, svg, width) => {
 };
 const sheet = (w, h, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+const portrait = (name, p) => png(name, sheet(400, 480, bust(p)), 640);
 
 // Seed and Draw rows: the README's own example person.
 const dwarf = L.person({ cast: "dwarves", seed: 7 });
-await png("dwarf.png", sheet(400, 480, bust(dwarf)), 640);
+await portrait("dwarf.png", dwarf);
 
 // Dress row: one identity, three stylings.
 const sitter = L.archetype({ cast: "editorial", seed: 5, name: "braided" });
@@ -49,21 +50,15 @@ const looks = {
   "dress-suit.png": { expression: "grin", costume: "severeBlackSuit" },
   "dress-hat.png": { expression: "deadpan", costume: "oversizedGraphicHoodie", hat: "bucketHat" },
 };
-for (const [name, styling] of Object.entries(looks))
-  await png(name, sheet(400, 480, bust(L.dress(sitter, styling))), 640);
+for (const [name, styling] of Object.entries(looks)) await portrait(name, L.dress(sitter, styling));
 
 // Shape row: one person, one parameter swept (the README's own --sweep example).
 const shaped = L.person({ cast: "humans", seed: 3 });
 for (const density of [0.2, 0.5, 0.9])
-  await png(
-    `shape-${density * 10}.png`,
-    sheet(
-      400,
-      480,
-      bust({ ...shaped, facialHair: { style: "fullBeard", density, mustache: true } }),
-    ),
-    640,
-  );
+  await portrait(`shape-${density * 10}.png`, {
+    ...shaped,
+    facialHair: { style: "fullBeard", density, mustache: true },
+  });
 
 // Pose row: one identity in three stances, mapped as the README maps them.
 for (const name of ["directFrontal", "swaggerLean", "handsUp"]) {
@@ -75,20 +70,16 @@ for (const name of ["directFrontal", "swaggerLean", "handsUp"]) {
     headX: st.headX,
     headY: st.headY,
   };
-  await png(
-    `stance-${name}.png`,
-    sheet(400, 480, bust(L.dress(sitter, { pose, props: st.props }))),
-    640,
-  );
+  await portrait(`stance-${name}.png`, L.dress(sitter, { pose, props: st.props }));
 }
 
 // Machine row: one robot, three expressions.
 const robot = L.archetype({ cast: "robots", seed: 4 });
 for (const expression of ["deadpan", "grin", "squint"])
-  await png(`robot-${expression}.png`, sheet(400, 480, bust(L.dress(robot, { expression }))), 640);
+  await portrait(`robot-${expression}.png`, L.dress(robot, { expression }));
 
 // Light row: the same sitter under the noir look.
-await png("light-noir.png", sheet(400, 480, bust(L.dress(sitter, { lighting: "noir" }))), 640);
+await portrait("light-noir.png", L.dress(sitter, { lighting: "noir" }));
 
 // Cast row: four races at one scale on one floor. renderFigure's view is -90 -200 580 1284 with the
 // feet on its bottom edge; the top 60 units are empty even above a dragonborn's horns.
@@ -119,6 +110,7 @@ await png(
 await browser.close();
 
 // Hero: sliders and a seed feed a framed portrait, with more people around it.
+// Its hex values mirror src/styles/theme.ts: change them there first.
 const tile = ([cast, seed], x, y) =>
   `<svg x="${x}" y="${y}" width="130" height="156"><clipPath id="t${x}-${y}"><rect width="130" height="156" rx="8"/></clipPath><g clip-path="url(#t${x}-${y})">${bust(L.person({ cast, seed }), 0, 0, 130)}</g></svg>`;
 const slider = (label, y, to) =>

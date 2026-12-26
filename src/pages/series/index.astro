@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SeriesCard from "@/components/SeriesCard.astro";
-import { SERIES_IDS } from "@/config/series";
+import { getSeriesIds } from "@/lib/posts";
+
+const ids = await getSeriesIds();
 ---
 
 <BaseLayout
@@ -19,7 +21,7 @@ import { SERIES_IDS } from "@/config/series";
       and read in order; new parts pick up where the last left off.
     </p>
     <ul class="mt-10 divide-y border-t pt-8">
-      {SERIES_IDS.map((id) => <SeriesCard id={id} />)}
+      {ids.map((id) => <SeriesCard id={id} />)}
     </ul>
   </div>
 </BaseLayout>

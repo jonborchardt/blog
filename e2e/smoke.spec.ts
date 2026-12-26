@@ -117,3 +117,9 @@ test("theme toggle cycles and persists", async ({ page }) => {
   await expect(html).toHaveAttribute("data-theme", "system");
   await expect(html).not.toHaveClass(/dark/);
 });
+
+test("the series list shows no series without a published post", async ({ page }) => {
+  await page.goto("series/");
+  await expect(page.getByText(/\d+ parts?$/).first()).toBeVisible();
+  await expect(page.getByText(/^0 parts$/)).toHaveCount(0);
+});

@@ -6,8 +6,9 @@ import { linkLabels } from "@/lib/link-labels";
 ---
 
 <footer class="border-t print:hidden">
+  {/* pb-20: room on narrow screens so BackToTop does not cover the last line. */}
   <div
-    class="text-muted-foreground max-w-page mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-8 text-sm sm:px-6"
+    class="text-muted-foreground max-w-page mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pt-8 pb-20 text-sm sm:px-6 md:pb-8"
   >
     <p>
       <span class="text-foreground font-medium">{author.name}</span>
@@ -18,7 +19,7 @@ import { linkLabels } from "@/lib/link-labels";
       {
         Object.entries(author.links).map(([key, url]) => (
           <li>
-            <a href={url} rel="me" class="hover:text-foreground">
+            <a href={url} rel="me noopener" target="_blank" class="hover:text-foreground">
               {linkLabels[key] ?? key}
             </a>
           </li>

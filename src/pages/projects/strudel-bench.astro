@@ -138,9 +138,9 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
       <a href={hear} target="_blank" rel="noopener" class="btn-primary">Hear this in Strudel</a>
     </p>
     <Fragment slot="graphic">
-      <div class="space-y-3 font-mono text-sm">
-        <pre class="bg-accent rounded-lg border p-3 break-all whitespace-pre-wrap">{source}</pre>
-        <pre class="bg-muted rounded-lg p-3 break-all whitespace-pre-wrap">{expanded}</pre>
+      <div class="space-y-3">
+        <pre class="code-card bg-accent border whitespace-pre-wrap">{source}</pre>
+        <pre class="code-card whitespace-pre-wrap">{expanded}</pre>
       </div>
     </Fragment>
   </FeatureRow>

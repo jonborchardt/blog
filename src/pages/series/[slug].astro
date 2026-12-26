@@ -1,17 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import DraftBadge from "@/components/DraftBadge.astro";
-import { series, SERIES_IDS, type SeriesId } from "@/config/series";
+import { series, type SeriesId } from "@/config/series";
 import { Image } from "astro:assets";
-import { getSeriesHero, getSeriesPosts, postPath, seriesPath } from "@/lib/posts";
+import { getSeriesHero, getSeriesIds, getSeriesPosts, postPath, seriesPath } from "@/lib/posts";
 import { formatDate, isoDate } from "@/lib/dates";
 import { readingTime } from "@/lib/reading-time";
 import { href } from "@/lib/url";
 import ProjectIcon from "@/components/projects/ProjectIcon.astro";
 import { projectPath, projectsForSeries } from "@/lib/projects";
 
-export function getStaticPaths() {
-  return SERIES_IDS.map((slug) => ({ params: { slug } }));
+export async function getStaticPaths() {
+  return (await getSeriesIds()).map((slug) => ({ params: { slug } }));
 }
 
 const id = Astro.params.slug as SeriesId;

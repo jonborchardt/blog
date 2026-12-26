@@ -79,6 +79,7 @@ const { clips, label = "Audio examples", note } = Astro.props;
 
   function show(btn: HTMLButtonElement, playing: boolean) {
     const name = btn.dataset.label ?? "";
+    if (playing) btn.removeAttribute("title"); // an earlier failure no longer holds
     btn.setAttribute("aria-pressed", String(playing));
     btn.setAttribute("aria-label", `${playing ? "Stop" : "Play"} ${name}`);
     const icon = btn.querySelector(".sb-icon");
@@ -145,15 +146,19 @@ const { clips, label = "Audio examples", note } = Astro.props;
           return;
         }
         audio.src = src;
-        current = {
+        const mine = {
           btn,
           halt: () => {
             audio.pause();
             audio.currentTime = 0;
           },
         };
+        current = mine;
         show(btn, true);
-        audio.play().catch(() => fail(btn));
+        // A clip replaced before it started rejects too: only the current one has failed.
+        audio.play().catch(() => {
+          if (current === mine) fail(btn);
+        });
       });
     }
   }

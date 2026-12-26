@@ -1,6 +1,7 @@
 ---
 import FeatureRow from "@/components/projects/FeatureRow.astro";
 import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Shots from "@/components/projects/Shots.astro";
 import { Image } from "astro:assets";
 import { href } from "@/lib/url";
 import dressHat from "@/assets/projects/limner/dress-hat.png";
@@ -67,9 +68,6 @@ const ops = [
   "{ k: 'unclip' }",
   "... a few hundred more",
 ];
-const shot = "h-auto w-full rounded-lg";
-const code = "code-card";
-const label = "mt-2 text-center text-sm font-semibold";
 ---
 
 <ProjectPage
@@ -94,17 +92,11 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <p class={code}>{call}</p>
-      <div class="mt-3 grid grid-cols-2 gap-3">
-        {
-          ["First run", "Every run after"].map((run) => (
-            <div>
-              <Image src={dwarf} width={400} alt="" class={shot} />
-              <p class={label}>{run}</p>
-            </div>
-          ))
-        }
-      </div>
+      <p class="code-card">{call}</p>
+      <Shots
+        items={["First run", "Every run after"].map((label) => ({ src: dwarf, label }))}
+        class="mt-3"
+      />
     </Fragment>
   </FeatureRow>
 
@@ -123,16 +115,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <div class="grid grid-cols-3 gap-3">
-        {
-          looks.map((look) => (
-            <div>
-              <Image src={look.src} width={400} alt="" class={shot} />
-              <p class={label}>{look.label}</p>
-            </div>
-          ))
-        }
-      </div>
+      <Shots items={looks} />
     </Fragment>
   </FeatureRow>
 
@@ -154,7 +137,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <Image src={statures} width={1000} alt="" class={shot} />
+      <Image src={statures} width={1000} alt="" class="h-auto w-full rounded-lg" />
       <div class="grid grid-cols-4 text-center text-sm">
         {
           races.map(([race, stature]) => (
@@ -183,17 +166,12 @@ const label = "mt-2 text-center text-sm font-semibold";
       <a href={demo("ops")} target="_blank" rel="noopener" class="btn-outline">See the op list</a>
     </p>
     <Fragment slot="graphic">
-      <div class={code}>{ops.map((op) => <p>{op}</p>)}</div>
-      <div class="mt-3 grid grid-cols-2 gap-3">
-        {
-          ["toSvg(ops)", "drawOn(ctx, ops)"].map((painter) => (
-            <div>
-              <Image src={dwarf} width={400} alt="" class={shot} />
-              <p class:list={[label, "font-mono"]}>{painter}</p>
-            </div>
-          ))
-        }
-      </div>
+      <div class="code-card">{ops.map((op) => <p>{op}</p>)}</div>
+      <Shots
+        items={["toSvg(ops)", "drawOn(ctx, ops)"].map((label) => ({ src: dwarf, label }))}
+        mono
+        class="mt-3"
+      />
     </Fragment>
   </FeatureRow>
 
@@ -212,17 +190,8 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <p class={code}>{"facialHair: { style: 'fullBeard', density }"}</p>
-      <div class="mt-3 grid grid-cols-3 gap-3">
-        {
-          beards.map((beard) => (
-            <div>
-              <Image src={beard.src} width={400} alt="" class={shot} />
-              <p class:list={[label, "font-mono"]}>{beard.label}</p>
-            </div>
-          ))
-        }
-      </div>
+      <p class="code-card">{"facialHair: { style: 'fullBeard', density }"}</p>
+      <Shots items={beards} mono class="mt-3" />
     </Fragment>
   </FeatureRow>
 
@@ -241,16 +210,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       <a href={demo("poses")} target="_blank" rel="noopener" class="btn-outline">Try the poses</a>
     </p>
     <Fragment slot="graphic">
-      <div class="grid grid-cols-3 gap-3">
-        {
-          stances.map((stance) => (
-            <div>
-              <Image src={stance.src} width={400} alt="" class={shot} />
-              <p class:list={[label, "font-mono"]}>{stance.label}</p>
-            </div>
-          ))
-        }
-      </div>
+      <Shots items={stances} mono />
     </Fragment>
   </FeatureRow>
 
@@ -269,16 +229,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <div class="grid grid-cols-3 gap-3">
-        {
-          robots.map((robot) => (
-            <div>
-              <Image src={robot.src} width={400} alt="" class={shot} />
-              <p class={label}>{robot.label}</p>
-            </div>
-          ))
-        }
-      </div>
+      <Shots items={robots} />
     </Fragment>
   </FeatureRow>
 
@@ -293,16 +244,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       or the direction of the gaze.
     </p>
     <Fragment slot="graphic">
-      <div class="grid grid-cols-2 gap-3">
-        {
-          lights.map((light) => (
-            <div>
-              <Image src={light.src} width={400} alt="" class={shot} />
-              <p class={label}>{light.label}</p>
-            </div>
-          ))
-        }
-      </div>
+      <Shots items={lights} />
     </Fragment>
   </FeatureRow>
 
@@ -322,7 +264,7 @@ const label = "mt-2 text-center text-sm font-semibold";
       >
     </p>
     <Fragment slot="graphic">
-      <div class={code}>{queries.map((query) => <p>{query}</p>)}</div>
+      <div class="code-card">{queries.map((query) => <p>{query}</p>)}</div>
     </Fragment>
   </FeatureRow>
 

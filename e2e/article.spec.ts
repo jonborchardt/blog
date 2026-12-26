@@ -25,7 +25,7 @@ test("images are lazy, sized and responsive; tables scroll", async ({ page }) =>
   await expect(img).toHaveAttribute("width", /\d+/);
   await expect(img).toHaveAttribute("height", /\d+/);
   await expect(img).toHaveAttribute("src", /\.webp$/);
-  await expect(page.locator(".overflow-x-auto > table")).toHaveCount(1);
+  await expect(page.locator(".overflow-x-auto[tabindex='0'] > table")).toHaveCount(1);
   await expect(page.locator("figure figcaption").first()).toBeVisible();
 });
 

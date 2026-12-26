@@ -3,7 +3,11 @@
  * Wraps Markdown tables so wide tables scroll horizontally on narrow screens instead of
  * overflowing the page. Applied automatically to every table in a post via
  * `<Content components={{ table: TableWrapper }} />` — authors write plain Markdown tables.
+ * The scroller is focusable so a keyboard reaches the hidden columns (Safari focuses none itself);
+ * `group`, not `region`, keeps a post's tables out of the landmark list.
  */
 ---
 
-<div class="overflow-x-auto"><table {...Astro.props}><slot /></table></div>
+<div class="overflow-x-auto" tabindex="0" role="group" aria-label="Table">
+  <table {...Astro.props}><slot /></table>
+</div>

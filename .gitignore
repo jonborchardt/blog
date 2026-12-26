@@ -37,3 +37,6 @@ plans/
 docs/
 .playwright-mcp/
 temp/
+
+# post research briefs: working documents, local only
+src/content/posts/*/research/
