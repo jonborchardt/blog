@@ -183,7 +183,7 @@ The green run is the new tests against the new code. orch restores HEAD, confirm
   <RedGreenViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
-The gate reads red coarsely: any non-zero exit on the old source counts. This log shows what that lets through. Three of the nine failures are `TypeError`s, two of them `localTests is not a function`, because HEAD's test calls a function the old source doesn't have yet. Those three show only that the test needs the new code. The `grade B` against `grade C` assertion is the one that catches the bug: the old code runs and gives the wrong answer. To tell the two kinds apart, orch would have to parse the output of every test runner, so that job is left to the reviewers, who get the red log. A red that's only an import failure doesn't show the bug, so a reviewer shouldn't accept it.
+The gate reads red coarsely: any non-zero exit on the old source counts. The red log above shows what that lets through. Three of the nine failures are `TypeError`s, two of them `localTests is not a function`, because HEAD's test calls a function the old source doesn't have yet. Those three show only that the test needs the new code. The `grade B` against `grade C` assertion is the one that catches the bug: the old code runs and gives the wrong answer. To tell the two kinds apart, orch would have to parse the output of every test runner, so that job is left to the reviewers, who get the red log. A red that's only an import failure doesn't show the bug, so a reviewer shouldn't accept it.
 
 ## The only way around is to change the ticket's type, and that shows in its history
 

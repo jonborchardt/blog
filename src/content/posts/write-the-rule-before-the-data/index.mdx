@@ -44,7 +44,7 @@ Before the mode could be switched on, I committed a decision record with a basel
 
 Ticket 0291 is the report that would do the measuring. The mode became switchable only after that commit, and its first run came later still. The record already held the baseline, as it should: 0.47 delivered per active hour, over 20 tickets. What didn't exist yet was a single number from the new mode. Those two rule bullets haven't been edited since.
 
-The timeline also shows the verification lock and CPU load, which come up later.
+The timeline below shows that order, along with the verification lock and CPU load, which come up later.
 
 <VizFigure
   name="The order of the rules and the data they judged"
@@ -129,9 +129,9 @@ Back to running more at once. The second try runs tickets of one repository in p
 
 A whole-group rate is one rate per group, such as 3 corrective tickets in 25 jobs. On groups this small, three events flip the answer. So after my own rule said no, I chose to pursue more parallel work anyway. The record doesn't say the first verdict was wrong. It says the first rule couldn't tell, and for this comparison it replaces that rule, before the new mode had run, with one that's stricter about sample size:
 
-> **Minimum sample.** A judgement needs at least 20 merged deliveries in each compared group at the same number of live children, and at least 20 verification runs in each load group. Inside such a sample, a difference of 3 events or fewer reads **"not shown"**, never "worse". Below the minimum nothing is judged. The 20 is the threshold the [CI overlap] record already uses; the 3 is the size of the differences that decided it (1 to 3 events).
+> **Minimum sample.** A judgement needs at least 20 merged deliveries in each compared group at the same number of live children, and at least 20 verification runs in each load group. Inside such a sample, a difference of 3 events or fewer reads **"not shown"**, never "worse". Below the minimum nothing is judged. The 20 is the threshold the [CI overlap verdict] record already uses; the 3 is the size of the differences that decided it (1 to 3 events).
 
-"Live children" are the Claude Code sessions running at once, and a "load group" sorts verification runs by what else was running beside them. The rule also changes what is compared. It no longer sets parallel work against one job at a time. It sets tickets of one repository in parallel against tickets of different repositories in parallel, at the same number of sessions.
+The 20 it borrows is from the CI overlap verdict, which asks for at least 20 merged jobs before the question is looked at again. The first rule itself named no minimum. "Live children" are the Claude Code sessions running at once, and a "load group" sorts verification runs by what else was running beside them. The rule also changes what is compared. It no longer sets parallel work against one job at a time. It sets tickets of one repository in parallel against tickets of different repositories in parallel, at the same number of sessions.
 
 The 20 and the 3 are applied by hand in a report, not by code. What the code does is print every rate with its counts and print an empty group as `n/a` (that's [Every rate as n of m](/every-rate-as-n-of-m/)), so anyone can check whether a gap is 3 events or fewer. One side of the comparison has plenty of data: tickets of one repository at two sessions have 88 deliveries and 246 verification runs. The other side doesn't. Work across repositories at two sessions has 4 deliveries and 16 verification runs, where the rule asks for 20 of each. So the second rule's answer is still that nothing is judged.
 

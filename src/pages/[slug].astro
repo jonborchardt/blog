@@ -4,7 +4,6 @@ import { render } from "astro:content";
 import "katex/dist/katex.min.css";
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BackToTop from "@/components/BackToTop.astro";
 import DraftBadge from "@/components/DraftBadge.astro";
 import TableWrapper from "@/components/blog/TableWrapper.astro";
 import PostTeaser from "@/components/PostTeaser.astro";
@@ -279,8 +278,6 @@ const image = ogImage ? new URL(ogImage.src, Astro.site).toString() : `/og/${pos
       </div>
     </div>
   </article>
-
-  <BackToTop />
 
   <!-- Hero video lightbox (`heroVideo` frontmatter): the player iframe is created on open and
        removed on close, so nothing from YouTube loads unasked and playback stops with the dialog. -->

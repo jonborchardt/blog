@@ -20,7 +20,8 @@ import StagesViz from "./stages-viz.svg";
 
 ## One ticket: filed at night, merged by morning
 
-orch has a readiness gate that tells you whether a repository's checks are good enough to trust with unattended merges. I filed a bug, ticket 0370. Since the repository met the gate's requirements, orch created a job for it (a job is one ticket's run through orch, on its own branch and worktree) and, just under an hour later, merged the fix as [PR #296](https://github.com/jonborchardt/orch/pull/296). One agent wrote a spec and a second checked it, the code was built, six reviewers passed it in one round, and an approver signed off. The record's "Human decisions" line reads "None." My part was filing the ticket and leaving orch's controller running. Then orch mailed me a status report.
+orch has a readiness gate that tells you whether a repository's checks are good enough to trust with unattended merges. I filed a bug against it, ticket 0370. Since the repository met the gate's requirements, orch created a job for it (a job is one ticket's run through orch, on its own branch and worktree) and, just under an hour later, merged the fix as [PR #296](https://github.com/jonborchardt/orch/pull/296). One agent wrote a spec and a second checked it, the code was built, six reviewers passed it in one round, and an approver signed off. The record's "Human decisions" line reads "None." My part was filing the ticket and leaving orch's controller running. Then orch mailed me a status report.
+
 ## What it promises, and to whom
 
 orch works small tickets from all your repositories, checks each change itself, and merges only where you've turned merging on. For each ticket, independent Claude Code sessions write a spec, build it in its own Git worktree (a separate checkout of the repository), and review it. orch runs your repository's committed checks itself, waits for GitHub's required checks on the pull request's latest commit, merges exactly that commit, and records a receipt of what it checked. Unattended, not unchecked.
@@ -88,6 +89,7 @@ The challenger, a separate agent on a different model, answered "None material" 
 **Approve, 1 minute 26 seconds.** The approver went through the acceptance criteria one at a time. For the criterion about the full check suite it wrote that the local run covered typecheck, lint, format and build, and "the test part ran in GitHub CI on PR #296, all required checks passing at this exact HEAD." Then `DECISION: APPROVE`.
 
 Delivery took another minute. orch confirmed the checks still passed on the approved commit, marked the PR ready, and merged that commit.
+
 <VizFigure
   name="Timeline of the ticket 0370 run, from job creation to merge"
   summary="The 56-minute run is mostly build (19 minutes), simplify (13 minutes) and a 14-minute wait for GitHub's checks during which no Claude Code session exists. Review, approval, delivery and the merge all fit in the last six minutes."

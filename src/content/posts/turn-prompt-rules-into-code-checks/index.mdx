@@ -35,7 +35,7 @@ orch's own `CLAUDE.md` says which side a rule should land on:
 
 > Any rule that matters is enforced in TypeScript first and described in prose second.
 
-The agents don't decide what happens next, either. A job is one ticket's run through orch's stages, and the session coordinating it asks `orch` for each step; `orch` answers from [a state machine](/the-agent-asks-the-state-machine-decides/). An agent does a stage's work and writes a report. Whether the stage is done is `orch`'s call.
+The agents don't decide what happens next. A job is one ticket's run through orch's stages, and the session coordinating it asks `orch` for each step; `orch` answers from [a state machine](/the-agent-asks-the-state-machine-decides/). An agent does a stage's work and writes a report. Whether the stage is done is `orch`'s call.
 
 orch's repository also keeps decision records, notes that each give a design rule and its reason, and I quote them below.
 
@@ -69,7 +69,7 @@ That's the pattern for any rule. Find a command the agent needs in order to fini
 
 ## The table labels every rule
 
-The same doc keeps a table of orch's rules with the kind beside each. It has 24 rows: 15 enforced and 9 cooperative. These are nine of them, in the doc's own words.
+`docs/completion.md` also keeps a table of orch's rules with the kind beside each. It has 24 rows: 15 enforced and 9 cooperative. These are nine of them, in the doc's own words.
 
 An artifact is a file an agent writes for a stage, such as `build.md`. A gate is a check orch runs before a job may move to its next stage. The policy is `factory.json`, the repository's committed list of the commands that verify the work. A sensitive change is an edit to a file orch flags for reviewers, a test for example.
 

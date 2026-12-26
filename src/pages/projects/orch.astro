@@ -25,6 +25,14 @@ const repair = [
   "2. repair: build, review, approval",
   "3. still stuck: needs-human",
 ];
+const adopt = [
+  "# in Claude Code, in the checkout with your changes",
+  "/adopt finish the CSV export",
+  "# the same from a shell",
+  'orch ticket adopt "Finish the CSV export" --body-file ticket.md --yes',
+  "# or keep it local: review only, no ticket, no job",
+  "/review-local",
+];
 const install = [
   [
     "Install orch",
@@ -235,6 +243,24 @@ const compareRows = [
     <Fragment slot="graphic">
       <div class="code-card">
         {repair.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Bring your own code" title="Started it by hand? Hand it over." flip>
+    <p>
+      Half-built a change yourself? Type <code>/adopt</code> in a Claude Code session in that checkout.
+      Your changes go to orch as a ticket that carries the code, and the job finishes, tests, reviews
+      and merges what you started.
+    </p>
+    <p>
+      To keep the work in your own hands, <code>/review-local</code> runs the same simplifier and reviewers
+      over your uncommitted changes, with no ticket and no job. It reviews the code and leaves running
+      the tests to you.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {adopt.map((line) => <p>{line}</p>)}
       </div>
     </Fragment>
   </FeatureRow>

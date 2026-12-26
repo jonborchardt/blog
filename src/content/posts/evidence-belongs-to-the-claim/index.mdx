@@ -82,7 +82,7 @@ No agent writes to the store. Each one gets a brief, its written instructions, a
 
 Everything between those files is a script. The recording script refuses a file with an unknown claim id, a firm verdict without a confidence, a verdict on a claim the source doesn't make, or a new claim worded too much like an existing one. "Too much" is a score of 0.6 or more on shared words and word pairs, halved when exactly one of the two is negated. The script validates the whole store after every batch. The rule in the project's instructions is one line: never hand-edit the store.
 
-Word overlap catches a repeat. It can't tell that two extracting agents working in parallel invented the same claim in different words, so that call goes to an agent too. One script merges the exact duplicates and a second flags the look-alikes. A merge agent decides which wordings mean the same thing, and a script applies its answer. In the heat-pump topic, which I merged by hand before that agent existed, "Existing ductwork can be too small for the airflow a heat pump needs", "Ductwork sized for a gas furnace can be too small for a heat pump to deliver enough heat" and a third wording about lower-temperature air became one claim.
+Word overlap catches a repeat. It can't tell that two extracting agents working in parallel invented the same claim in different words, so that call goes to an agent too. One script merges the exact duplicates and a second flags the look-alikes. A merge agent decides which wordings mean the same thing, and a script applies its answer. In the heat-pump topic, which I merged by hand, "Existing ductwork can be too small for the airflow a heat pump needs", "Ductwork sized for a gas furnace can be too small for a heat pump to deliver enough heat" and a third wording about lower-temperature air became one claim.
 
 <VizFigure
   name="The pipeline from source lists to scored sources"
@@ -188,13 +188,13 @@ Buy now, pay later passed with 73 of 135 claims. Extended warranties got no repo
   <GateChart class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
 </VizFigure>
 
-Four more topics fail the gate: AI coding, get rich quick, inflation and software practices. Most of this post's examples come from those four. Single claims in them, like the METR claim and the day-trading claim, have documents behind them, but the topics as a whole don't have enough. And the gate's measure is the generous one: it counts any firm document verdict, including the weak ones a guess outweighs.
+Four more topics fail the gate: AI coding, get rich quick, inflation and software practices. Most of this post's examples come from those four. Single claims in them, like the METR claim, have documents behind them, but the topics as a whole don't have enough. And the gate's measure is the generous one: it counts any firm document verdict, including the weak ones a guess outweighs.
 
 ## What it can't do
 
 About half the claims, 1,561 of 2,960, have no document verdict at all. A missing document verdict means unchecked, not unsupported.
 
-A score belongs to the source, whoever posted the video, not to the speaker. There's no speaker in the data, so a claim in a news clip of somebody's speech counts for or against the clip. And a score only means something inside its topic, among sources that disagree. Buy now, pay later has a mean source score of 0.92 and not one claim that some sources make and others deny, so its scores don't tell the sources apart. The listing brief now warns against seeding a topic only with debunkers, because then the scores separate nobody.
+A score belongs to the source, whoever posted the video, not to the speaker. There's no speaker in the data, so a claim in a news clip of somebody's speech counts for or against the clip. And a score only means something inside its topic, among sources that disagree. Buy now, pay later has a mean source score of 0.92 and not one claim that some sources make and others deny, so its scores don't tell the sources apart. The listing brief warns against seeding a topic only with debunkers, because then the scores separate nobody.
 
 "Document" is broad. The documents include randomized trials and field studies, but also statistics releases, court opinions, statutes, a federal regulation and forecasting-market questions. The confidence on a verdict is how strongly that document settles the claim as stated, not the publisher's reputation, and it isn't comparable across topics: in the World War 3 topic 67 claims are decided by a document at under 0.5, because the guess was unknown, untestable or weaker still.
 
@@ -202,6 +202,6 @@ The handling of changed minds has barely been used. When a speaker reverses an e
 
 ## If you're building one, write to me
 
-If you're building something like this, here's what I'd copy. Store the verdict on the claim, so a source only records which side it took. Cap the model's guess below anything you can cite. Read your "partly" pile before you trust an average. And give the pipeline a way to say "not enough", about a claim and about a whole topic. The next thing I'm changing is the tie-break, so that a study of UK boilers can't outvote a study of US furnaces by showing up later in a list.
+If you're building something like this, here's what I'd copy. Store the verdict on the claim, so a source only records which side it took. Cap the model's guess below anything you can cite. And give the pipeline a way to say "not enough", about a claim and about a whole topic. The next thing I'm changing is the tie-break, so that a study of UK boilers can't outvote a study of US furnaces by showing up later in a list.
 
 And if you are building something like this, I'd like to work on it with you. Write to me through the links on the [About page](/about/).

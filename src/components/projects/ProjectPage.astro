@@ -6,7 +6,6 @@
  */
 import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import BackToTop from "@/components/BackToTop.astro";
 import ProjectLinks from "@/components/projects/ProjectLinks.astro";
 import ProjectLogo from "@/components/projects/ProjectLogo.astro";
 import type { ProjectId } from "@/config/projects";
@@ -104,5 +103,4 @@ const madeWith = madeWithId && {
       )
     }
   </div>
-  <BackToTop />
 </BaseLayout>

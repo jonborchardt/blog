@@ -8,7 +8,7 @@ tags: [music, live-coding, ai-assisted-coding]
 authority: "E:\\github2\\strudel-pack"
 hero:
   src: ./hero.png
-  alt: "Two shelves of small waveform tiles with one gap, and below them a catalog sheet with one highlighted row, a basket holding the matching orange tile, and a paper receipt."
+  alt: "Shelves of waveform tiles with one gap, and the missing tile above a slot in a song, by its license"
 draft: true
 ---
 
@@ -43,12 +43,13 @@ commands for borrowing, `find` and `export`. This post follows one clip from the
 
 ## Every source comes with its terms
 
-The library started as those two albums, and it can now fetch more. It doesn't hold anyone else's
+The library is cut from those two albums, and it can fetch more. It doesn't hold anyone else's
 audio. It holds a list, `packer/sources.json`, of releases that artists gave away to be remixed:
 where to download each one, its license, and the page that license was read from. Beyond The Slip
 and Ghosts I-IV the list has three more Nine Inch Nails sessions (Year Zero, The Hand That Feeds
 and Only), two Brian Eno and David Byrne multitracks, the Wired CD, and NASA's Apollo 10 and 11
-audio. Stocking the library from it is three commands:
+audio. Stocking the library from it is three commands to `packer`, the library's command-line
+program:
 
 ```text
 > packer sources
@@ -62,10 +63,10 @@ row's license instead of a default.
 
 Each row also says how far its clips may travel, in a column called `use`:
 
-| `use`      | What it means                                                           | On the list today                                                    |
-| ---------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `open`     | A public license or the public domain, read from the page the row names | The Slip, Ghosts I-IV, the Eno and Byrne songs, the Wired CD, Apollo |
-| `granted`  | Given away to remix, no public license read, covered on my word         | Year Zero, The Hand That Feeds, Only                                 |
+| `use`      | What it means                                                           | On the list today                                                      |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `open`     | A public license or the public domain, read from the page the row names | The Slip, Ghosts I-IV, the Eno and Byrne songs, the Wired CD, Apollo   |
+| `granted`  | Given away to remix, no public license read, covered on my word         | Year Zero, The Hand That Feeds, Only                                   |
 | `personal` | Given away to remix, and no public license found                        | Two cues from The Social Network, How To Destroy Angels, Saul Williams |
 
 A `granted` row is treated as open, and the row carries the date I said so. A `personal` row is for
@@ -112,7 +113,7 @@ producers' own words: `Chorus 2`, `Drm break`, `Full vx`. Hits are found by loud
 the grid. Phrases come from running Whisper, a speech-to-text model, over the vocal stems and
 cutting wherever the singer pauses for more than half a second.
 
-Only these two albums ship that MIDI file. Most other releases have none, so the library keeps a
+Only The Slip and Ghosts I-IV ship that MIDI file. Most other releases have none, so the library keeps a
 tempo map for every song it can fetch: a small MIDI file with the tempo, the meter and, where the
 release gave them, the section markers. Each map records where its number came from. Most quote the
 release, such as a readme that says "Recorded at 91.9941 BPM 4/4 and in the key of G". Two were
@@ -252,8 +253,7 @@ Only `export` needs the wav files, and without them it says so and stops.
 </Figure>
 
 `find` takes `column=value` filters. Text columns match by substring and numeric ones take `<` and
-`>`. Here `packer`, the library's command-line program, is asked for the loudest two-bar drum loops in
-Discipline's choruses:
+`>`. Here `packer` is asked for the loudest two-bar drum loops in Discipline's choruses:
 
 ```text
 > packer find role=drums kind=l2 pack=discipline section=chorus --sort rmsDb --desc --limit 4

@@ -27,7 +27,7 @@ Normally that person reads a design note or a diff, imagines the result, and ans
 
 ## The loop
 
-The agent works from a ledger: a markdown table of about a hundred ideas, ranked by value for effort: the ideas that help the app's core job most per line of code come first. Every row names what A does and what B does before anything is built. In most rows A is "nothing": the app as it is today.
+The agent works from a ledger: a markdown table of about a hundred ideas, ranked by value for effort, so the ideas that help the app's core job most per line of code come first. Every row names what A does and what B does before anything is built. In most rows A is "nothing": the app as it is today.
 
 Only one row is under test at a time. The code has one switch, a `variant()` function that returns `a` or `b`, read wherever the two versions differ. On the phone, a small strip under the main buttons shows both variants. A tap flips between them. A long-press on one is the vote.
 

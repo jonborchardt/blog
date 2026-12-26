@@ -23,7 +23,7 @@ import expressions from "./expressions.png";
 
 limner is a small JavaScript library I wrote that draws one person. (A limner is an old word for a portrait painter.) You hand it parameters and it hands back a posed portrait, as SVG or painted onto a canvas. It can also invent a believable person of a chosen kind (a dwarf, a robot, a punk) from a seed. limner calls each of those kinds of people a cast. It has no dependencies and no build step, and it runs in Node, in a browser and inside a Worker.
 
-It started as the code that draws the people in the music videos for strudel-bench, [my language on top of Strudel](/a-language-on-top-of-strudel/), the live-coding music language. Six of the [programs that draw those videos](/the-music-video-is-computed-from-the-song/) still use it, and it now lives in its own folder with its own tests. I wanted it to look like magazine illustration, not an avatar generator. Shaded areas come before outlines, eyes are drawn as sockets and noses are modeled in shadow. Faces start from a handful of bone structures and are then varied, so two people differ in the bone and not only in the hair.
+It draws the people in the music videos for strudel-bench, [my language on top of Strudel](/a-language-on-top-of-strudel/), the live-coding music language. Six of the [programs that draw those videos](/the-music-video-is-computed-from-the-song/) use it, and it lives in its own folder with its own tests. I wanted it to look like magazine illustration, not an avatar generator. Shaded areas come before outlines, eyes are drawn as sockets and noses are modeled in shadow. Faces start from a handful of bone structures and are then varied, so two people differ in the bone and not only in the hair.
 
 ## People from a seed
 
@@ -53,7 +53,7 @@ It started as the code that draws the people in the music videos for strudel-ben
 
 ## Peoples, called casts
 
-Dozens exist: a default modern crowd (editorial), fantasy peoples (humans, dwarves, elves, orcs, halflings, gnomes, tieflings, dragonborn), future ones (scifi, cyborgs, robots, aliens, holograms) and genres and eras (undead, gothic, noir, synthwave, punks, steampunks, wastelanders). Each has traits every member shares, like an elf's ears or a dragonborn's muzzle, its own palettes and a set of ready-made identities you can ask for by name. The explorer's [Peoples tab](https://jonborchardt.github.io/strudel-bench/limner.html#peoples) shows every cast with its ready-made identities.
+There's a default modern crowd (editorial), fantasy peoples (humans, dwarves, elves, orcs, halflings, gnomes, tieflings, dragonborn), future ones (scifi, cyborgs, robots, aliens, holograms) and genres and eras (undead, gothic, noir, synthwave, punks, steampunks, wastelanders). Each has traits every member shares, like an elf's ears or a dragonborn's muzzle, its own palettes and a set of ready-made identities you can ask for by name. The explorer's [Peoples tab](https://jonborchardt.github.io/strudel-bench/limner.html#peoples) shows every cast with its ready-made identities.
 
 <Figure caption="Two casts and the ready-made identities each ships with. Top row, the elves: silverleaf, nightbrook, ashwarden, moonsinger, fernstrider and dawnherald. Bottom row, the orcs: warChief, boneSinger, greyTusk, campRunner, ironJaw and marshWitch." zoom>
   <img

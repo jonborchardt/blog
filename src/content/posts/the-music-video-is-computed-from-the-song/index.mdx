@@ -90,7 +90,7 @@ keeps the same rules:
 - **Meaning comes from the jobs and the clock.** A world asks which job a part has before it asks
   which instrument it is.
 
-Tunnel was the first world, and its `step` still shows what a world does with a hit. This is the
+Tunnel is the oldest world, and its `step` shows what a world does with a hit. This is the
 part that handles drums and bass, trimmed. In the code a job is a `slot` and a part is a `layer`:
 
 ```js
@@ -156,17 +156,17 @@ A second test runs the same song twice and compares the two states as JSON strin
 equal. It runs once more with a different seed, and that state must differ. Then it sends the state
 through JSON and back, which fails if a function, a `NaN` or an `Infinity` has crept in.
 
-These tests check the state, not the picture. Nothing compares a live frame with an exported one, and the test
-file for tunnel says in its header who checks the rest: "Human eyes judge the look."
+These tests check the state, not the picture. Nothing compares a live frame with an exported one,
+and the look is left to human eyes.
 
 ## The video is the same run with nobody watching
 
 A world that can't tell who is calling it doesn't need to be captured. The export runs in a browser
 with no window. It reads every hit out of the song, sets the world up the way the live page does,
 and steps it frame by frame with no audio clock, handing the browser's own video encoder a fixed 30 frames a second. A second and a half of title card goes
-in front and three seconds of tail behind, for the reverb. The frame is 1920 by 1080. The commit
-that added it says: "Never a recording of the page: the fixed step, the deterministic worlds and the
-score make the offline run the live one."
+in front and three seconds of tail behind, for the reverb. The frame is 1920 by 1080. It's never a
+recording of the page: the fixed step, the deterministic worlds and the score make the offline run
+the live one.
 
 Because a world needs no clock of its own,
 [the listen page](https://jonborchardt.github.io/strudel-bench/listen.html#machine.strudel&grid)
@@ -234,7 +234,7 @@ with no window open.
 | `faces`       | Portraits, one face close up, cutting on the snare                         |
 | `tableau`     | A fashion-editorial video: recurring actors on three sets                  |
 | `undead`      | A night-street dance video after Thriller, one step a beat                 |
-| `coder`       | An editor where a universe's simulation is written live: hi-hats type |
+| `coder`       | An editor where a universe's simulation is written live: hi-hats type      |
 | `coder2`      | The same editor writing a language model instead                           |
 | `family`      | A family tree of robot portraits: kicks are births                         |
 | `familywheel` | That family tree as a wheel, every generation a ring further out           |
@@ -251,15 +251,15 @@ And there are more coming every week.
 
 The no-clock rule gets you a picture that's correct: every event is delivered on the step its audio
 time passes. It doesn't get you one that looks synced. A hit can land exactly on time and still
-change so little of the frame that nobody sees it. What makes a hit visible turned out to be a short
-list, and it's now in the instructions an agent reads before it builds a world:
+change so little of the frame that nobody sees it. What makes a hit visible is a short list, and
+it's in the instructions an agent reads before it builds a world:
 
 - One large thing per onset, every time. A small or only-sometimes mapping does not register.
 - The effect needs a visible cause already in the scene.
 - One instrument, one actor.
 - Do not lurch the camera's position on a hit.
 
-A tool came through as well, for an agent with no screen. Because a world runs anywhere,
+An agent with no screen gets a tool as well. Because a world runs anywhere,
 `npm run world` can push a song through one with no window open. It writes out stills at the seconds
 you ask for, a flicker map (the pixels that change and change straight back), or how long a draw
 takes. Every still in this post came from it. The same instructions end on

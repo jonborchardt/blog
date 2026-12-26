@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
-<title>Two shelves of small waveform tiles with one gap, and below them a catalog sheet with one highlighted row, a basket holding the matching orange tile, and a paper receipt.</title>
+<title>Two shelves of small waveform tiles with one gap, and below them a catalog sheet with one highlighted row, the matching orange tile above its slot in a song, and a license sheet.</title>
 <rect width="1500" height="600" fill="#fafcfe" />
 <rect x="22" y="40" width="104" height="92" rx="8" fill="#deeef5" stroke="#d9dfe3" stroke-width="2" />
 <line x1="37" y1="63" x2="37" y2="89" stroke="#006a90" stroke-width="5" stroke-linecap="round" />
@@ -298,14 +298,17 @@
 <line x1="779" y1="360" x2="779" y2="372" stroke="#11171d" stroke-width="5" stroke-linecap="round" />
 <rect x="702" y="400" width="56" height="10" rx="5" fill="#11171d" fill-opacity="0.45" />
 </g>
-<path d="M640 376 C 660 300 840 300 860 376" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round" />
-<path d="M610 420 H890 L860 556 H640 Z" fill="#deeef5" stroke="#006a90" stroke-width="5" stroke-linejoin="round" />
-<line x1="680" y1="424" x2="692.6" y2="552" stroke="#006a90" stroke-width="3" stroke-opacity="0.5" />
-<line x1="750" y1="424" x2="750" y2="552" stroke="#006a90" stroke-width="3" stroke-opacity="0.5" />
-<line x1="820" y1="424" x2="807.4" y2="552" stroke="#006a90" stroke-width="3" stroke-opacity="0.5" />
-<line x1="629.68" y1="464" x2="870.32" y2="464" stroke="#006a90" stroke-width="3" stroke-opacity="0.5" />
-<line x1="639.36" y1="508" x2="860.64" y2="508" stroke="#006a90" stroke-width="3" stroke-opacity="0.5" />
-<path d="M960 350 H1110 V540 l-15 12 l-15 -12 l-15 12 l-15 -12 l-15 12 l-15 -12 l-15 12 l-15 -12 l-15 12 l-15 -12 Z" fill="#fafcfe" stroke="#555f69" stroke-width="2" stroke-linejoin="round" />
+<rect x="610" y="446" width="280" height="110" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="4" />
+<rect x="626" y="462" width="70" height="18" rx="4" fill="#006a90" fill-opacity="0.55" />
+<rect x="704" y="462" width="92" height="18" rx="4" fill="none" stroke="#f0b35a" stroke-width="3" stroke-dasharray="6 5" />
+<rect x="804" y="462" width="70" height="18" rx="4" fill="#006a90" fill-opacity="0.55" />
+<rect x="626" y="492" width="44" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="678" y="492" width="96" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="782" y="492" width="56" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="626" y="522" width="120" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="754" y="522" width="40" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="802" y="522" width="72" height="18" rx="4" fill="#006a90" fill-opacity="0.35" />
+<rect x="960" y="350" width="150" height="206" rx="6" fill="#fafcfe" stroke="#555f69" stroke-width="2" />
 <text x="1035" y="384" font-family="IBM Plex Sans" font-size="20" font-weight="600" text-anchor="middle" fill="#11171d">LICENSE</text>
 <rect x="978" y="402" width="112" height="7" rx="3" fill="#555f69" fill-opacity="0.5" />
 <rect x="978" y="424" width="100" height="7" rx="3" fill="#555f69" fill-opacity="0.5" />

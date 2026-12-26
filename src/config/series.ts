@@ -44,7 +44,7 @@ export const series = {
       "A tour of strudel-bench, my language on top of Strudel: words that edit a song, the editor, mixing as a scene, then visuals, limner, a sound library and speech.",
     hero: {
       src: "series/strudel-bench.png",
-      alt: "A sound wave is held across a workbench like a piece being worked on, one stretch of it marked and tagged darker, above a command prompt",
+      alt: "A sound wave on a workbench, one stretch marked and tagged darker, above a command prompt",
     },
   },
   "sierra-games": {
@@ -71,7 +71,7 @@ export const series = {
       "orch is my local software factory for Claude Code: give it a backlog, get verified merges. What it promises, how it works, and what I learned building it.",
     hero: {
       src: "series/orch.png",
-      alt: "An orchard on a hill with nobody in it: every tree carries a check mark, and a crate of picked fruit waits beside the largest tree",
+      alt: "An orchard with nobody in it: every tree carries a check mark, beside a crate of picked fruit",
     },
   },
   music: {

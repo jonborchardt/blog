@@ -36,11 +36,11 @@ The same job and role give the same answer on every call, with no seed to store.
 
 > A uniform draw spreads each model over the same mix of tickets, so later comparisons are not biased by who chose which model for which job. The draw is in TypeScript, never in skill prose or an agent's judgement, so it cannot be steered and the evidence is not a claim.
 
-Nobody, neither me nor an agent, chooses which model reviews which job, and the record of who reviewed what is written by code, not reported by an agent. That's all orch does with the pools: "orch never removes, reweights, or adapts a pool; it only draws and records." Taking a model out of a pool is my job.
+Nobody, neither me nor an agent, chooses which model reviews which job, and the record of who reviewed what is written by code, not reported by an agent. That's all orch does with the pools: it draws and records, and it never removes, reweights or adapts one. Taking a model out of a pool is my job.
 
 ## Sonnet asked for changes in 3 of 151 reviews, Haiku in 29 of 162
 
-As part of normal orch work, four reviewer roles (code quality, UI design, UX and accessibility) got reviews from two models. My pools named them by the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time. In that window (2026-11-26 10:06 to 2026-11-28 23:14 UTC), Sonnet asked for changes in 3 of 151 reviews (2.0%) and Haiku in 29 of 162 (17.9%).
+As part of normal orch work, four reviewer roles (code quality, UI design, UX and accessibility) got reviews from two models. My pools named them by the aliases `sonnet` and `haiku`, which Claude Code resolved to Sonnet 5.5 and Haiku 5.5 at the time. In the comparison window (2026-11-26 10:06 to 2026-11-28 23:14 UTC), Sonnet asked for changes in 3 of 151 reviews (2.0%) and Haiku in 29 of 162 (17.9%).
 
 <Figure caption="One dot is one review with a verdict, 2026-11-26 10:06 to 2026-11-28 23:14 UTC. A filled dot means the reviewer asked for changes, not that it was right. Filled dots are grouped at the start of each row; the order isn't chronological.">
   <VizFigure
@@ -120,11 +120,11 @@ None of this was a one-time experiment. The draw runs on every job and every ver
 
 Pools change in both directions, and orch's part stays the same: it draws and records, and I decide. It's also how security could get the check it's missing: a second model in its pool.
 
+The same draw also picks the builder's model, between Opus and Fable, and there it has found nothing to act on. The two are tied. Each passes its first verification run (orch running the repository's own checks on the change) on about seven jobs in eight, over more than 150 jobs each.
+
 ## What this can't show
 
 This is an objection rate under one set of prompts, not a ranking of models. Both models ran the same reviewer prompts, and different prompts could move either number.
-
-The same draw also picks the builder's model, between Opus and Fable, and there it has found nothing to act on. The two are tied. Each passes its first verification run (orch running the repository's own checks on the change) on about seven jobs in eight, over more than 150 jobs each.
 
 ## Keep score on the reviewers too
 
