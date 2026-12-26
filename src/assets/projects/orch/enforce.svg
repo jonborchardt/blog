@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="orche-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+    <g id="orche-gate">
+      <path d="M0 -17 V17" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M-4 -17 H4 M-4 17 H4" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <!-- who acts -->
+  <g fill="none" stroke="currentColor" stroke-width="1.500" opacity="0.5">
+    <path d="M28 62 V52 H304 V62"/>
+    <path d="M330 62 V52 H492 V62"/>
+  </g>
+  <g text-anchor="middle" fill="currentColor" font-size="12" opacity="0.85">
+    <text x="166" y="42">agents write and judge</text>
+    <text x="411" y="42">orch and GitHub, no agent</text>
+  </g>
+  <!-- the track -->
+  <path d="M40 110 H481" stroke="currentColor" stroke-width="3" opacity="0.6"/>
+  <g>
+    <use href="#orche-gate" x="71.500" y="110"/>
+    <use href="#orche-gate" x="134.500" y="110"/>
+    <use href="#orche-gate" x="197.500" y="110"/>
+    <use href="#orche-gate" x="260.500" y="110"/>
+    <use href="#orche-gate" x="323.500" y="110"/>
+    <use href="#orche-gate" x="386.500" y="110"/>
+    <use href="#orche-gate" x="449.500" y="110"/>
+  </g>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2.500">
+    <circle cx="40" cy="110" r="11"/>
+    <circle cx="103" cy="110" r="11"/>
+    <circle cx="166" cy="110" r="11"/>
+    <circle cx="229" cy="110" r="11"/>
+    <circle cx="292" cy="110" r="11"/>
+  </g>
+  <g fill="#fafcfe" stroke="#555f69" stroke-width="2.500">
+    <circle cx="355" cy="110" r="11"/>
+    <circle cx="418" cy="110" r="11"/>
+  </g>
+  <circle cx="481" cy="110" r="12" fill="#f0b35a" stroke="#11171d" stroke-width="2.500"/>
+  <g text-anchor="middle" fill="currentColor" font-size="12">
+    <text x="40" y="146">spec</text>
+    <text x="103" y="146">build</text>
+    <text x="166" y="146">simplify</text>
+    <text x="229" y="146">review</text>
+    <text x="292" y="146">approve</text>
+    <text x="355" y="146">pr</text>
+    <text x="418" y="146">ci</text>
+    <text x="481" y="146">done</text>
+  </g>
+  <!-- rework loop -->
+  <path d="M229 158 C229 196 103 196 103 160" fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="5 4" opacity="0.6" marker-end="url(#orche-fg)"/>
+  <text x="166" y="206" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">rework, within a budget</text>
+  <!-- legend -->
+  <use href="#orche-gate" x="300" y="226" transform="translate(0 0)"/>
+  <text x="312" y="230" fill="currentColor" font-size="12" opacity="0.85">a gate: evidence orch checks in code</text>
+</svg>

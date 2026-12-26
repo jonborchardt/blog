@@ -1,7 +1,7 @@
 // Rasterise a hero SVG → PNG (1500×600, 2.5:1) with resvg (already a dep, used for OG cards).
 // Post heroes: src/content/posts/<slug>/hero.{svg,png}. Series heroes: pass "series/<id>" →
-// src/assets/series/<id>.{svg,png}.
-// Usage: npm run render-hero -- <slug|series/id> [...]
+// src/assets/series/<id>.{svg,png}. Project heroes: "projects/<id>" → src/assets/projects/<id>.{svg,png}.
+// Usage: npm run render-hero -- <slug|series/id|projects/id> [...]
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
@@ -13,8 +13,9 @@ if (!slugs.length) {
 }
 const fontDir = join(process.cwd(), "src/assets/fonts/og");
 for (const slug of slugs) {
-  const base = slug.startsWith("series/")
-    ? join(process.cwd(), "src/assets/series", slug.slice("series/".length))
+  // "series/<id>" and "projects/<id>" are already paths under src/assets/.
+  const base = /^(series|projects)\//.test(slug)
+    ? join(process.cwd(), "src/assets", slug)
     : join(process.cwd(), "src/content/posts", slug, "hero");
   const svgPath = `${base}.svg`;
   if (!existsSync(svgPath)) {

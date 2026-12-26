@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>Tickets ride a conveyor through four checked gates and merge into main, where a receipt hangs</title>
+  <defs>
+    <!-- a ticket riding the belt: origin at its bottom-left corner -->
+    <g id="card">
+      <rect y="-52" width="72" height="52" rx="8" fill="#fafcfe" stroke="#11171d" stroke-width="4"/>
+      <rect x="10" y="-42" width="26" height="8" rx="4" fill="#006a90"/>
+      <rect x="10" y="-28" width="52" height="5" rx="2.500" fill="#d9dfe3"/>
+    </g>
+    <g id="on"><circle r="5" fill="#006a90"/></g>
+    <g id="off"><circle r="4" fill="#fafcfe" stroke="#d9dfe3" stroke-width="2"/></g>
+    <!-- a gate: origin at the belt under its centre -->
+    <g id="gate">
+      <path d="M-40 0 V-135 A40 40 0 0 1 40 -135 V0" fill="#deeef5" stroke="#11171d" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M0 -175 V-194" stroke="#11171d" stroke-width="6"/>
+    </g>
+    <g id="pass">
+      <circle r="20" fill="#006a90" stroke="#11171d" stroke-width="4"/>
+      <path d="M-9 0 L-3 7 L10 -8" fill="none" stroke="#fafcfe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="star"><path d="M0 -9 L2.500 -2.500 L9 0 L2.500 2.500 L0 9 L-2.500 2.500 L-9 0 L-2.500 -2.500 Z" fill="#f0b35a"/></g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- right flank: it runs overnight -->
+  <path d="M1350 70 A62 62 0 1 0 1412 166 A50 50 0 1 1 1350 70 Z" fill="#f0b35a"/>
+  <use href="#star" x="1260" y="100"/>
+  <use href="#star" x="1450" y="260" opacity="0.7"/>
+  <use href="#star" x="1290" y="290" opacity="0.5"/>
+  <use href="#star" x="1230" y="430" opacity="0.5"/>
+  <use href="#star" x="170" y="90" opacity="0.5"/>
+  <use href="#star" x="60" y="190" opacity="0.4"/>
+
+  <!-- floor and belt legs -->
+  <path d="M0 548 H1500" stroke="#d9dfe3" stroke-width="3"/>
+  <path d="M200 412 V548 M485 412 V548 M825 412 V548" stroke="#555f69" stroke-width="6"/>
+
+  <!-- gates: spec, build, review, verify -->
+  <use href="#gate" x="400" y="390"/>
+  <use href="#gate" x="570" y="390"/>
+  <use href="#gate" x="740" y="390"/>
+  <use href="#gate" x="910" y="390"/>
+  <use href="#pass" x="400" y="176"/>
+  <use href="#pass" x="570" y="176"/>
+  <circle cx="740" cy="176" r="20" fill="#f0b35a" stroke="#11171d" stroke-width="4"/>
+  <use href="#pass" x="910" y="176"/>
+  <!-- the review gate is shut until its evidence is in -->
+  <path d="M704 330 H776" stroke="#f0b35a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M704 330 H776" stroke="#11171d" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g font-family="IBM Plex Sans" font-size="24" font-weight="600" fill="#555f69" text-anchor="middle">
+    <text x="400" y="452">spec</text>
+    <text x="570" y="452">build</text>
+    <text x="740" y="452">review</text>
+    <text x="910" y="452">verify</text>
+  </g>
+
+  <!-- the belt -->
+  <path d="M0 394 H978" stroke="#11171d" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#fafcfe" stroke="#555f69" stroke-width="3">
+    <circle cx="40" cy="408" r="6"/><circle cx="200" cy="408" r="6"/><circle cx="320" cy="408" r="6"/>
+    <circle cx="485" cy="408" r="6"/><circle cx="655" cy="408" r="6"/><circle cx="825" cy="408" r="6"/><circle cx="970" cy="408" r="6"/>
+  </g>
+
+  <!-- the backlog queued on the left flank -->
+  <g opacity="0.4">
+    <use href="#card" x="10" y="388"/>
+    <use href="#off" x="24" y="376"/><use href="#off" x="38" y="376"/><use href="#off" x="52" y="376"/><use href="#off" x="66" y="376"/>
+  </g>
+  <g opacity="0.6">
+    <use href="#card" x="100" y="388"/>
+    <use href="#off" x="114" y="376"/><use href="#off" x="128" y="376"/><use href="#off" x="142" y="376"/><use href="#off" x="156" y="376"/>
+  </g>
+  <g opacity="0.8">
+    <use href="#card" x="190" y="388"/>
+    <use href="#off" x="204" y="376"/><use href="#off" x="218" y="376"/><use href="#off" x="232" y="376"/><use href="#off" x="246" y="376"/>
+  </g>
+  <!-- tickets in the line: each wears a pip per gate it has passed -->
+  <use href="#card" x="280" y="388"/>
+  <use href="#off" x="294" y="376"/><use href="#off" x="308" y="376"/><use href="#off" x="322" y="376"/><use href="#off" x="336" y="376"/>
+  <use href="#card" x="449" y="388"/>
+  <use href="#on" x="463" y="376"/><use href="#off" x="477" y="376"/><use href="#off" x="491" y="376"/><use href="#off" x="505" y="376"/>
+  <use href="#card" x="619" y="388"/>
+  <use href="#on" x="633" y="376"/><use href="#on" x="647" y="376"/><use href="#off" x="661" y="376"/><use href="#off" x="675" y="376"/>
+
+  <!-- main: older merges below, the next one dashed above -->
+  <path d="M1060 548 V300" stroke="#11171d" stroke-width="8"/>
+  <path d="M1060 300 V70" stroke="#11171d" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round"/>
+  <text x="1060" y="50" font-family="IBM Plex Sans" font-size="24" font-weight="700" fill="#11171d" text-anchor="middle">main</text>
+  <path d="M978 394 C1030 394 1060 360 1060 300" fill="none" stroke="#006a90" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="1060" cy="500" r="12" fill="#fafcfe" stroke="#11171d" stroke-width="5"/>
+  <circle cx="1060" cy="440" r="12" fill="#fafcfe" stroke="#11171d" stroke-width="5"/>
+  <!-- the verified merge and its receipt -->
+  <path d="M1060 290 H1110" stroke="#555f69" stroke-width="3"/>
+  <circle cx="1060" cy="290" r="30" fill="#006a90" stroke="#11171d" stroke-width="5"/>
+  <path d="M1046 290 L1056 301 L1076 277" fill="none" stroke="#fafcfe" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1106 218 H1188 V394 L1177.750 384 L1167.500 394 L1157.250 384 L1147 394 L1136.750 384 L1126.500 394 L1116.250 384 L1106 394 Z" fill="#fafcfe" stroke="#555f69" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#d9dfe3">
+    <rect x="1118" y="232" width="58" height="8" rx="4"/>
+    <rect x="1140" y="262" width="36" height="7" rx="3.500"/>
+    <rect x="1140" y="290" width="30" height="7" rx="3.500"/>
+    <rect x="1140" y="318" width="36" height="7" rx="3.500"/>
+    <rect x="1140" y="346" width="26" height="7" rx="3.500"/>
+  </g>
+  <g fill="none" stroke="#006a90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1118 265 L1123 270 L1132 259"/>
+    <path d="M1118 293 L1123 298 L1132 287"/>
+    <path d="M1118 321 L1123 326 L1132 315"/>
+    <path d="M1118 349 L1123 354 L1132 343"/>
+  </g>
+</svg>

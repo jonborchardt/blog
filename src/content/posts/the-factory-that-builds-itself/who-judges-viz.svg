@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="716" viewBox="0 0 360 716" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="wjv-pr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#006a90"/></marker>
+  </defs>
+
+  <!-- the judge: main, built and installed -->
+  <text x="8" y="18" fill="currentColor" font-weight="600">Primary checkout, built from main</text>
+  <text x="8" y="35" fill="currentColor" fill-opacity="0.85">the judge</text>
+
+  <text x="16" y="58" fill="currentColor" fill-opacity="0.85">main</text>
+  <line x1="16" y1="74" x2="336" y2="74" stroke="#006a90" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <circle cx="40" cy="74" r="6"/>
+    <circle cx="160" cy="74" r="6"/>
+    <circle cx="220" cy="74" r="6"/>
+    <circle cx="300" cy="74" r="6"/>
+  </g>
+  <circle cx="100" cy="74" r="7" fill="#006a90" stroke="#006a90" stroke-width="2"/>
+
+  <line x1="300" y1="82" x2="300" y2="124" stroke="#006a90" stroke-width="2" marker-end="url(#wjv-pr)"/>
+  <text x="290" y="108" fill="currentColor" fill-opacity="0.85" text-anchor="end">npm run build</text>
+
+  <rect x="168" y="128" width="184" height="72" rx="8" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="260" y="152" fill="#11171d" text-anchor="middle" font-weight="600">installed orch</text>
+  <text x="260" y="171" fill="#11171d" text-anchor="middle">dist/, agent prompts,</text>
+  <text x="260" y="187" fill="#11171d" text-anchor="middle">the /factory skill</text>
+
+  <!-- the branch forks from the merge base -->
+  <path d="M100 82 V292" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="110" y="214" fill="currentColor" fill-opacity="0.85">merge base: the policy</text>
+  <text x="110" y="230" fill="currentColor" fill-opacity="0.85">is read from this commit</text>
+
+  <!-- the judge acts on the worktree -->
+  <line x1="320" y1="202" x2="320" y2="288" stroke="#006a90" stroke-width="2" marker-end="url(#wjv-pr)"/>
+  <text x="310" y="256" fill="currentColor" fill-opacity="0.85" text-anchor="end">decides every gate</text>
+  <text x="310" y="272" fill="currentColor" fill-opacity="0.85" text-anchor="end">and stage transition</text>
+
+  <!-- the thing being judged -->
+  <rect x="8" y="292" width="344" height="414" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="20" y="314" fill="currentColor" font-weight="600">Job worktree, on its own branch</text>
+  <text x="20" y="331" fill="currentColor" fill-opacity="0.85">the thing being judged</text>
+
+  <g fill="#fafcfe" stroke="#555f69" stroke-width="1.2">
+    <rect x="20" y="346" width="120" height="76" rx="3"/>
+    <rect x="20" y="436" width="120" height="76" rx="3"/>
+    <rect x="20" y="526" width="120" height="76" rx="3"/>
+    <rect x="20" y="616" width="120" height="76" rx="3"/>
+  </g>
+  <g fill="#11171d" text-anchor="middle" font-family="ui-monospace, monospace">
+    <text x="80" y="388">src/</text>
+    <text x="80" y="478">factory.json</text>
+    <text x="80" y="560">.github/</text>
+    <text x="80" y="576">workflows/</text>
+    <text x="80" y="658">check.js</text>
+  </g>
+
+  <g fill="currentColor" fill-opacity="0.85">
+    <text x="152" y="362">runs only as the</text>
+    <text x="152" y="378">thing under test</text>
+    <text x="152" y="452">a change waits for</text>
+    <text x="152" y="468">a person to accept</text>
+    <text x="152" y="542">only a person</text>
+    <text x="152" y="558">merges this PR</text>
+    <text x="152" y="632">a script the</text>
+    <text x="152" y="648">policy runs</text>
+  </g>
+
+  <g fill="none" stroke-width="1.5">
+    <rect x="152" y="390" width="188" height="30" rx="15" stroke="currentColor" stroke-opacity="0.5"/>
+    <rect x="152" y="480" width="188" height="30" rx="15" stroke="#f0b35a" stroke-width="2"/>
+    <rect x="152" y="570" width="188" height="30" rx="15" stroke="#f0b35a" stroke-width="2"/>
+    <rect x="152" y="660" width="188" height="30" rx="15" stroke="currentColor" stroke-opacity="0.5"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="246" y="410">no say in the verdict</text>
+    <text x="246" y="500">stops for a person</text>
+    <text x="246" y="590">stops for a person</text>
+    <text x="246" y="680">named in the review</text>
+  </g>
+</svg>

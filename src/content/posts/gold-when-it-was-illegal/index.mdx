@@ -1,0 +1,104 @@
+---
+title: My plan held gold bullion in years it was illegal
+description: My retirement backtest held gold bullion from 1933 to 1974, when Americans couldn't legally own it. A two-row table tested what that hid.
+publishedAt: 2026-10-30
+series: finances
+seriesOrder: 5
+tags: [personal-finance, investing, simulation]
+authority: 'F:\github\retire-sim'
+hero:
+  src: ./hero.png
+  alt: "A price line crossing a shaded band marked 1933 to 1974, with a padlocked gold bar above"
+draft: false
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import GoldBanChart from "./gold-ban-chart.svg";
+import HoldableGate from "./holdable-gate-viz.svg";
+
+My retirement plan holds some gold for a window of years around the retirement date, then moves that share elsewhere, and the case for it comes from a backtest. [retire-sim](/retirement-simulator-ai-lab/) replays the plan through every historical start year since 1928 and counts the ones where the money lasts. A friend read about it and asked something I'd never thought to ask. In 1933 Americans were ordered to hand in their gold. Could the household in my backtest have held any?
+
+No. From 1933 until the last day of 1974, an American couldn't legally own gold bullion. My backtest held it through all of those years anyway, because nothing in the simulator knew there was a law. Testing what that meant for the plan took very little, and the rest of this post is what was left of the plan afterward.
+
+## What the law covered
+
+[Executive Order 6102](https://www.presidency.ucsb.edu/documents/executive-order-6102-forbidding-the-hoarding-gold-coin-gold-bullion-and-gold-certificates), signed in April 1933, required people to deliver their gold coin, gold bullion and gold certificates to the Federal Reserve, and paid them the official price of \$20.67 an ounce. The next year the official price was [reset to \$35](https://www.federalreservehistory.org/essays/gold-reserve-act), after the gold was already turned in. Private ownership stayed off limits for four decades, until [Executive Order 11825](https://www.archives.gov/federal-register/codification/executive-order/11825.html) lifted the restrictions on December 31, 1974.
+
+The 1933 order had exceptions, among them a small personal allowance of gold coin, coins with special value to collectors, and gold used in industry, the professions and art. My simulator models none of them. Its gold column is the bullion price, and the plan's gold follows that price, so the only question that matters here is whether a law-abiding household could have held bullion. In all forty-two calendar years from 1933 through 1974, it couldn't.
+
+## The fixed-price years were harmless. The climb out of them wasn't.
+
+The objection to gold backtests I already knew about is the peg: the government fixed gold's price for decades, so those years have no real market history. I'd looked at that one before, and it's the harmless half. With gold's price fixed and the price of everything else rising, gold lost most of its buying power between the mid-1930s and 1970. Holding it through those decades hurt the backtest, so those years weren't making the plan look better than it was.
+
+The part that did make it look too good is the end of the ban. Once the dollar's link to gold was cut in 1971, the price took off, and by the end of 1974 it was several times higher after inflation. Ownership was illegal for that entire climb. The ban lifted at a peak, and the price fell the following year.
+
+<Figure caption="Gold's price after inflation, year by year, from the same public yearly series the simulator replays. Inside the shaded span the line is dashed: those are prices, not returns an American household could have earned.">
+  <VizFigure
+    name="Gold's inflation-adjusted price from 1928 to 2025, with the 1933 to 1974 ownership ban shaded"
+    summary="Inside the ban the price steps up in 1933 and 1934, then slides for more than three decades to its lowest point in 1970, then climbs steeply from 1971 through 1974, ending the ban close to four times its 1970 level. After the ban the line falls in 1975, peaks in 1980, sinks until 2001, rises through 2012 and ends 2025 at its highest."
+    data={{
+      caption: "Gold price after inflation at year end (1927 = 1)",
+      columns: ["Year end", "Index", "Bullion legal to own that year"],
+      rows: [
+        ["1932", 1.32, "yes"],
+        ["1934", 2.17, "no"],
+        ["1970", 0.79, "no"],
+        ["1974", 3.01, "no"],
+        ["1980", 5.73, "yes"],
+        ["2001", 1.31, "yes"],
+        ["2012", 6.08, "yes"],
+        ["2025", 11.22, "yes"],
+      ],
+    }}
+  >
+    <GoldBanChart class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+That timing is what made the question dangerous for my plan in particular. The retirements a plan like mine struggles with are the ones that began in the 1960s. There's no crash in them, only a decade and more of inflation grinding down a portfolio that's also being spent. In the backtest, gold rescued those start years, and it did it with the 1971 to 1974 climb, which arrived just as those retirees were running low. If nobody here could have ridden that climb, the rescue could never have happened, and the rescue was my whole stated reason for the gold.
+
+## Testing it took a two-row table
+
+The tempting fix is to edit the price series: flatten the banned years, or delete them. I didn't want that, because the series comes from a public source and gets refreshed, and a doctored column is a thing I'd have to remember I doctored. The law was a fact about the investor, not about the price, so the rule went on the investor, as a short table of the years each metal couldn't be owned:
+
+```ts
+// inclusive calendar-year spans in which the asset could not be privately owned
+export const UNHOLDABLE: Partial<Record<Asset, [number, number]>> = {
+  gold: [1933, 1974],
+  silver: [1934, 1937],
+};
+```
+
+One function of about thirty lines reads that table. Before the simulator grows the portfolio for a given year, it passes that year's allocation, the plan's mix of holdings, through the function. In a year when an asset was banned, the asset's share is spread over whatever else the plan holds, in proportion. In every other year the allocation comes back untouched.
+
+<Figure caption="The rule sits between the plan and the year's returns. It changes what the household is allowed to hold that year and nothing else.">
+  <VizFigure
+    name="The holdability rule applied to a banned year and a legal year"
+    summary="Two panels, each read top to bottom. In 1970, inside the ban, the plan asks for stock plus a slice of gold, the gate is closed, and the household ends up holding stock only, with gold's share spread over the rest. In 1980, with ownership legal again, the gate is open and the same allocation passes through unchanged. The gold price history is not edited in either case."
+  >
+    <HoldableGate class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+Silver is in the table because the same question applies to it: for a few years in the mid-1930s, silver bullion had to be turned in too.
+
+The function has a stricter setting. It moves the banned share into Treasury bills, which are close to cash, instead of spreading it. That's the harshest reasonable reading of "you were forced to sell." The simulator also has two engines, a fast one and a slower one that tracks individual accounts. Both call the same function, so one can check the other. And tests cover the function's edge cases: a legal year returns the very same allocation, a banned year redirects it, and a plan holding nothing but banned assets falls back to bills.
+
+That's all that changed before I re-ran every start year.
+
+## Same plan, different reason for the gold
+
+The rescue of the 1960s retirements went away. All of it had been the 1971 to 1974 climb. Gold was legal again right after the ban, but those years came too late: they didn't save the 1960s retirements on their own. And the price reset that followed the 1933 order, where my friend's question started, barely mattered. So the backtest I'm reading now is less flattering than the one I'd been reading.
+
+The plan didn't change. Same window of years, same share of gold, same place for it to go afterward. What the re-run showed is why:
+
+- None of the plan's other holdings rescues the 1960s either. I checked them: bonds, bills, inflation-linked bonds, real estate. Silver does on paper, but a third of that comes from one squeeze year, 1979, when its price spiked. Those start years are just hard.
+- Gold still has a case in years when anyone could own it. Its run in the 2000s helps the retirements that began around the dot-com crash, and every year of that run was legal.
+- In the runs of my own household's plan, the version with gold was never worse than the same plan without it.
+- Counting only the years gold was legal to own, the result is about the same across a wide range of gold shares. That's a reason to leave the share alone. It isn't proof I picked the best one.
+- The simulator's two engines, which check each other, agreed closely.
+
+So it's the same plan with a different reason for the gold. I used to hold it as the cure for the 1960s. Now I hold it because it helps in the one modern stretch where it was needed and legal, it never left the plan worse off, and none of the plan's other holdings does that job better. That's a smaller claim, and all of it rests on years when owning gold was legal.
+
+Here's what I'd pass on. A price series tells you what something cost. It doesn't tell you whether you could have owned it, bought it at that price, or kept it. My friend's question cost one sentence to ask and a two-row table to answer.

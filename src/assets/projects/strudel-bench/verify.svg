@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="270" viewBox="0 0 520 270" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the request -->
+  <text x="24" y="30" fill="currentColor" opacity="0.8">Asked for</text>
+  <rect x="96" y="10" width="124" height="30" rx="15" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="158" y="30" text-anchor="middle" fill="#11171d" font-weight="600">much darker</text>
+  <!-- the report -->
+  <rect x="24" y="54" width="472" height="166" rx="10" fill="#fafcfe" stroke="#555f69" stroke-width="2"/>
+  <text x="42" y="82" fill="#11171d" font-weight="700" letter-spacing="1.500">VERIFY</text>
+  <text x="478" y="82" text-anchor="end" fill="#555f69" font-size="12">spectral centroid, rendered audio</text>
+  <path d="M42 94 H478" stroke="#555f69" stroke-width="1" stroke-dasharray="3 3"/>
+  <!-- before -->
+  <text x="42" y="124" fill="#555f69">before</text>
+  <rect x="104" y="110" width="290" height="18" rx="4" fill="#555f69" opacity="0.35"/>
+  <text x="478" y="124" text-anchor="end" fill="#11171d">1406 Hz</text>
+  <!-- after -->
+  <text x="42" y="158" fill="#555f69">after</text>
+  <rect x="104" y="144" width="31" height="18" rx="4" fill="#006a90"/>
+  <text x="478" y="158" text-anchor="end" fill="#11171d" font-weight="700">149 Hz</text>
+  <path d="M42 176 H478" stroke="#555f69" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M44 198 L49 203 L58 192" fill="none" stroke="#006a90" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="202" fill="#11171d">brightness moved the way you asked</text>
+  <text x="260" y="248" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">When the number doesn't move, it says "NOT verified".</text>
+</svg>

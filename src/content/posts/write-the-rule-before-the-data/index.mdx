@@ -1,0 +1,207 @@
+---
+title: Write the rule before the data
+description: Throughput rose 48%, and the rule I'd committed beforehand still said no, because quality slipped. A second try got orch to two tickets at a time.
+publishedAt: 2026-12-05
+series: orch
+seriesOrder: 7
+tags: [ai-assisted-coding, developer-tools, code-quality, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: "A clipboard with five ticked lines and a clock badge beside a chart of empty dashed bars"
+draft: false
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import RuleTimeline from "./rule-timeline.svg";
+import OverlapScoreboard from "./overlap-scoreboard.svg";
+import LoadFailure from "./load-failure.svg";
+
+[orch](https://github.com/jonborchardt/orch) is the command-line program I use to take tickets from a backlog to verified merges with Claude Code sessions; [the first post](/give-claude-code-a-backlog/) follows one ticket through it. A job is one ticket's run through orch's stages, from spec to merge. The controller is the long-running orch process, ordinary code with no AI in it, that works the queue and starts each agent. Verification is orch running the repository's own checks, such as tests and lint, on a job's change. Once it worked, I wanted it faster, and "faster" is a goal where I can talk myself into any result. So for the speed questions in this post, I wrote down how the answer would be judged and committed that to the repository before the experiment ran. The first time I did it, throughput rose 48%, and the rule still said no, because quality counts got worse. A second try is what got orch to two tickets at a time.
+
+That's how I run every repository of mine today. The first try starts a second ticket while the first waits for CI. It measured faster, and the rule turned it down. The second try runs two Claude Code sessions at the same time, and it's the one I use. Its rule hasn't had enough data to give a verdict, so orch's default is still one ticket at a time and two is a setting you turn on.
+
+## orch had no test for speed, so I added one
+
+A decision record is a dated note in orch's repository giving a design rule and its reason. The records keep a short list of fit criteria, and a feature has to meet at least one of them without disproportionately weakening the others. None of them was about time, so a change whose only benefit was speed had nothing to pass. I added a fifth:
+
+> 5. **Delivers more**: more useful, verified work reaches the base branch per unit of elapsed time.
+
+The base branch is usually `main`. The same record gives the baseline: for jobs the controller ran and merged without a person, the median time from job creation to merge was 59 minutes, one ticket at a time per repository. The criterion came with its own condition:
+
+> **How to apply.** A throughput claim needs a measurement, before and after, from recorded events (`orch`'s own metrics once they exist), not an expectation. A feature that is faster only because a gate runs less often, or on weaker evidence, fails the test.
+
+A gate is a check the program runs before it lets a job move to the next stage. Skipping checks doesn't count as speed.
+
+## The first rule was committed before the mode ran
+
+The first try was CI overlap. After a job pushes its change it waits for CI on GitHub, and during that wait no Claude Code session is running (the timeline in the first post shows the gap). A second ticket of the same repository could start in that gap. The setting is `maxJobsInFlight`. It defaults to 1, and at 2 this mode still runs only one Claude Code session at a time, because the first job is only waiting.
+
+Before the mode could be switched on, I committed a decision record with a baseline and a section called "How a gain is judged". The measure is "verified tickets delivered per controller-active hour": tickets whose job ended in a verified merge, over the hours the controller was running. Seven things are counted against it, all read from the same `orch metrics` output. Four are work done twice or thrown away: added base integration (merging the base branch into a job's work), re-verification, repeated work and discarded work. Three are signs of trouble: interventions (a person stepping in), the verification failure rate, and the corrective-ticket rate (a corrective ticket is a later ticket recorded as fixing something an earlier merged job caused). Two of its rules for the comparison:
+
+> - **A gain that costs assurance or code quality is not a gain.** More tickets per hour with a worse verification failure rate, more interventions, or more corrective tickets is a negative result, and the report says so.
+> - **No gain is predicted here.** This record states a baseline and a method. Whether the mode delivers more is not known until ticket 0291 measures it; the corrective-ticket rate reads 0 partly because few causes are recorded yet, so it is a weak signal until more are.
+
+Ticket 0291 is the report that would do the measuring. The mode became switchable only after that commit, and its first run came later still. The record already held the baseline, as it should: 0.47 delivered per active hour, over 20 tickets. What didn't exist yet was a single number from the new mode. Those two rule bullets haven't been edited since.
+
+The timeline below shows that order, along with the verification lock and CPU load, which come up later.
+
+<VizFigure
+  name="The order of the rules and the data they judged"
+  summary="Each judging rule was written down before the mode it judges produced data: the throughput criterion first, then the first rule, committed before the first controller run with two jobs in flight, and the second rule after the first verdict."
+>
+  <RuleTimeline class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
+</VizFigure>
+
+## It measured 48% more, and the rule said no
+
+Then the report came in. With two jobs in flight orch delivered 0.74 tickets per active hour, over 25 tickets. In the comparison window with one in flight it had delivered 0.50, over 27. (That's the baseline's window, extended to the moment the new mode landed.) Time to merge got shorter too, at the median and at the 90th percentile.
+
+The report names four measures as worse. Three are on the rule's list: corrective tickets went from 0 of 27 to 3 of 25, jobs that didn't finish unattended from 2 of 27 to 4 of 26, and failed verification runs from 2 of 73 to 3 of 68. The fourth is a quality measure the report added: jobs where a reviewer raised a blocking finding (one that must be answered before merging) went from 4 of 27 to 7 of 25. Other counts improved, such as intervention events, from 5 to 1. The rule doesn't net good against bad: any worse quality count makes the result negative. The decision record applies the sentence I'd written before the mode ran:
+
+> **CI overlap: stays opt-in, not removed.** The throughput gain is not accepted, because assurance and quality measures worsened [...], so by the rule of [the record that holds it] the result is negative. It is provisional, on 25 to 27 jobs per view.
+
+"25 to 27 jobs per view" is the size of the two groups compared.
+
+<VizFigure
+  name="CI overlap result: the primary measure and the counts the report names as worse"
+  summary="Delivered tickets per controller-active hour rose from 0.50 with one job in flight to 0.74 with two, 48% more. Four counts the report names as worse moved by one to three events each (the three failed verification runs with two in flight all passed on rerun), and intervention events, blocking findings per job and time to merge improved."
+  data={{
+    caption:
+      "CI overlap report, orch's own repository: one job in flight (comparable window) against two jobs in flight",
+    columns: ["Measure", "One job in flight", "Two jobs in flight", "Direction"],
+    rows: [
+      [
+        "Delivered per controller-active hour (primary)",
+        "0.50 (27 tickets, 53.82 h)",
+        "0.74 (25 tickets, 33.66 h)",
+        "better",
+      ],
+      ["Corrective tickets, confirmed or inferred", "0 of 27", "3 of 25", "worse by 3"],
+      ["Jobs with any blocking review finding", "4 of 27", "7 of 25", "worse by 3"],
+      ["Jobs not finished unattended", "2 of 27", "4 of 26", "worse by 2"],
+      [
+        "Failed verification runs",
+        "2 of 73",
+        "3 of 68 (all 3 passed on rerun)",
+        "worse by 1",
+      ],
+      ["Intervention events", "5 over 27 jobs", "1 over 26 jobs", "better"],
+      ["Blocking findings per job", "0.59", "0.52", "better"],
+      ["Time to merge, median", "1.7 h", "1.5 h", "better"],
+      ["Time to merge, 90th percentile", "5.7 h", "3.3 h", "better"],
+    ],
+  }}
+>
+  <OverlapScoreboard class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
+</VizFigure>
+
+The 48% is a difference between two periods, not the size of an effect. The report says why:
+
+- It covers one repository and about two days of the new mode.
+- The tickets differed: one window was mostly features, the other an even split of bugs, features and chores.
+- The versions of orch differed, and so did the mix of models doing the building.
+- The three corrective tickets are blame inference, which orch's metrics reference defines as "the last commit to touch lines a bug fix changed, not proof that the job introduced the defect."
+
+A later record adds that the gain is "larger than the mode can explain": the mode only wins back time spent waiting for CI, and that wait was 17% of stage time.
+
+So the default stayed at 1 and the mode stayed in the code. The record's reason: "Removal would discard a mode that broke no invariant in its use; a person may keep a repository at 2 and the records keep measuring it." An invariant is a rule orch must always keep. I keep CI overlap switched on in my own repositories, as that sentence allows, so the records have something to measure. That's my setting, not a new verdict: the default is still 1, and the result stays negative until a measurement under the rule replaces it.
+
+Without the rule I'd have had a +48% and every reason to want it to be true. With it, the question of what three corrective tickets should cost had been answered before there were three.
+
+## The verification lock cost half a percent, so I left it alone
+
+The lock is a smaller case of the same habit: measure before deciding. orch runs one verification at a time per machine, and a file lock makes a second run wait its turn. I added it after watching parallel jobs run their test suites together; the record's reason is that "heavy suites under that load fail for reasons that are about the machine, not the code." Loosening that lock is an obvious way to go faster. Before designing anything, I measured what it cost.
+
+Over a little more than four days, the verification runs that recorded a wait (about three in four) waited a median of 0 seconds for the lock, and about a minute at the 90th percentile. In total, jobs waited about half an hour inside 97 hours of build time, which is 0.50%. The decision, with its counts:
+
+> The lock costs almost nothing: wait P90 63.5 s (177 of 244) and 0.50% of build time (81 of 116 build visits); overlap would trade that for a cost the data cannot show.
+
+The cost "the data cannot show" is what overlapping runs would do. With the lock on they never overlap, so nothing recorded can say. The lock stayed.
+
+The record has a section called "What would reopen this": over at least 100 runs, a 90th-percentile wait above 5 minutes, or wait above 5% of build time. I wrote those lines with the report, after seeing its data, so they don't count as a rule written before the data. They're a rule for the next look. Over the whole history, now that my repositories run two sessions at once, the 90th-percentile wait is 6.3 minutes, over its 5-minute line, and wait is just under 5% of build time. One line crossed is enough, so the question is open again. That reopens it and doesn't decide it: the lock is unchanged until a report measures what loosening it would cost.
+
+## The second try got to two at a time, under a stricter rule
+
+Back to running more at once. The second try runs tickets of one repository in parallel, each with its own Claude Code session. This is the mode that got orch to two at a time. The setting is `maxChildren`, and it's opt-in with a default of 1. It's a different question from CI overlap, where the second job works only while the first waits; here both work at once. So I wrote a new rule instead of reusing the first. The new record lists why the CI overlap result doesn't settle the new question, and one reason is a hole in the first rule itself:
+
+> - **The rule let one to three events decide.** It compares whole-group rates, so differences of one to three events on such samples made the result negative.
+
+A whole-group rate is one rate per group, such as 3 corrective tickets in 25 jobs. On groups this small, three events flip the answer. So after my own rule said no, I chose to pursue more parallel work anyway. The record doesn't say the first verdict was wrong. It says the first rule couldn't tell, and for this comparison it replaces that rule, before the new mode had run, with one that's stricter about sample size:
+
+> **Minimum sample.** A judgement needs at least 20 merged deliveries in each compared group at the same number of live children, and at least 20 verification runs in each load group. Inside such a sample, a difference of 3 events or fewer reads **"not shown"**, never "worse". Below the minimum nothing is judged. The 20 is the threshold the [CI overlap verdict] record already uses; the 3 is the size of the differences that decided it (1 to 3 events).
+
+The 20 it borrows is from the CI overlap verdict, which asks for at least 20 merged jobs before the question is looked at again. The first rule itself named no minimum. "Live children" are the Claude Code sessions running at once, and a "load group" sorts verification runs by what else was running beside them. The rule also changes what is compared. It no longer sets parallel work against one job at a time. It sets tickets of one repository in parallel against tickets of different repositories in parallel, at the same number of sessions.
+
+The 20 and the 3 are applied by hand in a report, not by code. What the code does is print every rate with its counts and print an empty group as `n/a` (that's [Every rate as n of m](/every-rate-as-n-of-m/)), so anyone can check whether a gap is 3 events or fewer. One side of the comparison has plenty of data: tickets of one repository at two sessions have 88 deliveries and 246 verification runs. The other side doesn't. Work across repositories at two sessions has 4 deliveries and 16 verification runs, where the rule asks for 20 of each. So the second rule's answer is still that nothing is judged.
+
+orch got to two at a time anyway, and I run two sessions on every repository of mine. The first verdict still stands for CI overlap. It doesn't block this mode, because it never showed that running two at once caused the trouble. None of the trouble in the CI overlap result was on jobs that overlapped: the three corrective tickets were on two jobs that never ran beside another, and the interventions had causes unrelated to running two at once. orch also already ran sessions side by side across repositories. Two tickets of one repository share one more thing, the base branch, so the mode keeps merges one at a time, and a job whose base moved has to pass its checks again on the new head before it delivers. No gate is skipped. What's still pending is the default: it stays at 1 until the second rule has its 20 on both sides.
+
+## Checks fail more often on a busy machine, in small counts
+
+One more question had its bar written before its data: do checks fail more often on a busy machine? orch records how busy the CPUs are at the start of a verification run, as one one-second sample. About one run in ten failed when it started with under half the CPU time busy, about one in six at 50 to 80% busy, and about one in three at 80% or more.
+
+Those shares pool every repository, and that overstates it. A second repository fails a quarter of its runs even on a quiet machine, and it makes up about two in five of the busy runs but only about one in five of the quiet ones, so it pulls the busy rate up. Split by repository, failures still rise with load in both, and the counts get small: fewer than 20 failures across the two busy buckets.
+
+<VizFigure
+  name="Verification failure rate by CPU load at the start of the run, pooled and by repository"
+  summary="Pooled over all repositories the failure rate climbs from about one run in ten on a quiet machine to about one in three on a busy one. Split by repository the rise is still there, from about one in twenty to about one in five in orch and from a quarter to more than half in a second repository, on fewer than 20 failures across the two busiest buckets. The table has the counts."
+  data={{
+    caption:
+      "Failed verification runs by share of CPU time busy in a one-second sample at the start of the run, whole history",
+    columns: ["Scope", "CPU busy at start", "Failed runs", "Runs", "Failure rate"],
+    rows: [
+      ["All repositories", "under 50%", 62, 637, "9.7%"],
+      ["All repositories", "50 to 80%", 8, 49, "16.3%"],
+      ["All repositories", "80% or more", 19, 55, "34.5%"],
+      ["orch", "under 50%", 27, 490, "5.5%"],
+      ["orch", "50 to 80%", 2, 34, "5.9%"],
+      ["orch", "80% or more", 7, 33, "21.2%"],
+      ["A second repository", "under 50%", 30, 119, "25.2%"],
+      ["A second repository", "50 to 80%", 4, 9, "44.4%"],
+      ["A second repository", "80% or more", 12, 21, "57.1%"],
+    ],
+  }}
+>
+  <LoadFailure class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
+</VizFigure>
+
+The lock report's reading at the time was "Load goes with failure in one repository and one check". The lock decision wrote down in advance what would make it more than one repository's pattern: at least 30 busy runs in each of two repositories, both failing at least twice as often as when quiet. The second repository is still short of 30 busy runs, so that bar isn't met and I'm not claiming a general effect.
+
+None of this is why verification runs one at a time. The lock is older than the first load figure. And with the lock on, two verification runs never overlap, so these numbers can't say what overlapping them would cost. They point the same way as what I saw when I added the lock, but what decided the lock was its price.
+
+## None of this works without the records
+
+Every rule in this post names a number, and orch was already recording what each number is computed from before I asked the question:
+
+- **Events.** Each move a job makes is written to an event log in the same transaction as the move. [The agent asks, the state machine decides](/the-agent-asks-the-state-machine-decides/) covers how.
+- **Verification runs.** orch runs every check itself, so each run is a row with a start, an end and a result. That's [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/).
+- **Controller sessions.** The controller logs its own sessions, which is where the active hours come from.
+
+`orch metrics` only reads those records. It adds no instrumentation of its own and estimates nothing, and it prints each value with how many samples it has ([Every rate as n of m](/every-rate-as-n-of-m/)).
+
+That's what makes a rule written in advance possible. I could name "verified tickets delivered per controller-active hour" before the mode ran because the merge events and the session logs already existed, and the seven things counted against it were counts of rows orch was writing anyway. Where a record was missing, the question had to wait. The lock's cost and the effect of load couldn't be judged until orch wrote down each run's wait and CPU load, and about a third of verification runs have no load figure because they're older than the recording.
+
+If your agents don't leave records like these, start there. A rule about a number nobody records is an expectation, and the throughput criterion rules those out.
+
+## The rule I'd write now names its comparison window
+
+No single orch record has every part of the rule I'd write now, before flipping a setting. The primary measure and the counter-measures came from the first rule, the minimum sample and the "not shown" band from the second, and the reopening conditions from the lock and overlap decisions:
+
+```text
+Question          the change, and the setting that turns it on
+Primary measure   one number, its unit, and the output it is read from
+Counted against   what the gain may not cost, read from the same output
+Minimum sample    n per group; below it nothing is judged
+Not shown         a difference of k events or fewer has no direction
+Reopens           the readings that reopen the question
+Predicted gain    none
+```
+
+The part I'd add is the comparison window. My first rule said "comparable periods of real backlog work", and the report picked the window after the data existed. It was a defensible window, and it should have been named in the rule.
+
+The CI overlap record has its own list of reopening conditions, and it ends with the sentence I'd copy word for word: "Meeting them reopens the question; it does not decide it."
+
+Not every speed change I made got a rule like this, and only the ones that did are in this post. If you run agents unattended and want more out of them, write the rule in the repository and commit it, so it has a timestamp earlier than the first result. Expect it to have a hole. Mine had no minimum sample, and I only know that because the rule was sitting there when the result came in. Fix the hole before the next experiment, and leave the verdict you already have alone.
+
+orch itself is in [the orch repository on GitHub](https://github.com/jonborchardt/orch), and there's more about it on [the orch project page](/projects/orch/).

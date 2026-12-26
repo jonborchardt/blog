@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A price line crosses a wide shaded band marked 1933 to 1974; inside the band the line is dashed and a padlocked gold bar sits above it, and past the band the line turns solid and climbs</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the banned span -->
+  <rect x="400" y="40" width="540" height="480" fill="#deeef5" opacity="0.7"/>
+  <g stroke="#006a90" stroke-width="3" stroke-dasharray="10 10">
+    <line x1="400" y1="40" x2="400" y2="520"/><line x1="940" y1="40" x2="940" y2="520"/>
+  </g>
+  <text x="424" y="90" font-family="IBM Plex Sans" font-size="34" fill="#555f69">1933</text>
+  <text x="916" y="90" font-family="IBM Plex Sans" font-size="34" fill="#555f69" text-anchor="end">1974</text>
+
+  <!-- baseline and faint year ticks across the whole field -->
+  <line x1="0" y1="520" x2="1500" y2="520" stroke="#d9dfe3" stroke-width="3"/>
+  <g stroke="#d9dfe3" stroke-width="3">
+    <line x1="100" y1="520" x2="100" y2="540"/><line x1="250" y1="520" x2="250" y2="540"/><line x1="550" y1="520" x2="550" y2="540"/><line x1="700" y1="520" x2="700" y2="540"/><line x1="850" y1="520" x2="850" y2="540"/><line x1="1000" y1="520" x2="1000" y2="540"/><line x1="1150" y1="520" x2="1150" y2="540"/><line x1="1300" y1="520" x2="1300" y2="540"/><line x1="1450" y1="520" x2="1450" y2="540"/>
+  </g>
+
+  <!-- price before the order: solid -->
+  <polyline points="0,432 90,430 180,434 270,428 340,436 400,410" fill="none" stroke="#006a90" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- price inside the ban: dashed, a step up, a long slide, then the jump -->
+  <polyline points="400,410 430,372 460,350 520,356 580,376 640,398 700,412 760,424 810,432 850,440" fill="none" stroke="#555f69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 16"/>
+  <polyline points="850,440 875,412 900,350 920,300 940,262" fill="none" stroke="#f0b35a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 16"/>
+  <!-- price after: solid again -->
+  <polyline points="940,262 960,318 990,330 1020,250 1050,170 1080,240 1120,270 1170,320 1220,370 1260,390 1300,330 1340,250 1370,180 1400,210 1440,170 1500,96" fill="none" stroke="#006a90" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- the gold bar nobody could hold -->
+  <path d="M560,290 L590,200 L750,200 L780,290 Z" fill="#f0b35a" stroke="#11171d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M590,200 L610,176 L770,176 L750,200 Z" fill="#f0b35a" stroke="#11171d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M750,200 L770,176 L798,262 L780,290 Z" fill="#f0b35a" stroke="#11171d" stroke-width="5" stroke-linejoin="round"/>
+  <!-- padlock -->
+  <path d="M648,238 L648,222 A22,22 0 0 1 692,222 L692,238" fill="none" stroke="#11171d" stroke-width="9" stroke-linecap="round"/>
+  <rect x="634" y="236" width="72" height="50" rx="8" fill="#11171d"/>
+  <circle cx="670" cy="258" r="7" fill="#fafcfe"/>
+  <rect x="667" y="260" width="6" height="14" fill="#fafcfe"/>
+</svg>

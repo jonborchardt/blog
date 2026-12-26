@@ -1,0 +1,368 @@
+---
+title: A sound library an agent can search
+description: "I cut two Nine Inch Nails albums into 25,663 clips, wrote a row of text about each, and gave an agent two commands. How it searches, and how much to take."
+publishedAt: 2026-10-09
+series: strudel-bench
+seriesOrder: 8
+tags: [music, live-coding, ai-assisted-coding]
+authority: "E:\\github2\\strudel-pack"
+hero:
+  src: ./hero.png
+  alt: "Shelves of waveform tiles with one gap, and the missing tile above a slot in a song, by its license"
+draft: false
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import SoundBite from "@/components/blog/SoundBite.astro";
+import GridViz from "./grid-viz.svg";
+import ShopViz from "./shop-viz.svg";
+import FeelViz from "./feel-viz.svg";
+import disciplineDrums from "./audio/discipline-drums.wav";
+import disciplineBass from "./audio/discipline-bass.wav";
+import scream from "./audio/scream.mp3";
+import lyricFeel from "./audio/lyric-feel.mp3";
+import talkingSynth from "./audio/talking-synth.mp3";
+import droneBought from "./audio/drone-bought.mp3";
+import blackIceMix from "./audio/black-ice-mix.mp3";
+
+[strudel-bench](/a-language-on-top-of-strudel/) is my language on top of Strudel, the live-coding
+music language, and an agent writes the songs in it. A song is built from the language's own parts
+and sample packs, and now and then it has a gap those can't fill: a drone under a techno track, say,
+or one wordless human cry. I wanted the agent to be able to borrow a recording for that.
+
+The recordings exist. Nine Inch Nails released the multitracks of two albums, The Slip and Ghosts
+I-IV, under a Creative Commons license: 48 songs as 560 audio files called stems, one per instrument
+per song. Every count in this post is from those two albums.
+
+But an agent can't browse that folder. It can't listen, the stems have names like `LV` and `TR Vox2`,
+and every file is a whole song long. So I built a library next door, in its own repository,
+[strudel-pack](https://github.com/jonborchardt/strudel-pack). It cuts
+every stem into short clips, writes one row of text about each clip, and gives the agent two
+commands for borrowing, `find` and `export`. This post follows one clip from the library into a song.
+
+## Every source comes with its terms
+
+The library is cut from those two albums, and it can fetch more. It doesn't hold anyone else's
+audio. It holds a list, `packer/sources.json`, of releases that artists gave away to be remixed:
+where to download each one, its license, and the page that license was read from. Beyond The Slip
+and Ghosts I-IV the list has three more Nine Inch Nails sessions (Year Zero, The Hand That Feeds
+and Only), two Brian Eno and David Byrne multitracks, the Wired CD, and NASA's Apollo 10 and 11
+audio. Stocking the library from it is three commands to `packer`, the library's command-line
+program:
+
+```text
+> packer sources
+> packer fetch nin-year-zero --only survivalism
+> packer build stems/nin-year-zero
+```
+
+`sources` prints every row. `fetch` downloads one into a folder that git ignores and checks each
+file against the checksum archive.org publishes. `build` cuts it, and stamps every pack with that
+row's license instead of a default.
+
+Each row also says how far its clips may travel, in a column called `use`:
+
+| `use`      | What it means                                                           | On the list today                                                      |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `open`     | A public license or the public domain, read from the page the row names | The Slip, Ghosts I-IV, the Eno and Byrne songs, the Wired CD, Apollo   |
+| `granted`  | Given away to remix, no public license read, covered on my word         | Year Zero, The Hand That Feeds, Only                                   |
+| `personal` | Given away to remix, and no public license found                        | Two cues from The Social Network, How To Destroy Angels, Saul Williams |
+
+A `granted` row is treated as open, and the row carries the date I said so. A `personal` row is for
+this machine only. The list's own wording is "never commit a clip, never --deploy, never publish a
+render, until the owner of this repo decides otherwise", and the tool holds to it: a pack built from
+a `personal` source says so in its license file, and `export --deploy` refuses it.
+
+Not every release arrives as a folder of wav stems. The Apollo 11 audio is one long mp3, some of
+the Nine Inch Nails sessions are FLAC, and the Wired CD is whole mixes with no stems at all. On a
+branch I haven't merged as I write this, the cutter reads FLAC and mp3 as well as wav, and treats a
+loose audio file as a song with one stem, so a mission recording can be cut like a bass line. Until
+that lands, those downloads have to be converted by hand.
+
+## A pack is one song, cut into clips
+
+The library's unit is the pack: one song's stems, cut into clips. A clip is one of five kinds. Loops
+come in three lengths (`l1`, `l2` and `l4`, for one, two and four bars, a bar being one measure of
+the song), a `hit` is a burst of sound with a short tail, and a `ph` is a sung phrase with its
+transcript.
+
+Loops are most of the library, 24,109 of 25,663 clips, and cutting them took no beat detection. Each
+song's multitrack ships with a MIDI file that carries the tempo, the meter and the producers' own
+section markers. Every stem starts at bar 1, so the tempo alone says where each bar begins in the
+audio. The cutter steps along those bars one, two and four at a time. It keeps a window only when
+the stem is above -55 dB for at least 75% of it, which means the instrument is playing for most of
+the window. Here's the piano stem of Discipline, bars 37 to 92:
+
+<Figure caption="Discipline's piano stem on the song's bar grid, with the section markers from its MIDI file. Time runs down the page, and each column of boxes is one pass of the cutter.">
+  <VizFigure
+    name="Which one, two and four bar windows of a piano stem are kept as loops"
+    summary="Across bars 37 to 92 the piano plays in four passages: bars 43 to 50, 55 to 58, 67 to 80 and 83 onward. Every one-bar and two-bar window inside a passage is kept. The four-bar pass keeps only six of fourteen windows, and drops six others where the piano plays for only half the window, because the four-bar stride does not line up with where the passages start."
+  >
+    <GridViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+The four-bar column shows what a fixed grid costs: it misses a passage that starts between its
+lines. The piano plays through bars 55 to 58, but the four-bar windows run 53 to 56 and then 57 to 60. Each is only half full, so both are dropped. That passage is in the library as one-bar and two-bar loops and never as a four. The three
+passes also overlap, so the same bar is offered as an `l1`, inside an `l2` and maybe inside an `l4`.
+Nothing is deduplicated.
+
+A clip takes its section from the last marker at or before its first bar, so the labels are the
+producers' own words: `Chorus 2`, `Drm break`, `Full vx`. Hits are found by loudness instead of by
+the grid. Phrases come from running Whisper, a speech-to-text model, over the vocal stems and
+cutting wherever the singer pauses for more than half a second.
+
+Only The Slip and Ghosts I-IV ship that MIDI file. Most other releases have none, so the library keeps a
+tempo map for every song it can fetch: a small MIDI file with the tempo, the meter and, where the
+release gave them, the section markers. Each map records where its number came from. Most quote the
+release, such as a readme that says "Recorded at 91.9941 BPM 4/4 and in the key of G". Two were
+measured from the drum stem because the release states no tempo: The Hand That Feeds at 128 BPM and
+Only at 112, with the drum hits a few milliseconds off the grid at the start, middle and end of the
+song alike. Two songs have no map. Another Version of the Truth has two tempos and Saul Williams'
+Break has two meters, and neither release says where they change.
+
+On disk a pack is a folder of wav files plus four small text files. `pack.json` holds the license,
+the source, and each clip's length in bars. `strudel.json` is the sample map Strudel loads.
+`manifest.json` says where every clip came from: song, stem, bar, section, and a checksum of each
+source stem. The fourth is `LICENSE-ASSETS.md`. Here are two clips from the Discipline pack, both two bars from the
+first chorus:
+
+<SoundBite
+  label="Two loops from the Discipline pack"
+  note="Each is exactly two bars at 122 BPM, and repeats until you stop it."
+  clips={[
+    { src: disciplineDrums, label: "Discipline, drums, two bars of chorus 1", loop: true },
+    { src: disciplineBass, label: "Discipline, bass, two bars of chorus 1", loop: true },
+  ]}
+/>
+
+## Every clip is a row of text
+
+The catalog is one JSON file with a row per clip and 32 columns. This is the row for that drum loop,
+minus the file path and a few empty columns:
+
+```json
+{
+  "sound": "discipline_drums_l2_015",
+  "pack": "discipline", "title": "Discipline", "album": "The Slip", "bpm": 122.0,
+  "stem": "drums", "role": "drums", "kind": "l2", "bars": 2, "seconds": 3.934427,
+  "startBar": 31, "section": "Chorus 1", "rmsDb": -16.35, "peakDb": -3.54, "transcript": null,
+  "density": 0.61, "brightness": 0.55, "weight": 0.95, "space": 0.28, "articulation": 0.43,
+  "aggression": 0.99, "groove": 0.26, "variation": 0.37, "organicness": 0.24, "width": 0.37,
+  "feel": ["very massive", "dry", "very aggressive", "straight", "mechanical"],
+  "moods": ["hypnotic"]
+}
+```
+
+The top half is what the cutter knew: which song and stem, which bars, which section, how loud, and
+for a phrase, what was sung. The row of decimals is measured from the audio, and the names are
+strudel-bench's axes, the ones [the first post in this series](/a-language-on-top-of-strudel/) uses
+to set a part's density, brightness and weight. The meaning is different, though. In a song an axis
+is a knob position. Here it's a percentile: `weight: 0.95` means this loop keeps a larger share of
+its energy under 150 Hz than 95% of the clips in the library.
+
+The measurements are a Python port of the analyzer strudel-bench runs on its own rendered audio. The
+words in `feel` and `moods` are copied from the two vocabulary files behind
+[say darker](/say-darker/), the strudel-bench feature that edits a song in words. That way `dark` in
+a search here should mean what `darker` means in an edit there. I haven't tested that the two
+analyzers agree on the same audio. The port follows the original function by function, and that's
+all I can claim for it.
+
+A feel word appears when an axis sits in the bottom or top 35% of the library, and gains a `very` in
+the bottom or top 15%. A mood combines several axes at once, and a clip gets up to two moods, the
+ones it matches best.
+
+## The words are ranks, not judgments
+
+Because the words come from percentiles, each one lands on about the same share of the library,
+whatever the audio sounds like.
+
+<Figure caption="Share of the library's 25,663 clips carrying each feel word.">
+  <VizFigure
+    name="Share of clips carrying each feel word"
+    summary="Sixteen of the seventeen feel words land on about 35.5% of clips each, roughly 20% as the plain word and 15.5% with very in front. Straight is the exception at 52.6%, and narrow splits unevenly: 8.8% narrow against 26.9% very narrow."
+    data={{
+      caption: "Share of 25,663 clips carrying each feel word",
+      columns: ["Word", "Plain", "With very", "Total"],
+      rows: [
+        ["straight", "52.6%", "n/a", "52.6%"],
+        ["narrow", "8.8%", "26.9%", "35.7%"],
+        ["swung", "20.1%", "15.5%", "35.6%"],
+        ["sparse", "20.0%", "15.5%", "35.5%"],
+        ["dark", "20.1%", "15.4%", "35.5%"],
+        ["wide", "20.0%", "15.5%", "35.5%"],
+        ["human", "20.1%", "15.5%", "35.5%"],
+        ["bright", "20.0%", "15.5%", "35.5%"],
+        ["aggressive", "20.0%", "15.5%", "35.5%"],
+        ["massive", "20.0%", "15.5%", "35.5%"],
+        ["punchy", "20.0%", "15.5%", "35.5%"],
+        ["busy", "20.1%", "15.4%", "35.5%"],
+        ["dry", "20.0%", "15.5%", "35.5%"],
+        ["dreamy", "20.0%", "15.4%", "35.5%"],
+        ["smooth", "20.0%", "15.4%", "35.5%"],
+        ["mechanical", "19.9%", "15.5%", "35.4%"],
+        ["light", "18.4%", "16.9%", "35.4%"],
+      ],
+    }}
+  >
+    <FeelViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+A word is a claim about rank inside this library. It tells an agent which third of the clips to
+look at, not what the clip is. The moods are shakier. 7,296 clips are `happy`, which is 28% of two
+Nine Inch Nails albums. In strudel-bench, part of what makes a song happy is an axis called drive,
+and the library doesn't measure drive. So here `happy` comes down to brighter and punchier than the
+median clip. The words go wrong on clips like these:
+
+<SoundBite
+  label="Three clips and what the catalog says about them"
+  note="The first two are from Ghosts I-IV, the third from The Slip."
+  clips={[
+    { src: scream, label: "a held scream, tagged euphoric and happy" },
+    { src: talkingSynth, label: "a synth that Whisper transcribed as speech" },
+    { src: lyricFeel, label: "a sung line, tagged playful" },
+  ]}
+/>
+
+The first is a scream, and the catalog calls it `euphoric, happy` and `very smooth`. The second is
+the only phrase in all of Ghosts I-IV, which is an instrumental album. The library guesses each stem's
+role from its name, and this stem has `talking` in its name. So it was taken for a voice and handed
+to Whisper, and Whisper heard "Thank you for watching and don't forget to like, share and subscribe
+for more videos!" The third is a man singing "don't feel anything at all", tagged `playful`.
+
+The columns that hold up best are the ones read straight from the bar grid and the audio: section,
+bars and loudness. Role is only that guess from the stem's name, and 96 of the 560 stems fell
+through to `other`. The feel words
+narrow a search without ending it. I also haven't measured how good the search is.
+
+## Borrowing takes two commands, and one needs no audio
+
+The clips come to 18.2 GB, which doesn't belong in git. The catalog is 22 MB of JSON, which does.
+`find` reads only the catalog, so an agent can search from a fresh clone with no audio on the machine.
+Only `export` needs the wav files, and without them it says so and stops.
+
+<Figure caption="The library keeps its audio out of git and its catalog in. An export crosses into the song's repository as a folder.">
+  <VizFigure
+    name="From stems to a line in a song"
+    summary="The build turns 560 stems and one MIDI file per song into two things: a clip folder of 25,663 wav clips, 18.2 GB and outside git, and a catalog with one text row per clip, 22 MB and committed. The find command reads only the catalog. The export command copies chosen clips into the song repository as a folder holding the wav files, pack.json, strudel.json, manifest.json and LICENSE-ASSETS.md. The song names that folder in its packs list and then names a clip as a sample's sound."
+  >
+    <ShopViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+`find` takes `column=value` filters. Text columns match by substring and numeric ones take `<` and
+`>`. Here `packer` is asked for the loudest two-bar drum loops in Discipline's choruses:
+
+```text
+> packer find role=drums kind=l2 pack=discipline section=chorus --sort rmsDb --desc --limit 4
+sound                    pack        stem   role   kind  bars  section   rmsDb   feel                                                          moods            transcript
+discipline_drums_l2_015  discipline  drums  drums  l2    2     Chorus 1  -16.35  very massive, dry, very aggressive, straight, mechanical      hypnotic
+discipline_drums_l2_016  discipline  drums  drums  l2    2     Chorus 1  -16.41  busy, very massive, dry, very aggressive, straight, mechanic
+discipline_drums_l2_030  discipline  drums  drums  l2    2     Chorus 2  -16.41  busy, very massive, dry, very aggressive, straight, mechanic
+discipline_drums_l2_029  discipline  drums  drums  l2    2     Chorus 2  -16.42  very massive, dry, very aggressive, straight, mechanical      hypnotic, happy
+4 clips (first 4)
+```
+
+Each line is one clip: its name, where it came from, its loudness, then its feel and mood words.
+The same shape covers the other columns: `transcript=feel` searches what's sung, and
+`moods=ominous role=synth density="<.3"` asks for a sparse, ominous synth. `find` has one gap. When
+a search reaches its `--limit` it prints "(first 4)" and never the total, so 5 matches look the same
+as 5,000.
+
+`export` takes a destination, then clip names, filters, or both, and copies every clip that is
+named or that passes all the filters:
+
+```text
+> packer export <dest> discipline_drums_l2_015 discipline_bass_l2_009 "transcript=feel anything at all" pack=1-000-000 stem=lv
+4 clips, 2.7 MB -> <dest>  (pack.json, strudel.json, manifest.json, LICENSE-ASSETS.md)
+```
+
+That's the two clips named, plus the two phrases on the `lv` vocal stem of the song 1,000,000 whose
+transcript contains "feel anything at all". What arrives is a small pack of its own, with its paperwork inside. The exported `pack.json`:
+
+```json
+{
+ "deploy": false,
+ "license": "CC-BY-NC-SA-3.0",
+ "source": "Nine Inch Nails - The Slip multitracks (1,000,000, Discipline), https://www.nin.com/; cut by strudel-pack",
+ "samples": {
+  "discipline_drums_l2_015": { "bars": 2 },
+  "discipline_bass_l2_009": { "bars": 2 },
+  "1_000_000_lv_ph_012": { "bars": 1.927 },
+  "1_000_000_lv_ph_030": { "bars": 2.301 }
+ }
+}
+```
+
+`LICENSE-ASSETS.md` names the songs, the artist, the album and the terms, and `manifest.json`
+carries the full catalog row of every clip exported, so the record of where each clip came from
+travels with the audio.
+
+The agent learns all of this from an instructions file the library ships for agents: the columns, the kinds, the two
+commands, and how much to take. That last part reads: "Choose the fewest clips that do the job: one
+drum loop, one bass loop, a phrase, not a bank." It also says to print the shortlist with
+`--dry-run` and show it to me before copying anything.
+
+## In the song, a borrowed clip is a folder and one line
+
+On the strudel-bench side there's no install step. The exported folder goes under `samples/user/`,
+the song lists it in its header, and from then on a clip is a sound like any other. This is from
+[black-ice](/song-black-ice/), a techno track that borrows six clips:
+
+```js
+const drone = { sound: 'demon_seed_tone_l4_001', bars: 6, level: 1, brightness: .4, width: .6 };
+
+song({ /* ... */ cps: 132 / 240, key: 'A:minor', /* ... */ packs: ['black-ice-cuts', 'rooms'], /* ... */ }, [
+  section('bassline', 8, { role: 'develop', progression: 'i',
+    // ... drums, hats, bass, the motif
+    sample: drone,
+  }),
+```
+
+The folder is `black-ice-cuts` in the `packs` list, and the one line is `sample: drone`.
+
+`bars` says how many bars of this song the file should last, and the player sets the playback speed
+to make that true. Nothing is time-stretched, so a wrong number changes the speed and the pitch
+together. The library exported that drone with `bars: 4`, because it's four bars of Demon Seed. But
+Demon Seed counts six beats to the bar and black-ice counts four, both at 132 BPM, so four of its
+bars are six of mine. Left at 4, the drone would play one and a half times too fast and a fifth
+sharp, which is seven semitones too high. Seven of the 48 packs aren't in 4/4. The meter is in the
+pack's manifest and not in the catalog row, so the library's number can be wrong for my song, and
+every sample part in black-ice writes its own `bars`.
+
+Hits and phrases don't loop, so they go in as a line of plain Strudel code instead of a `sample`
+part. The scream from earlier is in
+black-ice too, where it swells in over a second and a half, runs through a low-pass filter and an
+echo, and plays once in each of four sections:
+
+```js
+const ahs = (mask, speed = 1) => voice(s(AH).mask(mask).speed(speed).attack(1.5).clip(3).release(2.5), .5).lpf(1800).pan(.45);
+```
+
+Here's the drone as it left the library, then four bars of black-ice with it underneath. In my render
+of those four bars it sits about 15 dB under the full mix.
+
+<SoundBite
+  label="A borrowed clip, alone and in the song"
+  note="The drone is quiet on its own, too. The second clip is four bars from the first payoff section of black-ice."
+  clips={[
+    { src: droneBought, label: "the Demon Seed drone, as exported" },
+    { src: blackIceMix, label: "black-ice, four bars, drone underneath" },
+  ]}
+/>
+
+The `"deploy": false` in the export is the last gate. A new pack plays on my machine and is left
+out of the public site build until I flip it, and the build won't ship a pack that has no license.
+The license file stays in the folder next to the audio, and the credit goes on the site's legal page
+and in each video's description.
+
+## The same shape works for other media
+
+If you have a pile of media an agent can't browse (stems, footage, scans), this is what I'd copy:
+write one row of text per item, with columns worth filtering on, and keep the rows in git and the
+bytes out.
+
+The code is in [the strudel-pack repository on GitHub](https://github.com/jonborchardt/strudel-pack),
+and there's more about strudel-pack on [the strudel-pack project page](/projects/strudel-pack/).

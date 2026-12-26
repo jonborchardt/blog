@@ -1,65 +1,154 @@
 ---
 title: "limner: a library that draws one person"
-description: "limner is a small JavaScript library I wrote that draws people: parameters in, a posed portrait out as SVG or canvas. What it can do, in a list."
-publishedAt: 2026-10-25
+description: "limner is a small JavaScript library I wrote that draws people: parameters in, a posed portrait out as SVG or canvas."
+publishedAt: 2026-10-08
 tags: [graphics, engineering]
 authority: 'E:\github2\strudle\limner'
+series: strudel-bench
+seriesOrder: 7
 hero:
   src: ./hero.png
-  alt: "A row of seven generated people shoulder to shoulder: a steampunk in a bowler hat, a red horned tiefling, a bespectacled gray-haired elf, a copper robot with glowing amber eyes at the center, a helmeted dwarf, a pale white-haired alien with a forehead gem, and a gold-mohawked bearded punk."
-draft: true
+  alt: "Seven generated people in a row, among them a tiefling, an elf, a copper robot, a dwarf and a punk"
+draft: false
 ---
 
 import Figure from "@/components/blog/Figure.astro";
 import crowd from "./crowd.png";
+import dressed from "./dressed.png";
+import figure from "./figure.png";
+import robot from "./robot.png";
+import casts from "./casts.png";
+import bustFigure from "./bust-figure.png";
+import expressions from "./expressions.png";
 
-limner is a small JavaScript library I wrote that draws one person. You hand it parameters and it hands back a posed portrait, as SVG or painted onto a canvas. It can also invent a plausible person of a given people from a seed. No dependencies, no build step, and it runs in Node, in a browser and inside a Worker.
+limner is a small JavaScript library I wrote that draws one person. (A limner is an old word for a portrait painter.) You hand it parameters and it hands back a posed portrait, as SVG or painted onto a canvas. It can also invent a believable person of a chosen kind (a dwarf, a robot, a punk) from a seed. limner calls each of those kinds of people a cast. It has no dependencies and no build step, and it runs in Node, in a browser and inside a Worker.
 
-It started as the code that draws the people in [strudel-bench](/a-language-on-top-of-strudel/)'s music videos and now lives in its own folder with its own tests. I wanted editorial vector illustration, not an avatar generator: tone before line, eyes drawn as sockets, noses modeled in shadow, and faces built from structural families and then perturbed, so two people differ in the bone and not only in the hair.
+It draws the people in the music videos for strudel-bench, [my language on top of Strudel](/a-language-on-top-of-strudel/), the live-coding music language. Six of the [programs that draw those videos](/the-music-video-is-computed-from-the-song/) use it, and it lives in its own folder with its own tests. I wanted it to look like magazine illustration, not an avatar generator. Shaded areas come before outlines, eyes are drawn as sockets and noses are modeled in shadow. Faces start from a handful of bone structures and are then varied, so two people differ in the bone and not only in the hair.
+
+## People from a seed
+
+`person({ cast: 'dwarves', seed: 7 })` is always the same dwarf. The generators underneath can take a seeded random-number state that you own, so a whole crowd comes out of one stream and is repeatable together. The [Crowd tab](https://jonborchardt.github.io/strudel-bench/limner.html#crowd) of the limner explorer, the live docs, draws a seeded crowd in your browser.
 
 <Figure caption="One person from each cast, plus three extras. Every cell is person({ cast, seed }) and nothing else." width="wide" zoom>
   <img
     src={crowd.src}
     width="1500"
     height="1312"
-    alt="24 generated busts in a six-by-four grid, one from each of limner's casts plus three extras: editorial, undead, dwarves, elves, humans and orcs; halflings, gnomes, tieflings, dragonborn, sci-fi and cyborgs; aliens, holograms, wastelanders, steampunks, gothic and noir; synthwave, punks, robots, a second editorial, a second alien and a second undead."
+    alt="24 generated busts in a six-by-four grid, one from each of limner's casts plus three extras"
   />
 </Figure>
 
-## Features
+## One face, many outfits
 
-- **Ops are the real output.** `portraitOps(params)` is the one computation: a flat list of a few hundred drawing ops. `toSvg` and `drawOn` are two renderers over the same list, so an animation can compute ops once per frame and paint them.
-- **A bust or a whole figure.** `renderPortrait` draws the bust, with every chin at the same height. `renderFigure` draws the standing body, shifted so every pair of feet lands on the same floor line.
-- **Invent people from a seed.** `person({ cast: 'dwarves', seed: 7 })` is always the same dwarf. The generators underneath take a random-number state you own, so a whole crowd comes out of one stream and reproduces together.
-- **One face, many outfits.** `archetype()` makes an identity: a person plus the wardrobe they own. `dress(identity, { expression, costume, hat, lighting })` puts them in something, and the face stays the same. A plain `person()` is a character with no wardrobe, so calling `dress` on one throws.
-- **Peoples, called casts.** Twenty-one at the time of writing: a default modern crowd (editorial), fantasy peoples (humans, dwarves, elves, orcs, halflings, gnomes, tieflings, dragonborn), future ones (scifi, cyborgs, robots, aliens, holograms) and genres and eras (undead, gothic, noir, synthwave, punks, steampunks, wastelanders). Each has a signature merged over every member, like an elf's ears or a dragonborn's muzzle, its own palettes and a set of named archetypes.
-- **Parts shared by tag, quarantined by pool.** Every top, hat, hairstyle, makeup and prop registers itself by name with tags. Generators pick through queries such as `parts('top', { any: ['everyday'] })`. A part tagged `only:undead` comes back only when a query asks for it, which is how one wardrobe serves every cast without a zombie's rot reaching an ordinary face.
-- **Anatomy is solved, not stated.** `ANATOMY` gives each race a stature relative to a human (a halfling is 0.52, a dragonborn 1.13) and its proportions in head heights, all as ranges. `buildOf(race)` searches inside those ranges until the drawn figure actually stands at that stature.
-- **Expressions and costumes.** Eighteen expressions, from grin and deadpan to the undead's hunger and dead stare, and twenty-nine costume families.
-- **Stances.** Named single-body poses: head tilt, turn, a dropped shoulder, what the hands hold. Placement belongs to the caller, not the stance (two stances still carry a placement offset, due to go before 1.0).
-- **Robots with machine features.** A robot's eyes, mouth, ears and nose are modes of the ordinary features (a lens or a visor, a grille or a speaker), driven by the same expression dials, so a robot still squints and grins.
-- **Lighting looks.** `dress(identity, { lighting: 'noir' })` puts anyone in hard light with the color drained out.
-- **Deterministic, with goldens.** Every face is a pure function of its parameters and every generated person a pure function of its seed. Golden fixtures pin what the generators invent and what the figure draws, so an accidental change to either shows up in a test.
-- **An explorer.** The [limner explorer](https://jonborchardt.github.io/strudel-bench/limner.html) has a control for every parameter, plus tabs for poses, peoples, a crowd, anatomy, expressions, costumes, parts and the raw ops. In the editor the URL hash is the face: [the editor's seed-7 dwarf](https://jonborchardt.github.io/strudel-bench/limner.html#editor/eyJzZWVkIjo3LCJmYW1pbHkiOiJhbnkiLCJ0aGVtZSI6ImR3YXJ2ZXMiLCJvdiI6eyJiYWNrZ3JvdW5kIjoiI2M4MTAyZSJ9fQ) is the same dwarf for anyone who opens the link.
-- **Contact sheets.** A command line sweeps any parameters across a labeled grid and prints each cell's hash, so the cell that looks right is a link straight back into the editor.
+`archetype()` makes an identity: a person plus the wardrobe they own. `dress(identity, { expression, costume, hat, lighting })` puts them in something, and the face stays the same. A plain `person()` has no wardrobe, so calling `dress` on one throws.
 
-The same identity, dressed six ways:
+<Figure caption="The same identity, dressed six ways. Left to right: at home, a grin in a black suit, deadpan in a hoodie and bucket hat, a smirk in a puffer and beanie, wide-eyed in denim and a felt hat, and a squint in a turtleneck under noir lighting." zoom>
+  <img
+    src={dressed.src}
+    width={dressed.width}
+    height={dressed.height}
+    alt="The same face six times, in six outfits and expressions, the last under gray noir lighting"
+  />
+</Figure>
 
-![The same face six times: at home in an orange top, grinning in a black suit, deadpan in a white hoodie and bucket hat, smirking in a puffer and beanie, wide-eyed in denim and a felt hat, and squinting in a turtleneck under noir lighting that turns the face gray and half shadowed. The bone structure and braids stay the same in every cell.](./dressed.png)
+## Peoples, called casts
 
-Seven peoples standing on one floor, each at the stature its anatomy row solves to:
+There's a default modern crowd (editorial), fantasy peoples (humans, dwarves, elves, orcs, halflings, gnomes, tieflings, dragonborn), future ones (scifi, cyborgs, robots, aliens, holograms) and genres and eras (undead, gothic, noir, synthwave, punks, steampunks, wastelanders). Each has traits every member shares, like an elf's ears or a dragonborn's muzzle, its own palettes and a set of ready-made identities you can ask for by name. The explorer's [Peoples tab](https://jonborchardt.github.io/strudel-bench/limner.html#peoples) shows every cast with its ready-made identities.
 
-![Seven full-length figures on one floor line, shortest to tallest: a halfling and a gnome at about half human height, a broad dwarf in a helmet, a human, an elf, a large tusked orc in a wide hat, and the tallest, a horned dragonborn.](./figure.png)
+<Figure caption="Two casts and the ready-made identities each ships with. Top row, the elves: silverleaf, nightbrook, ashwarden, moonsinger, fernstrider and dawnherald. Bottom row, the orcs: warChief, boneSinger, greyTusk, campRunner, ironJaw and marshWitch." zoom>
+  <img
+    src={casts.src}
+    width={casts.width}
+    height={casts.height}
+    alt="Two rows of six busts: narrow-faced elves with pointed ears above, gray-skinned tusked orcs below"
+  />
+</Figure>
 
-A robot through four expressions:
+## One wardrobe for every cast
 
-![A brass robot head four times: round amber lens eyes and a speaker mouth at rest; grinning, with the eyes closed to arcs; squinting, with lids cut across the lenses; and wide-eyed, with raised brow lines on the plating.](./robot.png)
+Every top, hat, hairstyle, makeup and prop registers itself by name with tags. Generators pick through queries such as `parts('top', { any: ['everyday'] })`. A part tagged `only:undead` comes back only when a query asks for it, so a zombie's rot never reaches an ordinary face. The [Parts tab](https://jonborchardt.github.io/strudel-bench/limner.html#parts) lists every part with its tags.
 
-## What it isn't
+## A bust or a whole figure
 
-- **It draws one figure.** No scene, no camera, no groups. A group portrait is your code calling limner once per person and placing the boxes; `eyeY` and `feetY` say where to line them up. The hero image above is seven portraits, one call each, placed side by side. For scenery in the same style, a second entry point, `limner/primitives`, exports the drawing primitives.
-- **It isn't a likeness tool.** You can steer it toward a photo by hand, but nothing in it looks at an image.
+`renderPortrait` draws the bust, with every chin at the same height. `renderFigure` draws the standing body, shifted so every pair of feet lands on the same floor line.
+
+<Figure caption="One person drawn both ways: renderPortrait on the left, renderFigure on the right." zoom>
+  <img
+    src={bustFigure.src}
+    width={bustFigure.width}
+    height={bustFigure.height}
+    alt="The same bearded man with glasses and a topknot as a bust and as a standing full-length figure"
+  />
+</Figure>
+
+## A height and a build for each race
+
+`ANATOMY` gives each race a stature relative to a human (a halfling is 0.52, a dragonborn 1.13) and its proportions in head heights, all as ranges. `buildOf(race)` searches inside those ranges until the drawn figure stands at that stature. The [Anatomy tab](https://jonborchardt.github.io/strudel-bench/limner.html#anatomy) shows every race's numbers beside the figure they produce.
+
+<Figure caption="Seven peoples standing on one floor, each at the height its race is given. Left to right: halfling, gnome, dwarf, human, elf, orc and dragonborn." zoom>
+  <img
+    src={figure.src}
+    width={figure.width}
+    height={figure.height}
+    alt="Seven full-length figures on one floor line, shortest to tallest, from a halfling to a dragonborn"
+  />
+</Figure>
+
+## Expressions and costumes
+
+Eighteen expressions today, from grin and deadpan to the undead's hunger and dead stare, and twenty-nine costume families. The [Expressions tab](https://jonborchardt.github.io/strudel-bench/limner.html#faces) puts every expression on one face, and the [Costumes tab](https://jonborchardt.github.io/strudel-bench/limner.html#costumes) shows every family.
+
+<Figure caption="Six of the expressions on one face. Left to right: deadpan, grin, openMouth, sneer, wideEyed and snarl." zoom>
+  <img
+    src={expressions.src}
+    width={expressions.width}
+    height={expressions.height}
+    alt="The same man's face six times, close up, from flat and neutral through a grin to a snarl"
+  />
+</Figure>
+
+## Stances
+
+Named single-body poses: head tilt, turn, a dropped shoulder, what the hands hold. Where the figure stands is up to your code, not the stance (two stances still shift the figure, and that's due to go before 1.0). They're all in the [Poses tab](https://jonborchardt.github.io/strudel-bench/limner.html#poses).
+
+## Robots with machine features
+
+A robot's eyes, mouth, ears and nose are the ordinary features in a machine form (a lens or a visor, a grille or a speaker). The same expression settings drive them, so a robot still squints and grins.
+
+<Figure caption="A robot through four expressions. Left to right: deadpan, grin, squint and wide-eyed." zoom>
+  <img
+    src={robot.src}
+    width={robot.width}
+    height={robot.height}
+    alt="A brass robot head four times: at rest, grinning, squinting and wide-eyed"
+  />
+</Figure>
+
+## Lighting looks
+
+`dress(identity, { lighting: 'noir' })` puts anyone in hard light with the color drained out.
+
+## The output is a list of drawing commands
+
+`portraitOps(params)` is the one computation: a flat list of a few hundred drawing commands, which limner calls ops. `toSvg` and `drawOn` are two ways to paint the same list, so an animation can compute ops once per frame and paint them. The [Ops tab](https://jonborchardt.github.io/strudel-bench/limner.html#ops) shows the list for a face and paints it both ways.
+
+## Same input, same picture
+
+Every face is a pure function of its parameters and every generated person a pure function of its seed. Saved reference outputs record what the generators invent and what the figure draws, so an accidental change to either shows up in a test.
+
+## The explorer
+
+The [limner explorer](https://jonborchardt.github.io/strudel-bench/limner.html) has a control for every parameter, plus tabs for poses, peoples, a crowd, anatomy, expressions, costumes, parts and the raw ops. In the editor the link stores the whole face, in the URL hash: [the editor's seed-7 dwarf](https://jonborchardt.github.io/strudel-bench/limner.html#editor/eyJzZWVkIjo3LCJmYW1pbHkiOiJhbnkiLCJ0aGVtZSI6ImR3YXJ2ZXMiLCJvdiI6eyJiYWNrZ3JvdW5kIjoiI2M4MTAyZSJ9fQ) is the same dwarf for anyone who opens the link.
+
+## Grids of variations
+
+A command draws a labeled grid that varies any parameters you name and prints each cell's hash, so the cell that looks right is a link straight back into the editor.
+
+## Where it stands
+
 - **It isn't on npm yet.** It's a folder in the [strudel-bench repository](https://github.com/jonborchardt/strudel-bench) under the MIT license. Import `limner/index.mjs` by path from a clone, or straight from the deployed site. Inside a module Worker it has to be imported by path anyway, because a Worker can't see the page's import map.
 - **It's pre-1.0.** It exports more names than it means to keep, and some will go before 1.0. Pin the commit you import from.
 
-The explorer is the fastest way in: pick a cast, drag a few sliders, and the URL hash is the face. If you draw something with it, I'd love to see it.
+The explorer is the fastest way in: pick a cast, drag a few sliders, and the URL is a link to the face you made. If you draw something with it, I'd love to see it.
+
+The code is in [the limner folder of the strudel-bench repository](https://github.com/jonborchardt/strudel-bench/tree/main/limner), and there's more about limner on [the limner project page](/projects/limner/).

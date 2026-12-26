@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>Eleven sample slots in a row, ten filled and one an empty dashed outline, under the words 10 of 11, with a short bracket spanning the ten and a longer one spanning all eleven</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the rest of the report: faint rows of samples running off both sides -->
+  <defs>
+    <g id="row">
+      <rect x="-20" y="0" width="44" height="44" rx="8"/><rect x="56" y="0" width="44" height="44" rx="8"/><rect x="132" y="0" width="44" height="44" rx="8"/>
+      <rect x="208" y="0" width="44" height="44" rx="8"/><rect x="284" y="0" width="44" height="44" rx="8"/><rect x="360" y="0" width="44" height="44" rx="8"/>
+      <rect x="436" y="0" width="44" height="44" rx="8"/><rect x="512" y="0" width="44" height="44" rx="8"/><rect x="588" y="0" width="44" height="44" rx="8"/>
+      <rect x="740" y="0" width="44" height="44" rx="8"/><rect x="816" y="0" width="44" height="44" rx="8"/>
+      <rect x="892" y="0" width="44" height="44" rx="8"/><rect x="968" y="0" width="44" height="44" rx="8"/><rect x="1120" y="0" width="44" height="44" rx="8"/>
+      <rect x="1196" y="0" width="44" height="44" rx="8"/><rect x="1272" y="0" width="44" height="44" rx="8"/><rect x="1348" y="0" width="44" height="44" rx="8"/>
+      <rect x="1424" y="0" width="44" height="44" rx="8"/>
+    </g>
+  </defs>
+  <g fill="#d9dfe3">
+    <use href="#row" y="38"/>
+    <use href="#row" x="-76" y="518"/>
+    <rect x="40" y="300" width="60" height="60" rx="10"/><rect x="116" y="300" width="60" height="60" rx="10"/><rect x="192" y="300" width="60" height="60" rx="10"/>
+    <rect x="1248" y="300" width="60" height="60" rx="10"/><rect x="1324" y="300" width="60" height="60" rx="10"/><rect x="1400" y="300" width="60" height="60" rx="10"/>
+  </g>
+  <g fill="none" stroke="#d9dfe3" stroke-width="4" stroke-dasharray="10 8">
+    <rect x="664" y="38" width="44" height="44" rx="8"/><rect x="1044" y="38" width="44" height="44" rx="8"/>
+    <rect x="588" y="518" width="44" height="44" rx="8"/><rect x="968" y="518" width="44" height="44" rx="8"/>
+  </g>
+
+  <!-- the line being read -->
+  <text x="750" y="232" text-anchor="middle" font-family="IBM Plex Sans" font-weight="600" font-size="128" fill="#11171d">10 of 11</text>
+
+  <!-- eleven samples: ten with a value, one without -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="6">
+    <rect x="340" y="300" width="60" height="60" rx="10"/><rect x="416" y="300" width="60" height="60" rx="10"/>
+    <rect x="492" y="300" width="60" height="60" rx="10"/><rect x="568" y="300" width="60" height="60" rx="10"/>
+    <rect x="644" y="300" width="60" height="60" rx="10"/><rect x="720" y="300" width="60" height="60" rx="10"/>
+    <rect x="796" y="300" width="60" height="60" rx="10"/><rect x="872" y="300" width="60" height="60" rx="10"/>
+    <rect x="948" y="300" width="60" height="60" rx="10"/><rect x="1024" y="300" width="60" height="60" rx="10"/>
+  </g>
+  <rect x="1100" y="300" width="60" height="60" rx="10" fill="#fafcfe" stroke="#f0b35a" stroke-width="7" stroke-dasharray="14 10"/>
+
+  <!-- n and m -->
+  <path d="M340 384 V402 H1084 V384" fill="none" stroke="#006a90" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340 428 V446 H1160 V428" fill="none" stroke="#11171d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,34 @@
+[
+  {
+    "out": "text-to-speech-as-an-instrument/audio/say-verse",
+    "song": "say.strudel",
+    "section": "verse",
+    "cycles": 4
+  },
+  {
+    "out": "text-to-speech-as-an-instrument/audio/say-drop",
+    "song": "say.strudel",
+    "section": "drop",
+    "cycles": 4
+  },
+  {
+    "out": "text-to-speech-as-an-instrument/audio/eleven-sparse",
+    "song": "eleven-forty-two.strudel",
+    "section": "sparse",
+    "cycles": 6
+  },
+  {
+    "out": "text-to-speech-as-an-instrument/audio/hell-level1",
+    "song": "levels-of-hell.strudel",
+    "section": "level1",
+    "cycles": 5
+  },
+  {
+    "out": "text-to-speech-as-an-instrument/audio/door",
+    "song": "someone-at-your-door.strudel",
+    "section": "door",
+    "cycles": 4,
+    "kbps": 96,
+    "mono": false
+  }
+]

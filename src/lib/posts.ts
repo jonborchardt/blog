@@ -38,6 +38,12 @@ export async function getSeriesPosts(id: SeriesId): Promise<Post[]> {
     .sort((a, b) => (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity));
 }
 
+/** Series with a post in this build: a series whose posts are all drafts shows in dev only. */
+export async function getSeriesIds(): Promise<SeriesId[]> {
+  const used = new Set((await getPosts()).map((p) => p.data.series));
+  return (Object.keys(series) as SeriesId[]).filter((id) => used.has(id));
+}
+
 export type Hero = { src: ImageMetadata; alt: string };
 
 // Series heroes are referenced from generated config as paths under src/assets/, so resolve them here.
@@ -45,6 +51,9 @@ const assetImages = import.meta.glob<ImageMetadata>(
   "/src/assets/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
   { eager: true, import: "default" },
 );
+/** An image under src/assets/, by its path below that folder. */
+export const asset = (path: string): ImageMetadata | undefined =>
+  assetImages[`/src/assets/${path}`];
 
 /** Series image: every series must configure its own hero in src/config/series.ts (never a post's). */
 export async function getSeriesHero(id: SeriesId): Promise<Hero> {
@@ -53,7 +62,7 @@ export async function getSeriesHero(id: SeriesId): Promise<Hero> {
     throw new Error(
       `series "${id}": no hero configured → draw one (create-hero skill), save it as src/assets/series/${id}.png (1500x600), and set hero in src/config/series.ts`,
     );
-  const src = assetImages[`/src/assets/${cfg.src}`];
+  const src = asset(cfg.src);
   if (!src)
     throw new Error(
       `series "${id}": hero.src "${cfg.src}" not found under src/assets/ → fix the path in src/config/series.ts`,

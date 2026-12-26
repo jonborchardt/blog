@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <!-- a dashboard window -->
+  <rect x="16" y="14" width="488" height="222" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M16 44 H504" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <circle cx="34" cy="29" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="48" cy="29" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="62" cy="29" r="4" fill="currentColor" opacity="0.4"/>
+  <!-- three stat tiles -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="2">
+    <rect x="34" y="62" width="142" height="92" rx="8"/>
+    <rect x="189" y="62" width="142" height="92" rx="8"/>
+    <rect x="344" y="62" width="142" height="92" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#11171d">
+    <text x="105" y="90" font-weight="600">Needs you</text>
+    <text x="260" y="90" font-weight="600">Running</text>
+    <text x="415" y="90" font-weight="600">Merged</text>
+  </g>
+  <g fill="#555f69" opacity="0.45">
+    <rect x="60" y="108" width="90" height="8" rx="4"/>
+    <rect x="60" y="126" width="60" height="8" rx="4"/>
+    <rect x="215" y="108" width="90" height="8" rx="4"/>
+    <rect x="215" y="126" width="72" height="8" rx="4"/>
+    <rect x="370" y="108" width="90" height="8" rx="4"/>
+    <rect x="370" y="126" width="50" height="8" rx="4"/>
+  </g>
+  <!-- a strip of finished jobs, a few needing a person -->
+  <g>
+    <g fill="#006a90">
+      <rect x="34" y="176" width="20" height="18" rx="4"/><rect x="64" y="176" width="20" height="18" rx="4"/><rect x="94" y="176" width="20" height="18" rx="4"/><rect x="124" y="176" width="20" height="18" rx="4"/>
+      <rect x="184" y="176" width="20" height="18" rx="4"/><rect x="214" y="176" width="20" height="18" rx="4"/><rect x="244" y="176" width="20" height="18" rx="4"/><rect x="274" y="176" width="20" height="18" rx="4"/>
+      <rect x="334" y="176" width="20" height="18" rx="4"/><rect x="364" y="176" width="20" height="18" rx="4"/><rect x="394" y="176" width="20" height="18" rx="4"/><rect x="424" y="176" width="20" height="18" rx="4"/>
+    </g>
+    <g fill="#f0b35a" stroke="#11171d" stroke-width="1.500">
+      <rect x="154" y="176" width="20" height="18" rx="4"/><rect x="304" y="176" width="20" height="18" rx="4"/><rect x="454" y="176" width="20" height="18" rx="4"/>
+    </g>
+  </g>
+  <text x="34" y="220" fill="currentColor" font-size="12" opacity="0.8">Every job on record: merged unattended, or stopped for a person</text>
+</svg>

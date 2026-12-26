@@ -3,13 +3,13 @@ title: A/B Testing From the Phone
 description: "Letting a coding agent build both versions while I vote on my phone with a long-press: the loop, what a day of verdicts showed, and where it breaks."
 publishedAt: 2026-10-25
 series: agent-built
-seriesOrder: 5
+seriesOrder: 6
 tags: [ai-assisted-coding, engineering, llm]
 authority: 'E:\github2\strudoodle'
 hero:
   src: ./hero.png
-  alt: "A phone showing two variant buttons, A and B, with a thumb pressing B while a laptop beside it deletes the losing branch"
-draft: true
+  alt: "A phone with variant buttons A and B, a thumb pressing B, and a laptop deleting the losing branch"
+draft: false
 ---
 
 import Figure from "@/components/blog/Figure.astro";
@@ -21,15 +21,15 @@ I recently spent a day settling product decisions for an Android app without rea
 
 ## Some decisions need a hand on the phone
 
-The app records audio and turns it into something you can play back and edit. Its tests cover the processing well. No test can say whether a count-in before recording helps or gets in the way, whether a live level meter is worth the space, or whether anyone will touch a volume slider per track. Those verdicts need a person holding the phone, using the real thing on their own input.
+The app is for making music. It records a take through the phone's mic, transcribes it into notes and drum hits, and plays them back as tracks you can edit. Its tests cover the processing well. No test can say whether a count-in (a few beats counted off before recording starts) helps or gets in the way, whether a live level meter is worth the space, or whether anyone will touch a volume slider per track. Those verdicts need a person holding the phone, using the app on their own input.
 
 Normally that person reads a design note or a diff, imagines the result, and answers. Imagining is the slow, unreliable part. With an agent doing the building, both versions can exist on the device in minutes, and the question becomes "which of these two do you prefer" instead of "do you think this would be good".
 
 ## The loop
 
-The agent works from a ledger: a markdown table of about a hundred ideas, ranked by how much each one helps the app's core job per line of code it costs. Every row names what A does and what B does before anything is built. In most rows A is "nothing": the app as it is today.
+The agent works from a ledger: a markdown table of about a hundred ideas, ranked by value for effort, so the ideas that help the app's core job most per line of code come first. Every row names what A does and what B does before anything is built. In most rows A is "nothing": the app as it is today.
 
-Exactly one row is under test at a time. The code has one switch, a `variant()` function that returns `a` or `b`, read wherever the two versions differ. On the phone, a small row under the main buttons shows both variants. A tap flips between them. A long-press on one is the vote.
+Only one row is under test at a time. The code has one switch, a `variant()` function that returns `a` or `b`, read wherever the two versions differ. On the phone, a small strip under the main buttons shows both variants. A tap flips between them. A long-press on one is the vote.
 
 <Figure caption="One test per lap. The laptop half is all agent; the phone half is all judgment.">
   <VizFigure
@@ -40,15 +40,15 @@ Exactly one row is under test at a time. The code has one switch, a `variant()` 
   </VizFigure>
 </Figure>
 
-The channel between us is the app's own log. Everything the app logs lands in a file on the phone that the agent can read over the debug bridge, so a vote is just a log line (`you: b`) the agent picks up on its next poll, every 20 to 30 seconds. The other direction is a broadcast intent the app turns into a `claude: …` line on its log screen. There's no server, no chat app and no account.
+The channel between us is the app's own log. The app has a log screen I can read and type into, and everything it logs also lands in a file on the phone. The agent reads that file from the laptop over Android's debugging connection (adb), the same link that installs the app. So a vote is a log line (`you: b`) that the agent picks up the next time it checks, every 20 to 30 seconds. To talk back, the agent sends the app a message over the same connection (an Android broadcast), and the app shows it as a `claude: …` line on the log screen. There's no server, no chat app and no account.
 
-When a new test is installed, the phone buzzes once on launch and logs which test it is, so I know there's something to judge without looking at the laptop. When the agent sees a vote, it deletes the losing code and the branch, so there's one code path again and nothing piles up behind flags. It never starts test N+1 before the verdict on test N.
+When a new test is installed, the phone buzzes once on launch and logs which test it is, so I know there's something to judge without looking at the laptop. When the agent sees a vote, it deletes the losing code and the `variant()` check that chose between the two, so there's one code path again and nothing piles up behind flags. It never starts the next test before I've voted on this one.
 
 The long-press came out of the loop itself. At first I typed `a` or `b` into the log screen, and the phone keyboard was the slowest step of every test. So voting moved onto the buttons my thumb was already on. The long-press writes the same log line I used to type, buzzes once, and shows "voted B" in the status line, so I know it landed.
 
-## One in four built features lost
+## 8 of 28 features lost once I held them
 
-In one day the loop touched 35 rows: 28 got a verdict, 4 were skipped and 3 were dropped without being built. Two pairs of rows only made sense together and were tested as one, so the 28 verdicts came from 26 tests.
+In one day the loop touched 35 rows, and 28 of them got a verdict. Four were skipped, because an earlier verdict had already settled them or, in one case, the test couldn't run on the phone. Three were dropped without being built. Two pairs of rows only made sense together and were tested as one, so the 28 verdicts came from 26 tests.
 
 <Figure caption="Ledger rows in the order they came up. Skipped and dropped rows never reached a vote.">
   <VizFigure
@@ -69,25 +69,16 @@ In one day the loop touched 35 rows: 28 got a verdict, 4 were skipped and 3 were
   </VizFigure>
 </Figure>
 
-Because A was usually "nothing", every A verdict was a feature built, installed, held, and then deleted. That happened 8 times out of 28: a count-in before recording, a beat flash while recording, a record-length setting, auto-stop on silence, overdubbing with headphones, a master volume and a volume per track. Each of those sounded reasonable in the ledger. In the hand they didn't earn their place, and nothing short of holding them would have shown me that.
+Because A was usually "nothing", every A verdict was a feature built, installed, held, and then deleted. That happened on 8 of the 28 rows: a count-in before recording, a flash on each beat while recording, a record-length setting, auto-stop on silence, overdubbing (recording a new track while the others play) with headphones, which was two rows tested as a pair, a master volume and a volume per track. Each of those sounded reasonable in the ledger. In the hand I didn't want any of them, and nothing short of holding them would have shown me that.
 
-Losers took their dependents with them. The first test was the count-in, and it lost. The next three ideas (tap tempo, a metronome, finding the downbeat from the count-in) leaned on it, so they were dropped without being built. A single verdict pruned a branch of the ledger.
+Losers took their dependents with them. The first test was the count-in, and it lost. The next three ideas (setting the tempo by tapping, a metronome, finding the first beat of the bar from the count-in) leaned on it, so that one verdict dropped all three without building them.
 
-Winners came back changed. The vote is one gesture, but I could type a sentence next to it, and often did. Re-recording a track was written as a long-press on the delete button; it shipped as its own button, with a confirm added to delete. That confirm made the next row, an undo for deletes, moot. The ledger records what actually shipped next to the verdict, and it's often not the B that was written down.
+Winners came back changed. The vote is one gesture, but I could still type a sentence into the log screen next to it, and often did. The ledger proposed re-recording a track by long-pressing its delete button. I asked for a separate re-record button instead, and a confirmation on delete. With the confirmation there, the next row, an undo for deletes, wasn't needed. The ledger records what shipped next to the verdict, and that's often not quite what the row first proposed.
 
 ## Where it falls short
 
-It isn't A/B testing in the statistical sense. There's one user, no randomization and no blinding. I know which variant is B, and I know the agent just spent effort building it. B won 20 of 28. Some of that is the ledger being ranked by value, and some is probably novelty: a new thing on the screen is more interesting than its absence for the first five minutes. The A wins are the more trustworthy verdicts for that reason.
+One test at a time is slow for a ledger of a hundred rows, and I'd keep the rule anyway, because two live tests make every verdict ambiguous. The agent also builds every B in full before I vote, and 8 of the 28 were thrown away. That wasted work costs me almost nothing, but it does cost agent time.
 
-One test at a time is slow for a ledger of a hundred rows, and I'd keep the rule anyway, because two live tests make every verdict ambiguous. The agent builds every B in full, including the quarter that get thrown away; that's cheap in agent time and nearly free in mine, but it isn't free. And I have to be reachable. Testing paused after the volume rows simply because I stopped; the switch was set to "no test" and the app ran as it was.
+## The agent does everything but decide
 
-## Borrowing it
-
-None of the pieces is a framework:
-
-1. **A ranked ledger**, each row with A and B written down before anything is built, and a status column that records what actually shipped.
-2. **One switch** in the code, read wherever the variants differ, with a way to turn testing off.
-3. **A vote that costs one gesture**, in the place you already use the product, landing somewhere the agent can read.
-4. **A way for the agent to talk back** in that same place, so you know a new test is live without checking a laptop.
-
-The split is what makes it work. The decision left to me is tiny: compare two concrete versions on the real device, on my own input, for a minute. Everything around that decision, which used to be most of the work, is the agent's. If you have an agent and a phone, you could run this tomorrow.
+The decision left to me is tiny: compare two concrete versions on the real device, on my own input, for a minute. Everything around that decision, which used to be most of the work, is the agent's, and that split is why it works. If you have an agent and a phone, you could run this tomorrow.

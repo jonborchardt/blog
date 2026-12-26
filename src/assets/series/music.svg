@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>strudel-bench marks sit like notes on a staff, each with a stem, one of them lit</title>
+  <defs>
+    <g id="note">
+      <path d="M96 48 V-120" stroke="#11171d" stroke-width="5" stroke-linecap="round"/>
+      <!-- the note head: the supplied strudel-bench mark (projects/strudel-bench/strudel-bench-icon.svg), unedited -->
+      <g transform="scale(3)"><rect width="32" height="32" rx="7" fill="#1c1c1c"/><path d="M5 20c3-9 6-9 9 0s6 9 9 0 4-6 4-6" fill="none" stroke="#2f6fed" stroke-width="3" stroke-linecap="round"/></g>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the staff -->
+  <path d="M0 180 H1500 M0 240 H1500 M0 300 H1500 M0 360 H1500 M0 420 H1500" stroke="#555f69" stroke-width="3" opacity="0.6"/>
+  <path d="M300 180 V420 M750 180 V420 M1200 180 V420" stroke="#555f69" stroke-width="3" opacity="0.6"/>
+
+  <!-- flanks: the songs before and after -->
+  <g opacity="0.35">
+    <use href="#note" x="30" y="342"/>
+    <use href="#note" x="150" y="192"/>
+    <use href="#note" x="1250" y="252"/>
+    <use href="#note" x="1400" y="342"/>
+  </g>
+
+  <!-- one note per song -->
+  <use href="#note" x="360" y="342"/>
+  <use href="#note" x="560" y="252"/>
+  <use href="#note" x="800" y="192"/>
+  <use href="#note" x="1010" y="282"/>
+
+  <!-- the one playing -->
+  <rect x="792" y="184" width="112" height="112" rx="28" fill="none" stroke="#f0b35a" stroke-width="8"/>
+</svg>

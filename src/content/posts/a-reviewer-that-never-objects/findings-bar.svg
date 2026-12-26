@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" font-family="system-ui, sans-serif" font-size="13">
+<rect x="8" y="12" width="230.4" height="40" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/><text x="123.2" y="37" fill="#11171d" text-anchor="middle" font-weight="600">133 real catches</text>
+<rect x="238.4" y="12" width="83.2" height="40" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/><text x="280.0" y="37" fill="currentColor" text-anchor="middle" font-weight="600">48</text>
+<rect x="321.6" y="12" width="10.4" height="40" fill="#f0b35a" stroke="currentColor" stroke-width="1.5"/>
+<rect x="8" y="72" width="12" height="12" fill="#deeef5" stroke="#006a90" stroke-width="1.2"/><text x="28" y="83" fill="currentColor" fill-opacity="0.9" font-size="12">133 real catches: fixed, and the same reviewer</text><text x="28" y="99" fill="currentColor" fill-opacity="0.9" font-size="12">passed the next round</text>
+<rect x="8" y="116" width="12" height="12" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2"/><text x="28" y="127" fill="currentColor" fill-opacity="0.9" font-size="12">48 fixed, and the same reviewer asked for</text><text x="28" y="143" fill="currentColor" fill-opacity="0.9" font-size="12">changes again</text>
+<rect x="8" y="160" width="12" height="12" fill="#f0b35a" stroke="currentColor" stroke-width="1.2"/><text x="28" y="171" fill="currentColor" fill-opacity="0.9" font-size="12">6 false alarms: 5 declined and approved</text><text x="28" y="187" fill="currentColor" fill-opacity="0.9" font-size="12">anyway, 1 never answered</text>
+</svg>

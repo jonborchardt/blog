@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A small factory sends cards out on a conveyor belt that loops through a checkpoint gate standing on its own base and back into the factory's own intake</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- the yard: faint ground, belts and sheds that carry on into the flanks -->
+  <path d="M-20 536 H1520" stroke="#d9dfe3" stroke-width="6"/>
+  <g fill="none" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 480 H330"/>
+    <path d="M1170 480 H1520"/>
+    <path d="M60 300 V250 L110 300 V250 L160 300 V250 L210 300 V380 H60 Z"/>
+    <path d="M1290 300 V250 L1340 300 V250 L1390 300 V250 L1440 300 V380 H1290 Z"/>
+    <path d="M135 380 V480 M1365 380 V480"/>
+  </g>
+  <g fill="#fafcfe" stroke="#d9dfe3" stroke-width="5">
+    <rect x="30" y="446" width="44" height="30" rx="4"/>
+    <rect x="230" y="446" width="44" height="30" rx="4"/>
+    <rect x="1226" y="446" width="44" height="30" rx="4"/>
+    <rect x="1426" y="446" width="44" height="30" rx="4"/>
+  </g>
+
+  <!-- the belt: out of the factory, around, and back into its own intake -->
+  <path d="M890 360 H1010 Q1070 360 1070 420 Q1070 480 1010 480 H490 Q430 480 430 420 Q430 360 490 360 H610" fill="none" stroke="#006a90" stroke-width="12" stroke-linecap="round"/>
+  <polygon points="1000,466 976,480 1000,494" fill="#fafcfe" stroke="#006a90" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="540,346 564,360 540,374" fill="#fafcfe" stroke="#006a90" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- cards riding the belt -->
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="4">
+    <rect x="930" y="322" width="46" height="32" rx="4"/>
+    <rect x="884" y="442" width="46" height="32" rx="4"/>
+    <rect x="570" y="442" width="46" height="32" rx="4"/>
+    <rect x="474" y="322" width="46" height="32" rx="4"/>
+  </g>
+  <g stroke="#555f69" stroke-width="4" stroke-linecap="round">
+    <path d="M940 334 H966 M940 344 H958"/>
+    <path d="M894 454 H920 M894 464 H912"/>
+    <path d="M580 454 H606 M580 464 H598"/>
+    <path d="M484 334 H510 M484 344 H502"/>
+  </g>
+
+  <!-- the factory -->
+  <rect x="838" y="150" width="34" height="110" fill="#fafcfe" stroke="#11171d" stroke-width="5"/>
+  <g fill="#d9dfe3">
+    <circle cx="866" cy="118" r="16"/><circle cx="894" cy="88" r="22"/><circle cx="932" cy="54" r="28"/>
+  </g>
+  <path d="M610 400 V220 L680 270 V220 L750 270 V220 L820 270 V220 L890 270 V400 Z" fill="#deeef5" stroke="#11171d" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="4">
+    <rect x="676" y="296" width="38" height="30"/><rect x="731" y="296" width="38" height="30"/><rect x="786" y="296" width="38" height="30"/>
+  </g>
+  <rect x="610" y="334" width="34" height="52" fill="#11171d"/>
+  <rect x="856" y="334" width="34" height="52" fill="#11171d"/>
+
+  <!-- the checkpoint: on its own base, outside the factory -->
+  <rect x="676" y="524" width="148" height="18" rx="4" fill="#11171d"/>
+  <path d="M700 524 V428 H800 V524" fill="none" stroke="#11171d" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="750" cy="428" r="24" fill="#f0b35a" stroke="#11171d" stroke-width="5"/>
+  <path d="M738 428 L747 438 L763 418" fill="none" stroke="#11171d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

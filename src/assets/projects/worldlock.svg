@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A phone on the curve of the Earth sights lines through the ground to city towers and up to the ISS</title>
+  <defs>
+    <linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="811" y1="313" x2="823" y2="173">
+      <stop offset="0" stop-color="#006a90"/><stop offset="1" stop-color="#deeef5"/>
+    </linearGradient>
+    <linearGradient id="t2" gradientUnits="userSpaceOnUse" x1="1079" y1="392" x2="1147" y2="264">
+      <stop offset="0" stop-color="#006a90"/><stop offset="1" stop-color="#deeef5"/>
+    </linearGradient>
+    <linearGradient id="t3" gradientUnits="userSpaceOnUse" x1="1262" y1="533" x2="1357" y2="444">
+      <stop offset="0" stop-color="#006a90"/><stop offset="1" stop-color="#deeef5"/>
+    </linearGradient>
+    <linearGradient id="t4" gradientUnits="userSpaceOnUse" x1="238" y1="533" x2="143" y2="444">
+      <stop offset="0" stop-color="#006a90"/><stop offset="1" stop-color="#deeef5"/>
+    </linearGradient>
+    <g id="star"><path d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#555f69"/></g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- sky: stars and the orbit, continuing into the flanks -->
+  <g opacity="0.45">
+    <use href="#star" x="90" y="110"/><use href="#star" x="230" y="250"/><use href="#star" x="60" y="380"/>
+    <use href="#star" x="330" y="90"/><use href="#star" x="520" y="170"/><use href="#star" x="900" y="60"/>
+    <use href="#star" x="1060" y="150"/><use href="#star" x="1290" y="90"/><use href="#star" x="1420" y="230"/>
+    <use href="#star" x="1330" y="330"/><use href="#star" x="1450" y="470"/><use href="#star" x="70" y="500"/>
+  </g>
+  <path d="M0 549 A880 880 0 0 1 1500 549" fill="none" stroke="#555f69" stroke-width="3" stroke-dasharray="10 12" opacity="0.7"/>
+
+  <!-- towers behind the limb of the Earth -->
+  <line x1="238" y1="533" x2="143" y2="444" stroke="url(#t4)" stroke-width="16" opacity="0.6"/>
+  <line x1="1262" y1="533" x2="1357" y2="444" stroke="url(#t3)" stroke-width="16" opacity="0.6"/>
+  <line x1="811" y1="315" x2="823" y2="173" stroke="url(#t1)" stroke-width="18"/>
+  <line x1="1079" y1="394" x2="1147" y2="264" stroke="url(#t2)" stroke-width="18"/>
+
+  <!-- the Earth, side on -->
+  <path d="M183 600 A700 700 0 0 1 1317 600 Z" fill="#deeef5" stroke="#006a90" stroke-width="5"/>
+  <g fill="none" stroke="#006a90" stroke-width="2.5" opacity="0.3">
+    <path d="M330 600 A560 560 0 0 1 1170 600"/>
+    <path d="M487 600 A420 420 0 0 1 1013 600"/>
+  </g>
+
+  <!-- sight lines: along the horizon, through the ground, and up -->
+  <g fill="none" stroke="#f0b35a" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round">
+    <path d="M424 313 L811 313"/>
+    <path d="M424 313 L1079 392"/>
+    <path d="M424 313 L1262 533" opacity="0.6"/>
+    <path d="M424 313 L690 140"/>
+  </g>
+
+  <!-- city dots where the towers stand -->
+  <g fill="#fafcfe" stroke="#11171d" stroke-width="4">
+    <circle cx="811" cy="313" r="9"/>
+    <circle cx="1079" cy="392" r="9"/>
+    <circle cx="1262" cy="533" r="8" opacity="0.6"/>
+    <circle cx="238" cy="533" r="8" opacity="0.6"/>
+  </g>
+
+  <!-- the phone, standing where you are -->
+  <g transform="translate(454 376) rotate(-25)">
+    <path d="M0 -14 V0" stroke="#11171d" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-38" y="-142" width="76" height="130" rx="12" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+    <path d="M-38 -52 Q0 -68 38 -52 V-24 Q38 -12 26 -12 H-26 Q-38 -12 -38 -24 Z" fill="#deeef5" stroke="#006a90" stroke-width="3"/>
+    <path d="M-14 -58 V-104" stroke="#006a90" stroke-width="7"/>
+    <path d="M14 -56 V-84" stroke="#006a90" stroke-width="5"/>
+    <circle cx="10" cy="-118" r="5" fill="#f0b35a"/>
+  </g>
+
+  <!-- the ISS on its orbit -->
+  <g transform="translate(704 131) rotate(-3)">
+    <rect x="-34" y="-9" width="20" height="18" fill="#006a90"/>
+    <rect x="14" y="-9" width="20" height="18" fill="#006a90"/>
+    <rect x="-14" y="-5" width="28" height="10" fill="#11171d"/>
+  </g>
+
+  <g font-family="IBM Plex Sans" font-size="24" fill="#11171d">
+    <text x="704" y="100" text-anchor="middle" fill="#555f69">ISS</text>
+    <text x="794" y="250" text-anchor="end">Tacoma 42 km</text>
+    <text x="1172" y="248" text-anchor="end">NYC 3,815 km</text>
+  </g>
+</svg>

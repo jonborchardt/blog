@@ -1,0 +1,29 @@
+---
+/**
+ * Logo (or name), tagline and a link to the project page. Used on /projects/.
+ * The logo's alt is the link's name, so a card never says the project's name twice; the link's
+ * ::after covers the card, so the whole card is the click target.
+ */
+import ProjectLogo from "@/components/projects/ProjectLogo.astro";
+import { projectPath, type Project } from "@/lib/projects";
+import { href } from "@/lib/url";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<li
+  class="bg-card hover:bg-accent has-[:focus-visible]:outline-ring relative flex flex-col rounded-xl border p-6 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2"
+>
+  <h2 class="flex min-h-20 items-center">
+    <a
+      href={href(projectPath(project.id))}
+      class="title-link after:absolute after:inset-0 focus-visible:outline-none"
+    >
+      <ProjectLogo project={project} height={64} />
+    </a>
+  </h2>
+  <p class="text-muted-foreground mt-3">{project.tagline}</p>
+</li>

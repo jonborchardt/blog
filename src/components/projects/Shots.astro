@@ -1,0 +1,26 @@
+---
+/** A row of two or three pictures with a caption under each, for a FeatureRow graphic. */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  items: { src: ImageMetadata; label: string }[];
+  /** Captions are code. */
+  mono?: boolean;
+  class?: string;
+}
+const { items, mono = false, class: className } = Astro.props;
+---
+
+<div class:list={["grid gap-3", items.length === 2 ? "grid-cols-2" : "grid-cols-3", className]}>
+  {
+    items.map((item) => (
+      <div>
+        <Image src={item.src} width={400} alt="" class="h-auto w-full rounded-lg" />
+        <p class:list={["mt-2 text-center font-semibold", mono ? "font-mono text-xs" : "text-sm"]}>
+          {item.label}
+        </p>
+      </div>
+    ))
+  }
+</div>

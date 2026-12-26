@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ArchiveExplorer from "@/components/archive/ArchiveExplorer";
-import { series as seriesRegistry, SERIES_IDS } from "@/config/series";
+import { series as seriesRegistry } from "@/config/series";
 import { tags as tagRegistry, TAG_IDS } from "@/config/tags";
-import { getPosts } from "@/lib/posts";
+import { getPosts, getSeriesIds } from "@/lib/posts";
 import { toSearchDocMeta } from "@/lib/search-index";
 import { href } from "@/lib/url";
 
@@ -15,7 +15,7 @@ const usedTags = new Set(docs.flatMap((d) => d.tags.map((t) => t.id)));
 const tags = TAG_IDS.filter((id) => usedTags.has(id))
   .map((id) => ({ id, label: tagRegistry[id].label }))
   .sort((a, b) => a.label.localeCompare(b.label));
-const series = SERIES_IDS.map((id) => ({ id, title: seriesRegistry[id].title }));
+const series = (await getSeriesIds()).map((id) => ({ id, title: seriesRegistry[id].title }));
 ---
 
 <BaseLayout

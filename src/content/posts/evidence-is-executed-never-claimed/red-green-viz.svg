@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="770" viewBox="0 0 360 770" font-family="system-ui, sans-serif" font-size="13">
+  <!-- ============ ticket 0370 ============ -->
+  <text x="12" y="20" fill="currentColor" font-weight="700" font-size="14">Ticket 0370</text>
+
+  <text x="92" y="46" fill="currentColor" text-anchor="middle" font-weight="600">red tree</text>
+  <text x="92" y="63" fill="currentColor" fill-opacity="0.85" text-anchor="middle">only in the worktree</text>
+  <text x="268" y="46" fill="currentColor" text-anchor="middle" font-weight="600">green tree</text>
+  <text x="268" y="63" fill="currentColor" fill-opacity="0.85" text-anchor="middle">HEAD, commit 45797fc</text>
+
+  <!-- row labels, each above its pair of boxes -->
+  <g fill="currentColor">
+    <text x="12" y="88">4 changed test files</text>
+    <text x="12" y="150">4 source files and the README</text>
+    <text x="12" y="212">1 added doc</text>
+  </g>
+
+  <!-- red column -->
+  <rect x="12" y="96" width="160" height="30" rx="5" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="92" y="115.5" fill="#11171d" text-anchor="middle">from HEAD</text>
+  <rect x="12" y="158" width="160" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="177.5" fill="currentColor" text-anchor="middle">from the merge base</text>
+  <rect x="12" y="220" width="160" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="92" y="239.5" fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-style="italic">removed</text>
+
+  <!-- green column -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <rect x="188" y="96" width="160" height="30" rx="5"/>
+    <rect x="188" y="158" width="160" height="30" rx="5"/>
+    <rect x="188" y="220" width="160" height="30" rx="5"/>
+  </g>
+  <g fill="#11171d" text-anchor="middle">
+    <text x="268" y="115.5">from HEAD</text>
+    <text x="268" y="177.5">from HEAD</text>
+    <text x="268" y="239.5">from HEAD</text>
+  </g>
+
+  <!-- results -->
+  <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5">
+    <line x1="92" y1="254" x2="92" y2="268"/>
+    <line x1="268" y1="254" x2="268" y2="268"/>
+  </g>
+  <rect x="12" y="270" width="160" height="46" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="289" fill="currentColor" text-anchor="middle" font-weight="600">exit 1</text>
+  <text x="92" y="306" fill="currentColor" fill-opacity="0.85" text-anchor="middle">9 failed, 225 passed</text>
+  <rect x="188" y="270" width="160" height="46" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="268" y="289" fill="currentColor" text-anchor="middle" font-weight="600">exit 0</text>
+  <text x="268" y="306" fill="currentColor" fill-opacity="0.85" text-anchor="middle">234 passed</text>
+  <text x="180" y="338" fill="currentColor" fill-opacity="0.85" text-anchor="middle">same command, the 4 test files orch picked</text>
+  <text x="180" y="360" fill="currentColor" text-anchor="middle" font-weight="600">record: passed</text>
+
+  <line x1="12" y1="382" x2="348" y2="382" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <!-- ============ ticket 0474 ============ -->
+  <text x="12" y="412" fill="currentColor" font-weight="700" font-size="14">Ticket 0474</text>
+  <text x="92" y="438" fill="currentColor" text-anchor="middle" font-weight="600">red tree</text>
+  <text x="268" y="438" fill="currentColor" text-anchor="middle" font-weight="600">green tree</text>
+
+  <g fill="currentColor" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="12" y="462">tests/run-fixture.ts</text>
+    <text x="12" y="541">tests/vitest-config.test.ts</text>
+    <text x="12" y="603">vitest.config.ts</text>
+  </g>
+  <text x="12" y="479" fill="currentColor" fill-opacity="0.85">the bug and the fix are both here</text>
+
+  <!-- red column -->
+  <rect x="12" y="487" width="160" height="30" rx="5" fill="#deeef5" stroke="#f0b35a" stroke-width="3"/>
+  <text x="92" y="506.5" fill="#11171d" text-anchor="middle">from HEAD</text>
+  <rect x="12" y="549" width="160" height="30" rx="5" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="92" y="568.5" fill="#11171d" text-anchor="middle">from HEAD</text>
+  <rect x="12" y="611" width="160" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="630.5" fill="currentColor" text-anchor="middle">from the merge base</text>
+
+  <!-- green column: never run -->
+  <g fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="5 4">
+    <rect x="188" y="487" width="160" height="30" rx="5"/>
+    <rect x="188" y="549" width="160" height="30" rx="5"/>
+    <rect x="188" y="611" width="160" height="30" rx="5"/>
+  </g>
+  <g fill="currentColor" fill-opacity="0.85" text-anchor="middle" font-style="italic">
+    <text x="268" y="506.5">never run</text>
+    <text x="268" y="568.5">never run</text>
+    <text x="268" y="630.5">never run</text>
+  </g>
+
+  <line x1="92" y1="645" x2="92" y2="659" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="12" y="661" width="160" height="46" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="680" fill="currentColor" text-anchor="middle" font-weight="600">exit 0</text>
+  <text x="92" y="697" fill="currentColor" fill-opacity="0.85" text-anchor="middle">2 tests passed</text>
+  <g fill="currentColor" fill-opacity="0.85">
+    <text x="188" y="672">the fix is still in the</text>
+    <text x="188" y="689">red tree, so the tests</text>
+    <text x="188" y="706">pass there</text>
+  </g>
+  <text x="180" y="734" fill="currentColor" text-anchor="middle" font-weight="600">record: not-red</text>
+  <text x="180" y="754" fill="currentColor" fill-opacity="0.85" text-anchor="middle">red has to fail before green is worth running</text>
+</svg>

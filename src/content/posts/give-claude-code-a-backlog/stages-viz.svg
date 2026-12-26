@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="987" viewBox="0 0 360 987" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="stgv-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"/></marker>
+  </defs>
+
+  <!-- legend -->
+  <circle cx="22" cy="14" r="7" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="18.5" fill="currentColor" fill-opacity="0.85">a stage where agents act</text>
+  <circle cx="22" cy="36" r="7" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="44" y="40.5" fill="currentColor" fill-opacity="0.85">a stage with no subagent</text>
+  <line x1="11" y1="58" x2="33" y2="58" stroke="#006a90" stroke-width="3" stroke-linecap="round"/>
+  <text x="44" y="62.5" fill="currentColor" fill-opacity="0.85">a gate: what orch requires before the next</text>
+
+  <!-- the track -->
+  <g stroke="currentColor" stroke-opacity="0.5" stroke-width="2"><line x1="22" y1="105" x2="22" y2="181"/><line x1="22" y1="199" x2="22" y2="275"/><line x1="22" y1="293" x2="22" y2="369"/><line x1="22" y1="387" x2="22" y2="514"/><line x1="22" y1="532" x2="22" y2="591"/><line x1="22" y1="609" x2="22" y2="685"/><line x1="22" y1="703" x2="22" y2="796"/></g>
+  <line x1="22" y1="814" x2="22" y2="872" stroke="currentColor" stroke-opacity="0.6" stroke-width="2" marker-end="url(#stgv-fg)"/>
+
+  <!-- gates across the track, one after each stage but the last -->
+  <g stroke="#006a90" stroke-width="3" stroke-linecap="round"><line x1="11" y1="138" x2="33" y2="138"/><line x1="11" y1="232" x2="33" y2="232"/><line x1="11" y1="326" x2="33" y2="326"/><line x1="11" y1="454" x2="33" y2="454"/><line x1="11" y1="565" x2="33" y2="565"/><line x1="11" y1="642" x2="33" y2="642"/><line x1="11" y1="736" x2="33" y2="736"/></g>
+
+  <!-- spec -->
+  <circle cx="22" cy="96" r="9" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="101" fill="currentColor" font-weight="600">spec</text>
+  <text x="44" y="118" fill="currentColor" fill-opacity="0.85">spec writer, then spec challenger</text>
+  <text x="44" y="142.5" fill="currentColor" fill-opacity="0.85">the challenge says VERDICT: PASS</text>
+  <text x="44" y="159.5" fill="currentColor" fill-opacity="0.85">for this exact spec</text>
+
+  <!-- build -->
+  <circle cx="22" cy="190" r="9" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="195" fill="currentColor" font-weight="600">build</text>
+  <text x="44" y="212" fill="currentColor" fill-opacity="0.85">builder</text>
+  <text x="44" y="236.5" fill="currentColor" fill-opacity="0.85">clean worktree; orch's own check run</text>
+  <text x="44" y="253.5" fill="currentColor" fill-opacity="0.85">passed for HEAD</text>
+
+  <!-- simplify -->
+  <circle cx="22" cy="284" r="9" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="289" fill="currentColor" font-weight="600">simplify</text>
+  <text x="44" y="306" fill="currentColor" fill-opacity="0.85">simplifier, then builder</text>
+  <text x="44" y="330.5" fill="currentColor" fill-opacity="0.85">findings answered; checks run again</text>
+  <text x="44" y="347.5" fill="currentColor" fill-opacity="0.85">if HEAD moved</text>
+
+  <!-- review -->
+  <circle cx="22" cy="378" r="9" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="383" fill="currentColor" font-weight="600">review</text>
+  <text x="44" y="400" fill="currentColor" fill-opacity="0.85">security, correctness, code quality;</text>
+  <text x="44" y="417" fill="currentColor" fill-opacity="0.85">if the diff renders UI: UI design, UX,</text>
+  <text x="44" y="434" fill="currentColor" fill-opacity="0.85">accessibility</text>
+  <text x="44" y="458.5" fill="currentColor" fill-opacity="0.85">every verdict is for the verified HEAD;</text>
+  <text x="44" y="475.5" fill="currentColor" fill-opacity="0.85">BLOCKING: 0. Blocking findings go back</text>
+  <text x="44" y="492.5" fill="currentColor" fill-opacity="0.85">to build, 3 rounds at most</text>
+
+  <!-- approve -->
+  <circle cx="22" cy="523" r="9" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="44" y="528" fill="currentColor" font-weight="600">approve</text>
+  <text x="44" y="545" fill="currentColor" fill-opacity="0.85">approver</text>
+  <text x="44" y="569.5" fill="currentColor" fill-opacity="0.85">DECISION: APPROVE for the current HEAD</text>
+
+  <!-- pr -->
+  <circle cx="22" cy="600" r="9" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="44" y="605" fill="currentColor" font-weight="600">pr</text>
+  <text x="44" y="622" fill="currentColor" fill-opacity="0.85">no subagent: orch pushes</text>
+  <text x="44" y="646.5" fill="currentColor" fill-opacity="0.85">a draft PR whose head is</text>
+  <text x="44" y="663.5" fill="currentColor" fill-opacity="0.85">the verified commit</text>
+
+  <!-- ci -->
+  <circle cx="22" cy="694" r="9" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="44" y="699" fill="currentColor" font-weight="600">ci</text>
+  <text x="44" y="716" fill="currentColor" fill-opacity="0.85">no subagent: orch reads GitHub's verdict</text>
+  <text x="44" y="740.5" fill="currentColor" fill-opacity="0.85">required checks passed on the exact</text>
+  <text x="44" y="757.5" fill="currentColor" fill-opacity="0.85">PR head. Failed checks go back</text>
+  <text x="44" y="774.5" fill="currentColor" fill-opacity="0.85">to build, 2 repairs at most</text>
+
+  <!-- completed -->
+  <circle cx="22" cy="805" r="9" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="44" y="810" fill="currentColor" font-weight="600">completed</text>
+  <text x="44" y="827" fill="currentColor" fill-opacity="0.85">no subagent: orch marks the PR ready</text>
+
+  <!-- the merge, outside the stages -->
+  <circle cx="22" cy="885" r="9" fill="#f0b35a"/>
+  <text x="44" y="890" fill="currentColor" font-weight="600">merge (not a stage)</text>
+  <text x="44" y="907" fill="currentColor" fill-opacity="0.85">orch, if you opted in: that head only,</text>
+  <text x="44" y="924" fill="currentColor" fill-opacity="0.85">then compare trees, write the receipt</text>
+
+  <!-- the parking stage -->
+  <rect x="10" y="947" width="340" height="30" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="180" y="966.5" fill="currentColor" fill-opacity="0.85" text-anchor="middle">any stage can park in needs-human</text>
+</svg>

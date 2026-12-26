@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A stack of ticket cards labeled backlog sits under a moon; an arrow carries them through a large check mark to a stack labeled merged under a rising sun</title>
+  <defs>
+    <g id="card">
+      <rect x="-75" y="-50" width="150" height="100" rx="10" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+      <path d="M-45 -16 H45 M-45 14 H12" fill="none" stroke="#555f69" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="ghost">
+      <rect x="-60" y="-40" width="120" height="80" rx="9" fill="none" stroke="#d9dfe3" stroke-width="5"/>
+      <path d="M-36 -12 H36 M-36 12 H8" fill="none" stroke="#d9dfe3" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- flanks: more tickets waiting and more merged (non-essential) -->
+  <use href="#ghost" x="110" y="200" transform="rotate(-6 110 200)"/>
+  <use href="#ghost" x="200" y="380" transform="rotate(5 200 380)"/>
+  <use href="#ghost" x="1300" y="210" transform="rotate(4 1300 210)"/>
+  <use href="#ghost" x="1390" y="390" transform="rotate(-5 1390 390)"/>
+
+  <!-- night to morning -->
+  <path d="M452 122 Q750 30 1052 122" fill="none" stroke="#d9dfe3" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <path d="M420 92 A40 40 0 1 0 452 158 A32 32 0 0 1 420 92 Z" fill="#deeef5" stroke="#11171d" stroke-width="6" stroke-linejoin="round"/>
+  <g stroke="#f0b35a" stroke-width="7" stroke-linecap="round">
+    <path d="M1090 70 V52 M1090 190 V208 M1030 130 H1012 M1150 130 H1168 M1048 88 L1035 75 M1132 88 L1145 75 M1048 172 L1035 185 M1132 172 L1145 185"/>
+  </g>
+  <circle cx="1090" cy="130" r="34" fill="#f0b35a" stroke="#11171d" stroke-width="6"/>
+
+  <!-- backlog in -->
+  <use href="#card" x="400" y="340" transform="rotate(-7 400 340)"/>
+  <use href="#card" x="412" y="328" transform="rotate(4 412 328)"/>
+  <use href="#card" x="424" y="316"/>
+  <text x="420" y="446" text-anchor="middle" font-family="IBM Plex Sans" font-size="32" font-weight="600" fill="#11171d">backlog</text>
+
+  <!-- checked on the way -->
+  <path d="M528 320 H946" fill="none" stroke="#006a90" stroke-width="10" stroke-linecap="round"/>
+  <path d="M934 296 L974 320 L934 344 Z" fill="#006a90"/>
+  <circle cx="750" cy="320" r="70" fill="#006a90" stroke="#fafcfe" stroke-width="10"/>
+  <path d="M716 322 L740 348 L788 294" fill="none" stroke="#fafcfe" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- verified merges out -->
+  <use href="#card" x="1066" y="340"/>
+  <use href="#card" x="1078" y="328"/>
+  <use href="#card" x="1090" y="316"/>
+  <circle cx="1156" cy="270" r="24" fill="#006a90" stroke="#fafcfe" stroke-width="6"/>
+  <path d="M1145 271 L1153 280 L1168 261" fill="none" stroke="#fafcfe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1080" y="446" text-anchor="middle" font-family="IBM Plex Sans" font-size="32" font-weight="600" fill="#11171d">merged</text>
+</svg>

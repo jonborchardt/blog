@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="sbk-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- the source pane: a slider after every value -->
+  <rect x="14" y="34" width="286" height="150" rx="10" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <g font-family="ui-monospace, Consolas, monospace" fill="#11171d">
+    <text x="28" y="64">section('drop', 8, {</text>
+    <text x="42" y="94">density: .7</text>
+    <text x="42" y="124">drive: .8</text>
+    <text x="42" y="154">space: .4</text>
+    <text x="28" y="174">})</text>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M168 90 H280" stroke="#fafcfe" stroke-width="6"/>
+    <path d="M168 90 H246" stroke="#006a90" stroke-width="6"/>
+    <circle cx="246" cy="90" r="8" fill="#f0b35a" stroke="#11171d" stroke-width="2"/>
+    <path d="M168 120 H280" stroke="#fafcfe" stroke-width="6"/>
+    <path d="M168 120 H258" stroke="#006a90" stroke-width="6"/>
+    <circle cx="258" cy="120" r="7" fill="#fafcfe" stroke="#11171d" stroke-width="2"/>
+    <path d="M168 150 H280" stroke="#fafcfe" stroke-width="6"/>
+    <path d="M168 150 H213" stroke="#006a90" stroke-width="6"/>
+    <circle cx="213" cy="150" r="7" fill="#fafcfe" stroke="#11171d" stroke-width="2"/>
+  </g>
+  <path d="M308 109 H330" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#sbk-fg)"/>
+  <!-- the expanded pane: the plain Strudel it reduces to -->
+  <rect x="338" y="34" width="168" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g font-family="ui-monospace, Consolas, monospace" fill="currentColor">
+    <text x="352" y="64">stack(</text>
+    <text x="364" y="88">s("bd*4")</text>
+    <text x="352" y="174">)</text>
+  </g>
+  <g fill="currentColor">
+    <rect x="364" y="102" width="112" height="7" rx="3.500" opacity="0.35"/>
+    <rect x="364" y="120" width="84" height="7" rx="3.500" opacity="0.35"/>
+    <rect x="364" y="138" width="100" height="7" rx="3.500" opacity="0.35"/>
+  </g>
+
+  <g text-anchor="middle" fill="currentColor">
+    <text x="157" y="212" font-weight="600">Your song, with knobs in it</text>
+    <text x="157" y="232" font-size="12" opacity="0.8">every drag is an edit you can undo</text>
+    <text x="422" y="212" font-weight="600">Plain Strudel</text>
+    <text x="422" y="232" font-size="12" opacity="0.8">follows as you type</text>
+  </g>
+</svg>

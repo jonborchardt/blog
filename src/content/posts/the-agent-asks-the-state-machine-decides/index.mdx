@@ -1,0 +1,189 @@
+---
+title: The agent asks, the state machine decides
+description: "How orch is built: a one-shot CLI over one SQLite file, Claude Code sessions that can only ask, and a state machine that says no."
+publishedAt: 2026-11-14
+series: orch
+seriesOrder: 2
+tags: [ai-assisted-coding, developer-tools, typescript, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: "An agent asks through a gap in a wall and a row of states answers, one move allowed, one crossed out"
+draft: false
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import TwoPlanesViz from "./two-planes-viz.svg";
+import StateMachineViz from "./state-machine-viz.svg";
+
+<a href="https://github.com/jonborchardt/orch" target="_blank" rel="noopener">orch</a> is the local program I use to hand Claude Code a backlog and get verified merges back; [the first post](/give-claude-code-a-backlog/) follows one ticket through it. This one is about how it's put together, because the shape is the part I'd reuse on any agent project. There are two halves that never blur: a small program that owns every piece of workflow state, and Claude Code sessions that do all the writing and judging and can change that state only by asking the program. Between them sits one function that decides whether a job (one ticket's run from spec to pull request) may move to its next stage, and it's allowed to say no. That split is why a job survives a lost session, and why I don't have to trust that a model followed the steps.
+
+## The control plane is a program that runs and exits
+
+The control plane is `orch` itself: a TypeScript command-line program, one SQLite database in my user data directory, and the rules. The repository's own instructions describe the CLI like this:
+
+> The CLI is one-shot: open the store, do one operation, print, exit. No daemons, timers, or background work.
+
+So there's no server holding a job in memory and nothing to keep alive. Tickets, jobs, the event log, records of the files agents wrote, reviews, check results and which session owns each job all live in that one file. None of it is written into the repository being worked on, and nothing synchronizes anywhere. The only runtime dependency is Drizzle, a query library, over Node's built-in SQLite driver.
+
+Three things do run for longer than one command, and all three are opt-in: a dashboard served only to my own machine, a recovery worker for network outages, and the controller (`orch start`) that works the queue. The controller is an ordinary program with no AI in it, and it exists only while its command runs in my terminal. It doesn't do a stage's work either. For a stage that needs an agent it launches `claude -p "/factory <job>"`, which starts Claude Code on that job with no chat window. Then it waits for that process to exit and reads the job's row to see what happened.
+
+Every move a job makes goes through one function in the storage layer, and it does the same thing each time, inside one SQLite transaction: load the job's row, check that the caller owns the job, decide whether the move is legal, write the row with its revision number raised, append the events. A change and its events are saved together or not at all, which is why the event log can be read as the job's history.
+
+## The execution plane is Claude Code, and it can only ask
+
+The execution plane is a Claude Code session running a skill called `/factory`, the subagents it launches (a spec writer, a builder, reviewers, an approver), and one Git worktree (a separate checkout of the repository) per job. A skill is a text file of instructions that Claude Code loads, and "factory" is orch's name for its fixed sequence of stages. The skill opens by telling the session what it isn't:
+
+> You are the primary session of one factory job. You do not write the spec, code, or reviews yourself: you run `orch` to learn the next step, launch the named subagent for it, verify the artifact it produced, register it, and advance.
+
+An artifact is a file a subagent writes for a stage, such as `spec.md`. Registering it means asking `orch` to check the file and record it against the job's latest commit.
+
+The skill's first rule is "Only `orch` decides workflow state." The session doesn't keep the workflow in its head and work out what comes next. It runs `orch factory next` and gets a plan: the step, why, and the literal commands. Here's the plan `orch` prints for a job that has just started and has no worktree yet, trimmed to the lines a session acts on:
+
+```text
+Job:     job-d9d28de9
+Stage:   spec
+Status:  running
+
+Next:    Create the worktree
+Reason:  The job has no usable worktree yet.
+
+Commands:
+  1. orch worktree create job-d9d28de9 --token <token>
+  2. orch factory next job-d9d28de9
+```
+
+The agents own the content: what the spec says, the code and commits, what a review concludes. `orch` owns where the job is, whether an artifact counts, and whether the next move is legal.
+
+<VizFigure
+  name="The two planes of orch and the one crossing between them"
+  summary="On top, the execution plane: a Claude Code session running the factory skill, its subagents, the documents they write, and a Git worktree. Below it, the control plane: a one-shot command-line program whose transition function writes to one SQLite file in a single transaction. The only thing that crosses is an orch command going down, and either an exit code 0 with the next step or an exit code 1 refusal coming back up."
+>
+  <TwoPlanesViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+</VizFigure>
+
+## A job is a stage and a status
+
+A job is one attempt at one change. Its position is two columns. **Stage** is where it is, and **status** is what's happening there:
+
+```ts
+export const STAGES = [
+  'spec', 'build', 'simplify', 'review', 'approve', 'pr', 'ci',
+  'needs-human', 'completed',
+] as const;
+
+export const STATUSES = [
+  'pending', 'running', 'blocked', 'interrupted', 'completed', 'failed', 'cancelled',
+] as const;
+```
+
+Eight of those stages are the path. The ninth, `needs-human`, is where a job goes when a decision belongs to a person. It's a stage like the others, in the same column. A notification can be missed. A job sitting in a stage can't be: the queue sees it's waiting for me and passes over it.
+
+Each stage on the path completes only when its artifact is registered: `spec.md` plus a second agent's passing review of it, `build.md`, the simplifier's record, the one combined review for the round, a `decision.md` that says `APPROVE`, `pr.md` with a recorded pull request. The `ci` stage has no file. It completes on GitHub's verdict for the exact head of the pull request.
+
+<VizFigure
+  name="The job state machine as a rail line"
+  summary="Eight stations run in order down one line: spec, build, simplify, review, approve, pr, ci, completed, each labeled with the artifact it needs before the job can leave. Two return tracks lead back to build: one from review when reviewers ask for changes, and one from approve, pr and ci for rework after a failed check, a moved base or a scope gap. Any live stage can escalate to a siding called needs-human, where the job is blocked until it is resumed to the stage it came from or to a named one. The merge sits past the end of the line, outside the state machine."
+>
+  <StateMachineViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+</VizFigure>
+
+A job moves by one of seven actions, and each is legal only in certain states:
+
+| Action     | Legal when                                                | Result                                                    |
+| ---------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| `start`    | status is `pending`, `failed` or `interrupted`            | status `running`                                          |
+| `complete` | status is `running` and the stage's artifact is registered | the next stage, status `pending`                          |
+| `fail`     | status is `running`                                       | status `failed`                                           |
+| `escalate` | any stage but `needs-human`, on a job that isn't finished | stage `needs-human`, status `blocked`; the stage it left is remembered |
+| `resume`   | stage is `needs-human`, or status is `interrupted` or `failed` | status `pending`; from `needs-human` the job returns to the stage it left or to a named one, otherwise it stays in its stage |
+| `rework`   | stage is `approve`, `pr` or `ci`                          | stage `build` (or `spec` for a spec gap), status `pending` |
+| `cancel`   | the job isn't finished                                    | status `cancelled`                                        |
+
+Each loop has a limit, stored on the job's row, so a job can't circle forever. A review that asks for changes sends the job back to build, up to three rounds by default. A failed check sends it back from `ci`, up to two repairs, also a default. An approver who finds the code does less than the spec asked gets one automatic rework. When a limit is used up, the same function moves the job to `needs-human` with the reason recorded, for example `max CI repair cycles reached`.
+
+Two variants of the path follow the same rules. A repository can make GitHub the authority for its test suite, and then the job makes a first `pr` and `ci` pass before review and a second one to deliver. And an opt-in fast job for small tickets starts in build and goes `build`, `pr`, `ci`, `completed`.
+
+## One pure function decides
+
+All of that lives in <a href="https://github.com/jonborchardt/orch/blob/main/src/core/workflow.ts" target="_blank" rel="noopener">`src/core/workflow.ts`</a>. Claude requests a transition, and this module decides whether it is legal given the job and its registered results, then returns the new job fields plus the events to append. It performs no I/O. The function, `transition`, takes the job, the action and what's registered for the job (artifacts, verdicts, check results), and either returns the changes to the job's row or throws:
+
+```ts
+export function transition(job: JobState, action: Action, ctx: TransitionContext): TransitionResult {
+  const { stage, status } = job;
+  const reject: (why: string) => never = (why) => {
+    throw new WorkflowError(`Cannot ${action} job in stage=${stage} status=${status}: ${why}`);
+  };
+  if (TERMINAL_STATUSES.includes(status) && action !== 'cancel') reject('job is finished');
+
+  switch (action) {
+    case 'start': {
+      if (stage === 'needs-human') reject('resume with --to <stage> first');
+      if (!['pending', 'failed', 'interrupted'].includes(status)) reject('stage is not startable');
+      // ...
+```
+
+Because it does no I/O, the tests call it directly with a made-up job and no model anywhere.
+
+## What a refusal looks like
+
+I pointed the built CLI at an empty data directory, created a throwaway job, and asked for moves it shouldn't make. Completing a stage nobody started:
+
+```text
+> orch job transition job-3046bf87 complete --token <token>
+WorkflowError: Cannot complete job in stage=spec status=pending: stage is not running
+```
+
+Starting it, then completing it with no spec written:
+
+```text
+> orch job transition job-3046bf87 complete --token <token>
+WorkflowError: Cannot complete job in stage=spec status=running: missing required artifact spec.md
+```
+
+Both exit with code 1, and the job doesn't move. Exit codes are part of the contract: 1 for an illegal transition or a failed validation, 2 for a usage error, 3 for not found, 4 for ownership. A session reads the message, does the missing work, and asks again. The skill tells it to do that: "When a command exits non-zero, read its message and fix the cause ... never work around it."
+
+A refused completion also lands in the job's own event log, so a session can't later say the stage went through. The log calls it a refused gate (a gate is a check `orch` runs before a job moves on), under my throwaway session's name, `demo`:
+
+```text
+type       gate.refused
+payload:
+  command  transition complete
+  stage    spec
+  message  Cannot complete job in stage=spec status=running: missing required artifact spec.md
+actor      demo
+```
+
+## Who may make each move
+
+Every command that changes a job needs the job's token, a secret string a session gets when it claims the job. The claim is a lease, 30 minutes by default, that only the session's own successful commands renew; nothing in the background renews it. If another session takes the job over, the job gets a new token, and the old owner's next command fails:
+
+```text
+OwnershipError: Stale or invalid token: job is now owned by session demo.
+```
+
+That one exits with code 4. So at most one session is driving a job, and the database enforces it.
+
+The `/factory` session holding the token starts, completes, fails, reworks and escalates stages. In `ci` no agent is needed, so the controller reads GitHub's verdict itself. A person answers an escalation from the dashboard, which claims the job as a session named `dashboard`, runs the same `transition` call the CLI would, and releases it. The dashboard button, the controller and a session I started by hand all go through the same function.
+
+`transition` checks whether a move is legal, not who is typing. `needs-human` is where a job waits for a person. No automatic move leaves the stage, the skill tells the session at that step to release the job, report and stop, and the controller passes the ticket over.
+
+Some events record a `source` (`dashboard`, `cli`, `controller`, `recovery`), the route a command came by. It's a note for the log, not proof of who acted. Where a decision is reserved for a person, a separate check holds it. A ticket can list items for a person to accept before the merge, and the command that accepts one is refused inside a factory session. An unattended merge needs my opt-in for that repository. Which of these guarantees are enforced is the subject of [Turn prompt rules into code checks](/turn-prompt-rules-into-code-checks/).
+
+## Completed isn't merged
+
+`completed` means the pull request is ready and its required checks pass on GitHub. Merging happens after the state machine, as its own checked operation recorded on the finished job, and [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/) covers what it checks.
+
+A `completed` job can still be sent back, in two cases. If the base branch (the one the PR merges into) moved before the merge, the job returns to `pr`. If I reject one of the ticket's acceptance items, it returns to `build`. Neither is in the list of seven actions, so `orch job transition` can't reach them. Only the merge code and my rejection can.
+
+## Why the state isn't in the agent's head
+
+A session that carries the workflow in its context loses it when the context is gone. Here the row is the state, so a job outlives its session. Jobs recover from the database, the artifact directory and Git, never from a surviving conversation. In practice a second session picks up a job by reading its row and its registered artifacts.
+
+It also changes what I have to trust. I don't need to believe a model followed a procedure, because the procedure isn't the model's to follow. The agent can write anything it likes into a spec or a review, and what it can't do is move a job on its own say-so.
+
+Why not just use Claude Code's hooks? A hook is code that can refuse a tool call, and orch uses one: it stops a session from editing a checkout another live session holds. But a hook sees one tool call in one session. It doesn't know where the job is, so it would have to read that from somewhere, and that somewhere is the database and the function I've just described. Some of a job's moves aren't tool calls at all. The wait for CI has no session, and neither does the dashboard button. And a hook only guards the tools it's wired to: mine refuses Edit and Write, and a shell command still gets through. So a hook is a fine place to call the state machine from, not a replacement for it.
+
+If you're building something like this, that's the piece I'd take first: put the workflow in a small pure function, give the agent a command that asks it, and make the refusal message good enough to act on. The prompt gets shorter, the rules get tests, and you can read every move a job ever made.
+
+You can read orch's state machine in [the orch repository on GitHub](https://github.com/jonborchardt/orch), and there's more about orch on [the orch project page](/projects/orch/).

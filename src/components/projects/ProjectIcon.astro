@@ -1,0 +1,38 @@
+---
+/**
+ * A project's wordless mark, for a line of text where the lockup would not fit (the series page's
+ * related-projects line). Decorative: it always sits beside the project's name. Renders nothing
+ * for a project without an `icon`.
+ */
+import { projectIcon, type Project } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const size = 20; // px; the marks are square
+const icon = projectIcon(project);
+---
+
+{
+  icon && (
+    <>
+      <img
+        src={icon.light.src}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        class="inline-block rounded-sm dark:hidden"
+      />
+      <img
+        src={icon.dark.src}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        class="hidden rounded-sm dark:inline-block"
+      />
+    </>
+  )
+}

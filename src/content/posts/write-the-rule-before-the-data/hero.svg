@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A rule card with five ticked lines and a date stamp sits beside a chart whose bars are still empty dashed outlines</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- graph paper that carries on into the flanks -->
+  <g stroke="#d9dfe3" stroke-width="3">
+    <path d="M0 100 H1500 M0 200 H1500 M0 300 H1500 M0 400 H1500 M0 500 H1500"/>
+    <path d="M100 0 V600 M200 0 V600 M1300 0 V600 M1400 0 V600"/>
+  </g>
+  <!-- empty bars waiting in the flanks -->
+  <g fill="none" stroke="#d9dfe3" stroke-width="5" stroke-dasharray="14 10">
+    <rect x="40" y="330" width="60" height="170"/><rect x="130" y="250" width="60" height="250"/><rect x="220" y="380" width="60" height="120"/>
+    <rect x="1230" y="300" width="60" height="200"/><rect x="1320" y="220" width="60" height="280"/><rect x="1410" y="360" width="60" height="140"/>
+  </g>
+
+  <!-- the rule card -->
+  <rect x="352" y="92" width="300" height="416" rx="16" fill="#d9dfe3"/>
+  <rect x="340" y="80" width="300" height="416" rx="16" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+  <rect x="440" y="58" width="100" height="44" rx="10" fill="#006a90" stroke="#11171d" stroke-width="6"/>
+  <g fill="#deeef5" stroke="#006a90" stroke-width="5">
+    <rect x="374" y="140" width="34" height="34" rx="6"/><rect x="374" y="200" width="34" height="34" rx="6"/><rect x="374" y="260" width="34" height="34" rx="6"/>
+    <rect x="374" y="320" width="34" height="34" rx="6"/><rect x="374" y="380" width="34" height="34" rx="6"/>
+  </g>
+  <g fill="none" stroke="#006a90" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M381 157 L389 166 L402 148"/><path d="M381 217 L389 226 L402 208"/><path d="M381 277 L389 286 L402 268"/>
+    <path d="M381 337 L389 346 L402 328"/><path d="M381 397 L389 406 L402 388"/>
+  </g>
+  <g stroke="#11171d" stroke-width="7" stroke-linecap="round">
+    <path d="M428 157 H600"/><path d="M428 217 H560"/><path d="M428 277 H590"/><path d="M428 337 H540"/><path d="M428 397 H580"/>
+  </g>
+  <!-- date stamp -->
+  <circle cx="574" cy="446" r="40" fill="#f0b35a" stroke="#11171d" stroke-width="6"/>
+  <path d="M574 422 V446 L592 458" fill="none" stroke="#11171d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- arrow: the rule comes first -->
+  <path d="M664 300 H730" stroke="#006a90" stroke-width="10" stroke-linecap="round"/>
+  <path d="M716 280 L740 300 L716 320" fill="none" stroke="#006a90" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- the chart, still empty -->
+  <rect x="770" y="80" width="400" height="416" rx="16" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+  <path d="M820 130 V446 H1130" fill="none" stroke="#11171d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#555f69" stroke-width="5" stroke-dasharray="14 10">
+    <rect x="852" y="290" width="64" height="156"/><rect x="946" y="200" width="64" height="246"/><rect x="1040" y="330" width="64" height="116"/>
+  </g>
+  <!-- the line the bars will be held against -->
+  <path d="M820 250 H1130" stroke="#006a90" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/>
+</svg>

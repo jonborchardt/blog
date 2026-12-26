@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="orchd-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- 1: a ticket -->
+  <rect x="24" y="34" width="132" height="104" rx="10" fill="#fafcfe" stroke="#555f69" stroke-width="2"/>
+  <rect x="38" y="48" width="46" height="14" rx="7" fill="#006a90"/>
+  <rect x="38" y="76" width="104" height="7" rx="3.500" fill="#555f69" opacity="0.35"/>
+  <rect x="38" y="93" width="84" height="7" rx="3.500" fill="#555f69" opacity="0.35"/>
+  <rect x="38" y="110" width="60" height="7" rx="3.500" fill="#555f69" opacity="0.35"/>
+  <path d="M164 86 H186" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#orchd-fg)"/>
+  <!-- 2: one command -->
+  <rect x="194" y="34" width="132" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M194 58 H326" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <circle cx="208" cy="46" r="4" fill="currentColor" opacity="0.4"/>
+  <circle cx="221" cy="46" r="4" fill="currentColor" opacity="0.4"/>
+  <text x="208" y="92" font-family="ui-monospace, Consolas, monospace" fill="currentColor">$ orch start</text>
+  <rect x="208" y="104" width="9" height="15" fill="#f0b35a"/>
+  <path d="M334 86 H356" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#orchd-fg)"/>
+  <!-- 3: a verified merge -->
+  <rect x="364" y="34" width="132" height="104" rx="10" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <path d="M382 104 H478" stroke="#11171d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M400 62 C400 92 414 104 430 104" fill="none" stroke="#006a90" stroke-width="3"/>
+  <circle cx="400" cy="60" r="6" fill="#fafcfe" stroke="#006a90" stroke-width="3"/>
+  <circle cx="430" cy="104" r="9" fill="#006a90"/>
+  <path d="M425 104 L429 108 L436 99" fill="none" stroke="#fafcfe" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="462" cy="104" r="5" fill="#fafcfe" stroke="#11171d" stroke-width="2.500"/>
+
+  <g text-anchor="middle" fill="currentColor">
+    <text x="90" y="168" font-weight="600">1. File a ticket</text>
+    <text x="90" y="188" font-size="12" opacity="0.8">small and specific</text>
+    <text x="260" y="168" font-weight="600">2. Start the controller</text>
+    <text x="260" y="188" font-size="12" opacity="0.8">then walk away</text>
+    <text x="430" y="168" font-weight="600">3. Read the result</text>
+    <text x="430" y="188" font-size="12" opacity="0.8">a merge and its receipt</text>
+  </g>
+</svg>

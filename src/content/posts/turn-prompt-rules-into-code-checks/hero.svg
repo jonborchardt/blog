@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 600" width="1500" height="600">
+  <title>A rule is lifted out of a prompt document, leaving an empty slot, and carried by an arrow into a dark terminal window, where it sits above the words exit 1</title>
+  <rect width="1500" height="600" fill="#fafcfe"/>
+
+  <!-- flanks: more prompts on the left, more checks on the right (non-essential) -->
+  <g fill="none" stroke="#d9dfe3" stroke-width="5" stroke-linecap="round">
+    <rect x="60" y="170" width="180" height="260" rx="10"/>
+    <path d="M88 220 H212 M88 256 H196 M88 292 H212 M88 328 H170 M88 364 H204"/>
+    <rect x="1260" y="170" width="180" height="260" rx="10"/>
+    <path d="M1260 212 H1440 M1288 260 H1380 M1288 296 H1412 M1288 332 H1350"/>
+  </g>
+
+  <!-- the prompt: a document with one rule taken out -->
+  <rect x="340" y="120" width="280" height="360" rx="12" fill="#fafcfe" stroke="#11171d" stroke-width="6"/>
+  <text x="372" y="178" font-family="IBM Plex Sans" font-size="30" font-weight="600" fill="#11171d">prompt</text>
+  <g stroke="#d9dfe3" stroke-width="10" stroke-linecap="round">
+    <path d="M372 222 H588 M372 258 H540 M372 366 H588 M372 402 H560 M372 438 H500"/>
+  </g>
+  <rect x="368" y="288" width="224" height="48" rx="8" fill="none" stroke="#555f69" stroke-width="4" stroke-dasharray="10 9"/>
+
+  <!-- the move -->
+  <path d="M604 312 H840" fill="none" stroke="#006a90" stroke-width="10" stroke-linecap="round"/>
+  <path d="M826 288 L866 312 L826 336 Z" fill="#006a90"/>
+
+  <!-- the check: code in a terminal that refuses -->
+  <rect x="880" y="120" width="300" height="360" rx="12" fill="#11171d"/>
+  <g fill="#555f69">
+    <circle cx="910" cy="150" r="7"/>
+    <circle cx="934" cy="150" r="7"/>
+    <circle cx="958" cy="150" r="7"/>
+  </g>
+  <text x="1150" y="160" text-anchor="end" font-family="IBM Plex Sans" font-size="26" font-weight="600" fill="#fafcfe">check</text>
+  <g stroke="#555f69" stroke-width="10" stroke-linecap="round">
+    <path d="M912 222 H1040 M912 258 H1110"/>
+  </g>
+  <rect x="908" y="288" width="224" height="48" rx="8" fill="#f0b35a"/>
+  <text x="1020" y="322" text-anchor="middle" font-family="IBM Plex Sans" font-size="28" font-weight="600" fill="#11171d">never edit</text>
+  <text x="912" y="420" font-family="IBM Plex Sans" font-size="52" font-weight="600" fill="#fafcfe">exit 1</text>
+</svg>

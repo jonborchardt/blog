@@ -41,10 +41,10 @@ export const series = {
   "strudel-bench": {
     title: "Strudel Bench",
     description:
-      "A tour of strudel-bench, my language on top of Strudel: sections and axes, words that edit a song, the editor, mixing as a scene, and one piece picked apart.",
+      "A tour of strudel-bench, my language on top of Strudel: words that edit a song, the editor, mixing as a scene, then visuals, limner, a sound library and speech.",
     hero: {
       src: "series/strudel-bench.png",
-      alt: "Word pills feeding a stack of axis sliders that raise a strip of section blocks into an energy arc",
+      alt: "A sound wave on a workbench, one stretch marked and tagged darker, above a command prompt",
     },
   },
   "sierra-games": {
@@ -59,10 +59,28 @@ export const series = {
   "video-knowledge": {
     title: "Video Knowledge",
     description:
-      "A fact-checker for YouTube and blogs: claims pulled from hundreds of videos, merged into one list, judged, and checked against studies, one topic at a time.",
+      "What happens when I point agents at YouTube transcripts: claims pulled from hundreds of videos, merged into one list, and checked against the studies.",
     hero: {
       src: "series/video-knowledge.png",
       alt: "Video cards converge on one claim card with a single verdict stamp beside a stack of studies",
+    },
+  },
+  orch: {
+    title: "Unattended, Not Unchecked",
+    description:
+      "orch is my local software factory for Claude Code: give it a backlog, get verified merges. What it promises, how it works, and what I learned building it.",
+    hero: {
+      src: "series/orch.png",
+      alt: "An orchard with nobody in it: every tree carries a check mark, beside a crate of picked fruit",
+    },
+  },
+  music: {
+    title: "Music",
+    description:
+      "Very short notes, one for each song I've released with strudel-bench: what the song is, the idea behind it, and its video.",
+    hero: {
+      src: "series/music.png",
+      alt: "strudel-bench marks sit like notes on a staff, each with a stem, one of them lit",
     },
   },
 } as const satisfies SeriesRegistry;

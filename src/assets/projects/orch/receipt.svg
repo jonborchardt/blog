@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the pull request behind it -->
+  <rect x="60" y="6" width="400" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <circle cx="84" cy="31" r="8" fill="#006a90"/>
+  <rect x="104" y="20" width="170" height="8" rx="4" fill="currentColor" opacity="0.4"/>
+  <rect x="104" y="36" width="110" height="8" rx="4" fill="currentColor" opacity="0.25"/>
+  <rect x="384" y="19" width="58" height="24" rx="12" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <text x="413" y="36" text-anchor="middle" fill="#11171d" font-size="12">merged</text>
+  <!-- the receipt -->
+  <path d="M120 56 H400 V282 L386 272 L372 282 L358 272 L344 282 L330 272 L316 282 L302 272 L288 282 L274 272 L260 282 L246 272 L232 282 L218 272 L204 282 L190 272 L176 282 L162 272 L148 282 L134 272 L120 282 Z" fill="#fafcfe" stroke="#555f69" stroke-width="2" stroke-linejoin="round"/>
+  <text x="142" y="88" fill="#11171d" font-weight="700" letter-spacing="1.500">MERGE RECEIPT</text>
+  <path d="M142 100 H378" stroke="#555f69" stroke-width="1" stroke-dasharray="3 3"/>
+  <g fill="none" stroke="#006a90" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M144 124 L149 129 L158 118"/>
+    <path d="M144 152 L149 157 L158 146"/>
+    <path d="M144 180 L149 185 L158 174"/>
+    <path d="M144 208 L149 213 L158 202"/>
+  </g>
+  <g fill="#11171d">
+    <text x="170" y="128">checks run by orch itself</text>
+    <text x="170" y="156">GitHub checks green on that commit</text>
+    <text x="170" y="184">that exact commit merged</text>
+    <text x="170" y="212">merged tree matches verified tree</text>
+  </g>
+  <path d="M142 228 H378" stroke="#555f69" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="142" y="252" fill="#555f69">Human decisions</text>
+  <text x="378" y="252" text-anchor="end" fill="#11171d" font-weight="600">None</text>
+</svg>

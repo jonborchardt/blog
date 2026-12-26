@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="sbs-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" opacity="0.6"/>
+    </marker>
+  </defs>
+  <!-- the song's events, one lane per part -->
+  <g fill="currentColor">
+    <text x="16" y="62">kick</text>
+    <text x="16" y="102">bass</text>
+    <text x="16" y="142">melody</text>
+  </g>
+  <g fill="currentColor" opacity="0.55">
+    <rect x="74" y="50" width="12" height="16" rx="3"/><rect x="104" y="50" width="12" height="16" rx="3"/><rect x="134" y="50" width="12" height="16" rx="3"/><rect x="164" y="50" width="12" height="16" rx="3"/>
+    <rect x="74" y="90" width="40" height="16" rx="3"/><rect x="134" y="90" width="26" height="16" rx="3"/>
+    <rect x="89" y="130" width="12" height="16" rx="3"/><rect x="119" y="130" width="27" height="16" rx="3"/><rect x="164" y="130" width="12" height="16" rx="3"/>
+  </g>
+  <path d="M66 162 H184" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+  <text x="125" y="182" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">one clock</text>
+  <path d="M194 98 H216" stroke="currentColor" stroke-width="2" opacity="0.6" marker-end="url(#sbs-fg)"/>
+  <!-- the stage: a world drawing those events -->
+  <rect x="226" y="22" width="278" height="158" rx="10" fill="#deeef5" stroke="#006a90" stroke-width="2"/>
+  <g fill="none" stroke="#006a90" stroke-width="2">
+    <circle cx="365" cy="101" r="24"/>
+    <circle cx="365" cy="101" r="44" opacity="0.7"/>
+    <circle cx="365" cy="101" r="64" opacity="0.45"/>
+  </g>
+  <circle cx="365" cy="101" r="10" fill="#f0b35a" stroke="#11171d" stroke-width="2"/>
+  <circle cx="382" cy="84" r="5" fill="#11171d"/>
+  <circle cx="322" cy="110" r="6" fill="#fafcfe" stroke="#11171d" stroke-width="2"/>
+  <circle cx="410" cy="146" r="5" fill="#11171d"/>
+  <circle cx="344" cy="40" r="4" fill="#006a90"/>
+  <rect x="424" y="32" width="70" height="22" rx="11" fill="#fafcfe" stroke="#555f69" stroke-width="1.500"/>
+  <text x="459" y="47" text-anchor="middle" fill="#11171d" font-size="12">orrery</text>
+
+  <g text-anchor="middle" fill="currentColor">
+    <text x="365" y="208" font-weight="600">Export Video</text>
+    <text x="365" y="228" font-size="12" opacity="0.8">1920 by 1080, 30 fps, made in the browser</text>
+  </g>
+</svg>

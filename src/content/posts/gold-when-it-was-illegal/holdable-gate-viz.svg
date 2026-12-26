@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="592" viewBox="0 0 360 592" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="hgv-fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor" fill-opacity="0.6"/>
+    </marker>
+  </defs>
+
+  <!-- panel 1: a banned year, read top to bottom -->
+  <text x="10" y="18" fill="currentColor" font-weight="600">1970: inside the ban</text>
+  <text x="10" y="40" fill="currentColor" fill-opacity="0.85">what the plan asks for</text>
+  <rect x="10" y="48" width="260" height="36" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="140" y="70.5" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="270" y="48" width="80" height="36" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="310" y="70.5" fill="#11171d" text-anchor="middle">gold</text>
+  <line x1="130" y1="90" x2="130" y2="106" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <!-- closed gate: two posts and three bars across -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <line x1="100" y1="108" x2="100" y2="146"/><line x1="160" y1="108" x2="160" y2="146"/>
+    <line x1="100" y1="117" x2="160" y2="117"/><line x1="100" y1="127" x2="160" y2="127"/><line x1="100" y1="137" x2="160" y2="137"/>
+  </g>
+  <text x="174" y="123" fill="currentColor" fill-opacity="0.85">gold was not legal</text>
+  <text x="174" y="140" fill="currentColor" fill-opacity="0.85">to own that year</text>
+  <line x1="130" y1="150" x2="130" y2="166" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <text x="10" y="186" fill="currentColor" fill-opacity="0.85">what the household holds</text>
+  <rect x="10" y="194" width="340" height="36" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <line x1="270" y1="194" x2="270" y2="230" stroke="#006a90" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="140" y="216.5" fill="#11171d" text-anchor="middle">stock</text>
+  <text x="10" y="250" fill="currentColor" fill-opacity="0.85">gold's share is spread over the rest</text>
+
+  <line x1="10" y1="272" x2="350" y2="272" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- panel 2: a legal year -->
+  <text x="10" y="302" fill="currentColor" font-weight="600">1980: legal again</text>
+  <text x="10" y="324" fill="currentColor" fill-opacity="0.85">what the plan asks for</text>
+  <rect x="10" y="332" width="260" height="36" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="140" y="354.5" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="270" y="332" width="80" height="36" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="310" y="354.5" fill="#11171d" text-anchor="middle">gold</text>
+  <!-- open gate: two posts, the bars drawn back to stubs, one arrow straight through -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <line x1="100" y1="392" x2="100" y2="430"/><line x1="160" y1="392" x2="160" y2="430"/>
+    <line x1="100" y1="401" x2="108" y2="401"/><line x1="100" y1="411" x2="108" y2="411"/><line x1="100" y1="421" x2="108" y2="421"/>
+    <line x1="160" y1="401" x2="152" y2="401"/><line x1="160" y1="411" x2="152" y2="411"/><line x1="160" y1="421" x2="152" y2="421"/>
+  </g>
+  <line x1="130" y1="374" x2="130" y2="450" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" marker-end="url(#hgv-fg)"/>
+  <text x="174" y="407" fill="currentColor" fill-opacity="0.85">gold was legal</text>
+  <text x="174" y="424" fill="currentColor" fill-opacity="0.85">to own that year</text>
+  <text x="10" y="470" fill="currentColor" fill-opacity="0.85">what the household holds</text>
+  <rect x="10" y="478" width="260" height="36" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="140" y="500.5" fill="#11171d" text-anchor="middle">stock</text>
+  <rect x="270" y="478" width="80" height="36" fill="#f0b35a" stroke="#006a90" stroke-width="1.5"/>
+  <text x="310" y="500.5" fill="#11171d" text-anchor="middle">gold</text>
+  <text x="10" y="534" fill="currentColor" fill-opacity="0.85">unchanged</text>
+
+  <text x="10" y="566" fill="currentColor" fill-opacity="0.85">Either way, the gold price history</text>
+  <text x="10" y="583" fill="currentColor" fill-opacity="0.85">is left exactly as it was.</text>
+</svg>

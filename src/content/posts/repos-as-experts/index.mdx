@@ -77,7 +77,7 @@ calls per post.
 
 <VizFigure
   name="The authority lifecycle"
-  summary="Two expert calls per post. The blog dispatches an agent into the authority repo, which investigates and returns a domain brief committed to the post's research directory; the blog builds the post from the brief alone, a second call validates the finished draft, and the blog fixes findings and publishes."
+  summary="Two expert calls per post. The blog dispatches an agent into the authority repo, which investigates and returns a domain brief saved to the post's research directory; the blog builds the post from the brief alone, a second call validates the finished draft, and the blog fixes findings and publishes."
 >
   <AuthorityViz class="mx-auto h-auto w-full max-w-2xl" aria-hidden="true" />
 </VizFigure>
@@ -85,16 +85,18 @@ calls per post.
 The first call produces a **domain brief**: the strongest version of the story, the claims worth
 making with their evidence, corrections to the author's outline, terminology, caveats, and, for
 every proposed visual, the exact data and semantics needed to draw it correctly. The brief is
-committed to the post's directory at `research/brief.md`, in public, and everything downstream
-works from it instead of re-asking. The second call validates the finished draft against what the
-expert previously asserted. A targeted extra question is allowed only when the brief genuinely
-cannot answer it, and the answer gets appended to the brief.
+saved to the post's directory at `research/brief.md`, on the author's machine and out of the
+public repo, and everything downstream works from it instead of re-asking. The second call
+validates the finished draft against what the expert previously asserted. A targeted extra
+question is allowed only when the brief genuinely cannot answer it, and the answer gets appended
+to the brief.
 
-<Callout variant="note" title="Why commit the brief?">
-  A committed brief is public evidence a reader can check, a cache the next revision works from,
-  and an anchor for review: the validator compares the draft against what the expert said, not
-  against vibes. The `authority` path itself is just a machine address on the author's disk; the
-  brief is the part of the expertise that ships.
+<Callout variant="note" title="Why save the brief?">
+  A saved brief is a cache the next revision works from and an anchor for review: the validator
+  compares the draft against what the expert said, not against vibes. It stays local because it's
+  a working document that holds more than the post does, including what was ruled out. Like the
+  `authority` path, the brief lives on the author's disk; the post is the part of the expertise
+  that ships.
 </Callout>
 
 ## What an expert actually said
@@ -124,7 +126,7 @@ The limits, in order of sharpness:
 
 - **The expert can be wrong.** Its own repo disagreed with itself over a threshold. The contract buys an accountable, evidence-cited process, not truth.
 - **Briefs go stale.** The corrected post's ending was true when written and false months later. A brief is a snapshot with an append rule.
-- **Nothing enforces brief quality.** A lazy investigation gives a thin brief and a green build. The backstops are the validation pass and the fact that briefs are public.
+- **Nothing enforces brief quality.** A lazy investigation gives a thin brief and a green build. The backstop is the validation pass.
 
 One design seam worth noticing: `authority` is optional in the frontmatter schema but required by
 the writing skill. That split is deliberate. The Zod schema enforces what a machine can check:
@@ -138,13 +140,13 @@ This post's own `authority` is the blog repository. That isn't a joke; it's the 
 uniformly: for a post about the pipeline, the pipeline's repo is the correct expert, the same
 way the SCI renderer was for the upscaling posts. The investigation pass for this post ran like
 any other: an agent was dispatched into the repo, read the seven skills and the one existing
-retrofit brief, and returned the domain brief this post was then written from. It is committed at
-`research/brief.md` in this post's directory, where you can check whether the expert and the
-prose agree. When the authority and the artifact are the same repo, the division of labour is
-procedural rather than physical (two passes and a committed brief instead of two codebases), but
+retrofit brief, and returned the domain brief this post was then written from. It is saved at
+`research/brief.md` in this post's directory, local like every other brief, where the validation
+pass checks whether the expert and the prose agree. When the authority and the artifact are the same repo, the division of labour is
+procedural rather than physical (two passes and a saved brief instead of two codebases), but
 the paper trail is the same.
 
 That's the whole system, and this series is its output: contracts that make broken states
 unbuildable, a vocabulary an agent can wield without inventing anything, and an editorial process
-that treats repositories as colleagues with domain knowledge worth consulting. It's all in the
-repo.
+that treats repositories as colleagues with domain knowledge worth consulting. It's all in
+[the blog repository on GitHub](https://github.com/jonborchardt/blog).

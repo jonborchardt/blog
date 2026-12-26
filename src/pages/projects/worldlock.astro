@@ -1,0 +1,83 @@
+---
+import FeatureRow from "@/components/projects/FeatureRow.astro";
+import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Approach from "@/assets/projects/worldlock/approach.svg";
+import Down from "@/assets/projects/worldlock/down.svg";
+import Iss from "@/assets/projects/worldlock/iss.svg";
+import Towers from "@/assets/projects/worldlock/towers.svg";
+---
+
+<ProjectPage
+  id="worldlock"
+  headline="See through the planet."
+  lede="worldlock is a native Android AR app. Hold up your phone and it draws city towers and the live space station where they really are, even when a wall or the curve of the planet is in the way."
+  ctaTitle="Build it and point it west"
+>
+  <FeatureRow eyebrow="City towers" title="How a 30-mile tower would look from here">
+    <p>
+      Imagine a tower 30 miles tall standing on another city. How big would it look from where you
+      are, and where would it be, if the Earth weren't in the way? worldlock draws exactly that: the
+      tower at its true size, distance and direction, seen straight through the ground.
+    </p>
+    <p>
+      From Seattle, Tacoma's stands tall and close at 42 km. New York's is a sliver 3,815 km away,
+      sunk below the horizon by the curve of the planet. You pick the height, from 5 to 50 miles,
+      and the width.
+    </p>
+    <p>
+      It comes with a default set of cities, and you can add any city by name. The volume keys cycle
+      through the tower styles.
+    </p>
+    <Fragment slot="graphic"><Towers /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="True directions" title="Far away isn't over there. It's down." flip>
+    <p>
+      A flat map says New York is east and Antarctica is south. On a ball, far away mostly means
+      down. From Seattle, the straight line to New York dips 17 degrees into the ground. Tokyo isn't
+      west across the ocean: it's northwest, and 35 degrees under your feet.
+    </p>
+    <p>
+      The South Pole is the surprise. It's due south and 69 degrees down, closer to the floor than
+      to the horizon. worldlock puts every tower on that straight line, so you find a far city by
+      tipping the phone toward the ground.
+    </p>
+    <Fragment slot="graphic"><Down /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Your places" title="Point at home from anywhere">
+    <p>
+      A tower doesn't have to stand on a city. Put one on your own house and you can find home from
+      a hotel window, a trailhead or the far side of the country. Put one where someone you love
+      lives and you'll know which way to look when you think of them.
+    </p>
+    <p>
+      Put one on the place you're driving to. It starts as a sliver at the horizon and climbs the
+      screen as the miles on its label count down.
+    </p>
+    <Fragment slot="graphic"><Approach /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="The live ISS" title="The space station, where it is right now" flip>
+    <p>
+      worldlock also fetches the station's position every 3 seconds and extrapolates between fixes,
+      so the little truss-and-panels model keeps moving across your sky.
+    </p>
+    <p>The model scales with distance and carries a label, so it stays visible from 400 km away.</p>
+    <Fragment slot="graphic"><Iss /></Fragment>
+  </FeatureRow>
+
+  <section class="max-w-prose">
+    <h2 class="text-title font-semibold">What it needs</h2>
+    <p class="text-muted-foreground mt-2">
+      An Android phone that runs Google Play Services for AR, with USB debugging on. A JDK and the
+      Android SDK to build it. Your own ARCore API key from Google Cloud. You get it by building the
+      source: the README walks through each step.
+    </p>
+  </section>
+
+  <p slot="cta">
+    Clone the repository, add your ARCore API key, and run one Gradle command to build and install
+    it on a USB-connected phone. No IDE required.
+  </p>
+</ProjectPage>

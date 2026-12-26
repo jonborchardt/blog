@@ -1,0 +1,106 @@
+---
+title: Every rate as n of m
+description: "A report on your own agents flatters itself when a blank prints as a number. The rules in orch metrics that stop it: n of m, n/a, one recorded cause."
+publishedAt: 2026-11-29
+series: orch
+seriesOrder: 6
+tags: [ai-assisted-coding, developer-tools, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: "Eleven sample slots, ten filled and one an empty dashed outline, under the words 10 of 11"
+draft: false
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import CoverageViz from "./coverage-viz.svg";
+import CohortViz from "./cohort-viz.svg";
+
+A report a system prints about its own work can flatter it without anyone lying. A wait nobody timed prints as 0 seconds. A rate with no samples prints as 0%. A percentage loses the count it was taken over. Once a blank has been printed as a number, it looks like data.
+
+[orch](https://github.com/jonborchardt/orch) is the local program I hand a backlog of tickets to and get verified merges back from, and a job is one ticket's run through it. `orch metrics` is the report orch prints about its own jobs: how long they take, how often something had to step in, and why. Three rules about how a number gets printed keep it from flattering itself:
+
+- Every value prints with `n of m`, and no sample prints `n/a`, never 0.
+- A job counts in the window it finished in.
+- Every interruption gets one cause that orch recorded, or it's `unknown`.
+
+## Every value says how many samples it has
+
+```text
+Dependency wait (job):    median 3.5h, P90 10.9h (10 of 11)
+```
+
+Eleven times, a job stopped to wait on another ticket. Ten of those waits have a recorded duration. The median and the P90 (the value nine in ten fall under) are over those ten, and the eleventh stays in the count where you can see it. Nothing is filled in.
+
+<VizFigure
+  name="How one line of orch metrics counts eleven samples when only ten have a value"
+  summary="Eleven waits should have a duration and ten have one recorded. The median and P90 are taken over the ten, the P90 is the ninth smallest of them, and the eleventh sample stays in the denominator as an empty slot instead of being filled in."
+>
+  <CoverageViz class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
+</VizFigure>
+
+Three more lines from the same output, trimmed:
+
+```text
+shared files 0 of 0 (n/a)
+Child wait: median 0.0s, P90 0.0s (472 of 928)
+reused: not recorded (0 covered)
+```
+
+The first is a rate with no samples, and 0% would claim a measurement nobody took. The second is a real zero, for the 472 waits of 928 that orch timed. The third can't be computed yet and says so. "It was zero", "there was nothing to measure" and "nobody recorded it" print three different ways.
+
+## A job counts in the window it finished in
+
+A report with a date range has to decide which jobs are in the range. Choose by start time and the newest jobs land in the denominator before they've had time to finish, so the rate sags at the right edge of every window and repairs itself a day later.
+
+Here a job belongs to the window it finished in and is counted with all its events, so a rate and its denominator always describe the same jobs. On one copy of the database, a cut-off read 130 of 155 jobs as finished with nobody stepping in. Without the cut-off it read 133 of 161: six more jobs had finished, and three of them ran unattended.
+
+<VizFigure
+  name="Which jobs a cut-off includes when the cohort is chosen by finish time"
+  summary="Jobs are drawn as bars from creation to finish. Those that finish before the cut-off are in the cohort, where 130 of 155 controller-run jobs finished unattended. Jobs that finish after it are left out whole, even if they started before it; counting those six as well gives 133 of 161."
+>
+  <CohortViz class="mx-auto h-auto w-full max-w-md" aria-hidden="true" />
+</VizFigure>
+
+## A cause is recorded, or it's unknown
+
+"Why did this job need me?" is the question most likely to be answered by a guess. Each time a job needs a person, it gets exactly one cause code from a list of about two dozen, such as `product-decision`, `merge-conflict` or `claude-login`. The code comes only from what orch recorded at the time. Nothing is inferred from free text, by regex or by a model, and whatever the record doesn't name is `unknown`. An agent raising a question is told to leave the code off when none plainly fits: "a wrong code is worse than an honest `unknown`, because the next ticket counts them."
+
+A test keeps the list closed. Every reason orch can record for stopping has to be mapped to a cause, listed as deliberately unknown, or listed as not counted:
+
+```ts
+for (const code of STOP_CODES) {
+  const places = [
+    stopCause(code) !== 'unknown',
+    UNKNOWN_STOP_CODES.includes(code),
+    NOT_COUNTED_STOP_CODES.includes(code),
+  ];
+  expect(places.filter(Boolean), code).toHaveLength(1);
+  // ...
+}
+```
+
+Add a stop code and forget to place it, and the suite fails until you decide.
+
+## The printer can't drop the denominator
+
+None of this needs a statistics library. A value with no sample is `null`, and the formatter refuses to turn that into a number:
+
+```ts
+function dur(ms: number | null): string {
+  if (ms === null) return 'n/a';
+  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
+  if (ms < 3_600_000) return `${(ms / 60_000).toFixed(1)}m`;
+  return `${(ms / 3_600_000).toFixed(1)}h`;
+}
+
+const n = String;
+const dist = (d: Dist) =>
+  `median ${dur(d.medianMs)}, P90 ${dur(d.p90Ms)} (${n(d.n)} of ${n(d.of)})`;
+```
+
+There's no way to call `dist` without handing it an `n` and an `of`.
+
+If you're about to build a dashboard for your own agents, start there, before you pick a single metric. Make "no sample" a `null` in the type and make the printer say `n/a`. Put `m` next to every `n`. Decide which window a job belongs to, and keep a list of causes short enough to test. The next post, [Write the rule before the data](/write-the-rule-before-the-data/), is what I did once I had numbers I could believe and wanted to change them.
+
+All of this is in [the orch repository on GitHub](https://github.com/jonborchardt/orch), and there's more about orch on [its project page](/projects/orch/).

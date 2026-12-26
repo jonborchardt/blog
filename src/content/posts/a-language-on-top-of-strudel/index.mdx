@@ -59,9 +59,11 @@ phrygian. You can read the whole thing at a glance, which is why it is worth bui
 This series is about [strudel-bench](https://jonborchardt.github.io/strudel-bench/), a small system
 that sits on top of Strudel so that a long, through-composed piece can be written, read and edited
 without becoming a wall of chained calls. This post is the tour: what Strudel is, where Strudel
-stops helping, and what the layer on top actually adds. The rest of the series covers
+stops helping, and what the layer on top actually adds. The next four posts cover
 [the vocabulary that edits a song in words](/say-darker/), [the editor](/knobs-in-the-code/),
-[how it mixes](/mixing-as-a-scene/), and [one finished piece, taken apart](/arrival/).
+[how it mixes](/mixing-as-a-scene/), and [one finished piece, taken apart](/arrival/). After those,
+the series moves on to what a song looks like, the people in the videos, borrowed sounds, and
+speech.
 
 ## Strudel in sixty seconds
 
@@ -140,7 +142,8 @@ was built for.
 
 ## What strudel-bench is
 
-A page and a set of scripts that read the same song files. The page has three views:
+A site and a set of scripts that read the same song files. It has grown a few more pages since, but
+three of them do the work in this post:
 
 - **Compose** is where a song is written and played: the editable source, the plain Strudel it
   expands to (regenerated as you type), and a Mix card where every slider, menu, chord button and
@@ -192,8 +195,8 @@ song({ bpm: 64, key: 'D:minor', seed: 41, kit: 'RolandTR808', packs: ['rooms'],
 ])
 ```
 
-That is five of the eleven parts in the first climax of a piece called `arrival`, the one the last
-post in this series is about. `pulse`, `theme`, `signal` and `strings` are ordinary JavaScript
+That's five of the eleven parts in the first climax of a piece called `arrival`, which gets
+[a post of its own](/arrival/) later in this series. `pulse`, `theme`, `signal` and `strings` are ordinary JavaScript
 objects declared once at the top of the file and spread into every section that uses them, which is
 where the baseline lives: `theme` is the piano, and this section asks for it a little denser and
 brighter than usual.
@@ -570,3 +573,5 @@ numbers, so you can say `darker` instead of `brightness: .2`.
   or read
   <a href="https://github.com/jonborchardt/strudel-bench" target="_blank" rel="noopener">the source on GitHub</a>.
 </Callout>
+
+There's more about strudel-bench on [the strudel-bench project page](/projects/strudel-bench/).

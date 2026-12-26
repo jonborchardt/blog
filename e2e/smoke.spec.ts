@@ -10,7 +10,7 @@ async function sitemapUrls(request: APIRequestContext): Promise<string[]> {
 
 test("every sitemap page renders and has no axe violations", async ({ page, request }) => {
   // One axe run per sitemap page: the whole site in one test, so it outgrows the default timeout.
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   const urls = await sitemapUrls(request);
   expect(urls.length).toBeGreaterThan(0);
   for (const url of urls) {
@@ -116,4 +116,10 @@ test("theme toggle cycles and persists", async ({ page }) => {
   await toggle.click();
   await expect(html).toHaveAttribute("data-theme", "system");
   await expect(html).not.toHaveClass(/dark/);
+});
+
+test("the series list shows no series without a published post", async ({ page }) => {
+  await page.goto("series/");
+  await expect(page.getByText(/\d+ parts?$/).first()).toBeVisible();
+  await expect(page.getByText(/^0 parts$/)).toHaveCount(0);
 });

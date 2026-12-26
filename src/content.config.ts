@@ -50,6 +50,15 @@ const posts = defineCollection({
               "hero is required (1500x600 image next to index.mdx + meaningful alt); copy src/assets/hero-placeholder.png until you have one",
           },
         ),
+        /** Makes the hero a play button that opens this YouTube video in a lightbox (song notes). */
+        heroVideo: z
+          .object({
+            youtube: z.string().regex(/^[\w-]{11}$/, {
+              error: "heroVideo.youtube is the 11-character video id, not a URL",
+            }),
+            title: z.string().min(1),
+          })
+          .optional(),
         ogImage: image().optional(),
       })
       .refine((d) => d.series || d.seriesOrder === undefined, {

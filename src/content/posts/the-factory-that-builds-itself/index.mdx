@@ -1,0 +1,59 @@
+---
+title: The factory that builds itself
+description: orch runs its own tickets through its own gates. The judge is the build installed from main, and a rebuild hands the queue to the new code.
+publishedAt: 2026-11-26
+series: orch
+seriesOrder: 5
+tags: [ai-assisted-coding, developer-tools, engineering]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: "A small factory sends cards on a conveyor through a freestanding checkpoint gate and back to itself"
+draft: false
+---
+
+import VizFigure from "@/components/blog/VizFigure.astro";
+import WhoJudgesViz from "./who-judges-viz.svg";
+
+[orch](https://github.com/jonborchardt/orch) is the program I use to take a ticket, a written request in a backlog, to a verified merge, with Claude Code sessions doing the writing and the reviewing ([the first post](/give-claude-code-a-backlog/) follows one ticket through it). Its fixed sequence of stages, from spec and build through review and approval, is the factory, and one ticket's run through it is a job. The controller is the long-running orch process, ordinary code with no AI in it, that works the queue and starts each agent.
+
+Many of the tickets orch works are its own. And most of the pull requests merged into orch's `main` come from its own factory jobs, so on a typical day the program that checks the work is also the work. That holds up because a job is never judged by its own code, and because a fix the factory merges to itself reaches the running queue a few seconds after I rebuild.
+
+## The judge is the build installed from main
+
+The `orch` on my PATH is a link to one checkout's built `dist/`, and I build that checkout from `main`. The agent prompts and the `/factory` skill are installed from the same checkout by `orch install`. A job works somewhere else: its own Git worktree, which is a separate checkout of the repository, on its own branch (the split is the subject of [The agent asks, the state machine decides](/the-agent-asks-the-state-machine-decides/)).
+
+A gate is a check orch runs before it lets a job move to the next stage. Say a job rewrites the state machine, the code that decides which stage a job may enter next. The state machine deciding whether that job may advance is still the one that was on `main` the last time I built. The job's version runs only as the thing under test, when orch runs the repository's checks inside the worktree. A changed gate starts judging jobs after it has merged and I've rebuilt, and by then it has passed the old gate.
+
+The settings file shows the two versions side by side. Say a job adds a new key to `factory.json`, the file that lists the checks orch runs. The branch has code that understands the key. The installed build has never heard of it, and the installed build's reading is the one that counts until the change merges and I rebuild.
+
+<VizFigure
+  name="Which build judges an orch job that edits orch"
+  summary="The installed orch, its agent prompts and its skill are built from main in the primary checkout, and that build decides every gate for a job. The job edits a separate worktree on its own branch. Its source runs only as the thing under test; a change to factory.json or to a CI workflow stops for a person; a script the policy runs is named in the review. The verification policy is read from the merge base, a commit on main."
+>
+  <WhoJudgesViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+</VizFigure>
+
+## A change to the checks waits for a person
+
+The installed build covers orch's own code. A few files in a job's own tree also help decide its verdict, in any repository and not only this one, and orch treats each of them the same way everywhere.
+
+**The verification policy.** `factory.json` lists the checks orch runs. orch reads it from the merge base, the commit where the job's branch split from `main`, so the policy is always code the job didn't write, and a job that edits the file changes nothing about how it's judged. When the worktree's copy differs, the job waits for me to accept the new policy on orch's web dashboard. That's how orch turned on a check for itself that a bug fix's test has to fail without the fix and pass with it: the job's checks passed under the old policy, I accepted the new one, and the controller merged it. [Evidence is executed, never claimed](/evidence-is-executed-never-claimed/) has the rest of the policy story.
+
+**CI workflows.** GitHub runs a workflow as it exists on the pull request's branch, so workflow files get the same care. orch asks GitHub for the pull request's file list, and when a workflow is on it, or the list can't be fetched, orch leaves the merge to me: one click on Merge in the dashboard. Every other change merges without a click.
+
+**Scripts the policy runs.** If the policy says `node check.js`, then `check.js` is part of the judge. Editing a script like that is often legitimate, so orch doesn't stop for it. It labels the file `policy` in the job's list of sensitive changes, and the review and the PR body have to name it. A job's own tests, test configuration and package manifests get the same treatment: labeled for the reviewers.
+
+Which of orch's rules are refused by code and which are only asked of an agent is the subject of [Turn prompt rules into code checks](/turn-prompt-rules-into-code-checks/).
+
+## A rebuild hands the queue to the new build
+
+When orch merges a fix to itself, I pull and rebuild, and the controller working the queue picks up the new build on its own. It notes the build's stamp when it starts: the commit plus the modification time of a file the build writes. It checks that stamp before it takes each ticket and before it launches each Claude Code session, so a rebuild is noticed between steps and never in the middle of one.
+
+When the stamp has changed, the old process saves its session, releases its lock, and starts the new build's `orch resume` as a child process. That's the same command I'd type, so the new build takes the lock and carries on with the queue exactly as it would after a resume by hand. The lock is released before the child asks for it, so two processes never hold the slot at once. The whole hand-off takes about three seconds, and the jobs in flight carry on where they were.
+
+## What to copy for a pipeline that builds itself
+
+If you're wondering whether to point your own agent pipeline at its own repository, here's what I'd pass on. Install the judge from your main branch, somewhere the jobs don't work. List the files in a job's tree that still help decide its verdict, and for each one either stop for a person or make the reviewers name it. Then have a rebuild hand the queue to the new code by itself, and let the factory take its own tickets.
+
+orch is open to read in [its repository on GitHub](https://github.com/jonborchardt/orch), and [the orch project page](/projects/orch/) is the quick tour.

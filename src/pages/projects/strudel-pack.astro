@@ -1,0 +1,202 @@
+---
+import FeatureRow from "@/components/projects/FeatureRow.astro";
+import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Browse from "@/assets/projects/strudel-pack/browse.svg";
+import Cut from "@/assets/projects/strudel-pack/cut.svg";
+import Export from "@/assets/projects/strudel-pack/export.svg";
+import Feel from "@/assets/projects/strudel-pack/feel.svg";
+import Find from "@/assets/projects/strudel-pack/find.svg";
+import Phrase from "@/assets/projects/strudel-pack/phrase.svg";
+import { getSeriesPosts, seriesPath } from "@/lib/posts";
+import { href } from "@/lib/url";
+
+// The song series is linked only once it has a post in this build (drafts: dev only).
+const hasSongs = (await getSeriesPosts("music")).length > 0;
+
+// Loading a pack as the README does it; the tempo line is the pack's own bpm (Discipline: 122).
+const usage = [
+  "// 1. load the pack: its sample map, then its folder",
+  "samples('<url>/discipline/strudel.json',",
+  "        '<url>/discipline/')",
+  "",
+  "// 2. match the song's tempo so loops land on the bar",
+  "setcps(122 / 60 / 4)",
+  "",
+  "// 3. play clips by name, or pick from a bank by index",
+  "stack(",
+  '  s("discipline_drums_l2:2"),     // a two-bar drum loop',
+  '  s("discipline_lead_voc_ph:5"),  // a sung phrase',
+  ")",
+].join("\n");
+// A real exported clip, hosted with the strudel-bench song that uses it, opened in strudel.cc.
+const liveCode = [
+  "// A one-bar vocal loop cut by strudel-pack.",
+  "// Nine Inch Nails, Lights in the Sky (The Slip), CC BY-NC-SA 3.0.",
+  "samples({ voc: 'lights_in_the_sky_voc_l1_003.wav' },",
+  "  'https://jonborchardt.github.io/strudel-bench/samples/user/lights-in-the-sky-low-orbit-remix-cuts/')",
+  "",
+  "setcps(55 / 60 / 4) // the song is 55 bpm, so one cycle is one bar",
+  "",
+  's("voc")',
+].join("\n");
+const live = `https://strudel.cc/#${encodeURIComponent(btoa(liveCode))}`;
+---
+
+<ProjectPage
+  id="strudel-pack"
+  headline="A sample library an agent can search."
+  ctaTitle="Start by searching the catalog"
+>
+  <Fragment slot="lede">
+    strudel-pack cuts a folder of multitrack stems into sample packs for{" "}
+    <a href="https://strudel.cc" target="_blank" rel="noopener" class="text-link">Strudel</a>, one
+    per song, and keeps a catalog that an AI agent (or you) can search by role, section, bar length,
+    lyric or feel.
+  </Fragment>
+  <FeatureRow eyebrow="Cut the stems" title="Loops that start and end on the bar">
+    <p>
+      An agent can't listen to a folder of song-length files. strudel-pack cuts each stem into short
+      clips: one, two and four bar loops, hits, and sung phrases that carry their transcript.
+    </p>
+    <p>
+      Loops need no beat detection. The tempo comes from the MIDI file that ships with each song,
+      and a window is kept only when the stem plays for at least 75% of it. Nothing is normalized or
+      resampled. Hits are the short bursts in a percussion stem, each kept with a little tail.
+      Building again re-cuts only the songs whose stems changed.
+    </p>
+    <Fragment slot="graphic"><Cut /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Search the catalog" title="Every clip is a row of text" flip>
+    <p>
+      The catalog has one record per clip: song, stem, role, section, bars, loudness, and for a
+      vocal phrase the words that were sung. <code>find</code> filters on any column, so an agent can
+      ask for the loudest two-bar drum loops in a chorus.
+    </p>
+    <p>
+      The catalog holds every clip of every song in the pack. Text matches as a substring, numbers
+      take{" "}
+      <code>=</code>, <code>&gt;</code> or <code>&lt;</code>, and every filter has to hold.
+      Searching needs only the JSON in git, with no audio on the machine.
+    </p>
+    <Fragment slot="graphic"><Find /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Ask by feel" title="Dark, punchy and sparse are measurements">
+    <p>
+      Every clip is measured on eleven axes, among them density, brightness, weight, space and
+      width. Each number is the clip's percentile within the whole catalog, so brightness 0.9 means
+      brighter than 90% of everything here.
+    </p>
+    <p>
+      The axes spell words, in the same vocabulary <a
+        href={href("/projects/strudel-bench/")}
+        class="text-link">strudel-bench</a
+      > uses to edit a song. <code>find feel=dark role=guitar</code> works, and so does <code
+        >moods=ominous</code
+      > with <code>density="&lt;.3"</code> to tighten it.
+    </p>
+    <Fragment slot="graphic"><Feel /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Search the lyrics" title="Find a vocal by what was sung" flip>
+    <p>
+      Vocal stems are transcribed on your own CPU with faster-whisper. Each phrase is cut where the
+      singer pauses for more than half a second, and its transcript goes into the catalog with it.
+    </p>
+    <p>
+      <code>find transcript=feel</code> returns every sung line that contains the word. Phrases also carry
+      a pitch range and words per second, so you can ask for a long melodic line and skip the shouts.
+    </p>
+    <Fragment slot="graphic"><Phrase /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Play it in Strudel" title="Three lines from a pack to a pattern">
+    <p>
+      Each pack ships a Strudel sample map. Load it with <code>samples()</code>, set the tempo to
+      the song's, and a clip is one name. Banks group clips by stem and length, so you can ask for
+      the third two-bar drum loop by index.
+    </p>
+    <p>Loops are cut on the bar, so at the song's tempo they repeat cleanly with no trimming.</p>
+    <ul class="flex flex-wrap gap-3">
+      <li>
+        <a href={live} target="_blank" rel="noopener" class="btn-primary">Play a clip in Strudel</a>
+      </li>
+      <li>
+        <a
+          href="https://jonborchardt.github.io/strudel-bench/#lights-in-the-sky-low-orbit-remix.strudel"
+          target="_blank"
+          rel="noopener"
+          class="btn-outline">Open a whole song built on clips</a
+        >
+      </li>
+    </ul>
+    <Fragment slot="graphic">
+      <pre class="code-card whitespace-pre-wrap">{usage}</pre>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Listen first" title="A catalog page with a player on every row" flip>
+    <p>
+      <code>python -m packer serve</code> serves the repository with two plain pages. One is the catalog
+      as a sortable, filterable table with a play button per clip and the feel, mood and axis columns.
+    </p>
+    <p>
+      The other loads Strudel from a CDN and plays whatever you type against the packs. There is no
+      Node and no build step. The pages are for people. Agents use <code>find</code> and{" "}
+      <code>export</code>.
+    </p>
+    <Fragment slot="graphic"><Browse /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Take what you need" title="An export is one small folder">
+    <p>
+      <code>export</code> copies the clips you name, or the ones your filters match, into a self-contained
+      pack folder in another repository. <code>--dry-run</code> lists them and copies nothing.
+    </p>
+    <p>
+      The folder holds the wav files, a Strudel sample map, the catalog record of every clip, and
+      the license file. The record of where each sound came from travels with the audio.
+    </p>
+    <p>
+      The whole library is big, and a song needs a handful of clips. So each{" "}
+      <a href={href("/projects/strudel-bench/")} class="text-link">strudel-bench</a>{" "}
+      song that uses clips gets its own small pack, exported with only the loops and phrases that song
+      plays. It loads fast and can be hosted next to the song.
+      {
+        hasSongs && (
+          <>
+            {" "}
+            <a href={href(seriesPath("music"))} class="text-link">
+              The music series
+            </a>{" "}
+            has the songs built this way.
+          </>
+        )
+      }
+    </p>
+    <Fragment slot="graphic"><Export /></Fragment>
+  </FeatureRow>
+
+  <section class="max-w-prose">
+    <h2 class="text-title font-semibold">Where the audio comes from</h2>
+    <p class="text-muted-foreground mt-2">
+      It's built for the Nine Inch Nails multitrack releases of The Slip (10 songs) and Ghosts I-IV
+      (38 instrumentals), both under{" "}
+      <a
+        href="https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        target="_blank"
+        rel="noopener"
+        class="text-link">CC BY-NC-SA 3.0</a
+      >. The repository holds the code and the catalog. The source stems and the cut audio are not
+      in git and the repo doesn't distribute them: you get the stems yourself (or you ask Claude
+      very nicely to go find them) and fabricate the packs once on your own machine. Every export
+      carries the license and credits Nine Inch Nails.
+    </p>
+  </section>
+
+  <p slot="cta">
+    Clone the repo and you can browse and search the whole catalog right away. To hear or export a
+    clip, fabricate the packs from your own copy of the stems. The README has the steps.
+  </p>
+</ProjectPage>

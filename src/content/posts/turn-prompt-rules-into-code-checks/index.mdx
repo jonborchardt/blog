@@ -1,0 +1,195 @@
+---
+title: Turn prompt rules into code checks
+description: Every safety rule in an agent system is either refused by a command or asked for in a prompt. How orch tells them apart, and why one shared check beats four.
+publishedAt: 2026-11-16
+series: orch
+seriesOrder: 3
+tags: [ai-assisted-coding, developer-tools, code-quality]
+authority: 'E:\github2\orch'
+hero:
+  src: ./hero.png
+  alt: "A rule lifted out of a prompt document and carried into a terminal window, above the words exit 1"
+draft: false
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import FourDoorsViz from "./four-doors-viz.svg";
+import RefusalsChart from "./refusals-chart.svg";
+
+A rule in a prompt is a request. "Never edit the code you're reviewing" reads like a guarantee, and an agent follows it most of the time. When it doesn't, nothing happens: the edit lands, the work ships, and the prompt still says never.
+
+If you write skills, `CLAUDE.md` files or subagent prompts, most of your safety rules are requests. The fix is to move the ones that matter out of the prompt and into a check. A check, in this post, is ordinary code that runs and exits non-zero when the rule is broken. It isn't a second agent asked to confirm, and it isn't the agent's own account of what it did.
+
+[orch](/give-claude-code-a-backlog/) is the command-line program I use to take a ticket from a backlog to a merged pull request, with Claude Code sessions doing the writing and the reviewing. It handles its rules in three moves: label every rule as a request or a check, move the ones that matter into code, and put each check in one function that every route to shipping has to call.
+
+## Enforced means code refuses
+
+orch's [`docs/completion.md`](https://github.com/jonborchardt/orch/blob/main/docs/completion.md) defines the two kinds:
+
+> **Enforced** means a command refuses, or the database rejects, the wrong thing. **Cooperative** means it is stated in prose for an agent to follow and at most made visible afterwards; nothing prevents it.
+
+Cooperative isn't a polite word for broken. Most of what an agent does well, it does because a prompt asked. The word marks what I can't lean on.
+
+orch's own `CLAUDE.md` says which side a rule should land on:
+
+> Any rule that matters is enforced in TypeScript first and described in prose second.
+
+The agents don't decide what happens next. A job is one ticket's run through orch's stages, and the session coordinating it asks `orch` for each step; `orch` answers from [a state machine](/the-agent-asks-the-state-machine-decides/). An agent does a stage's work and writes a report. Whether the stage is done is `orch`'s call.
+
+orch's repository also keeps decision records, notes that each give a design rule and its reason, and I quote them below.
+
+## One rule, moved from a prompt into code
+
+Reviewers must not change the code they review, because a reviewer that fixes what it finds puts code into the diff that nobody reviewed. The request sits in every reviewer agent's prompt, where the worktree is the job's own checkout of the repository:
+
+> Never edit, commit, stash, checkout, or create files in the worktree
+
+Taking away the reviewer's `Edit` tool looks like enforcement and isn't. Reviewers keep `Write` for the review file and `Bash`, and either can change a source file.
+
+The check doesn't ask the agent anything. It asks Git whether the checkout has uncommitted changes, and `dirty` is the list of files `git status` reports:
+
+```ts
+export function requireClean(info: Pick<WorktreeInfo, 'dirty'>, why: string): void {
+  if (info.dirty.length === 0) return;
+  const list = info.dirty.slice(0, 5).join(', ') + (info.dirty.length > 5 ? ', ...' : '');
+  throw new ValidationError(`Worktree has uncommitted changes (${list}); ${why}`);
+}
+```
+
+Then the command a reviewer has to run to record its verdict calls it first:
+
+```ts
+if (info) requireClean(info, 'a review verdict must describe a committed state.');
+```
+
+A reviewer that edited a file can't record a verdict, and the round can't complete while anything is uncommitted. Committing the edit doesn't get around it: the round also can't complete unless HEAD, the latest commit on the job's branch, is still the commit that was reviewed.
+
+That's the pattern for any rule. Find a command the agent needs in order to finish, and have that command look at the state of the repository before it says yes. The sentence in the prompt stays, because it tells the agent what the check will want.
+
+## The table labels every rule
+
+`docs/completion.md` also keeps a table of orch's rules with the kind beside each. It has 24 rows: 15 enforced and 9 cooperative. These are nine of them, in the doc's own words.
+
+An artifact is a file an agent writes for a stage, such as `build.md`. A gate is a check orch runs before a job may move to its next stage. The policy is `factory.json`, the repository's committed list of the commands that verify the work. A sensitive change is an edit to a file orch flags for reviewers, a test for example.
+
+| Guarantee | Kind | Where |
+| --- | --- | --- |
+| A stage completes only with its validated, registered artifact | enforced | `checkArtifact`, `transitionGuarded` |
+| Checks are run by `orch`, from the policy at the merge base, and their validity is recomputed at every gate | enforced | `verifyJob`, `runInvalidReason` |
+| One unfinished job per ticket | enforced | a unique index (the database rejects it) |
+| A review round cannot complete with a reviewer's committed or outstanding change | enforced | `recordVerdict`, `requireClean` |
+| A review consolidation or PR body must name every sensitive change in the diff | enforced | `requireSensitiveSection` |
+| A sensitive change is not made | cooperative | "the change is labelled for review, never blocked" |
+| No process writes outside its job's worktree or into the database file | cooperative | "such a write is not counted as progress, but it is not prevented" |
+| Reviewers read the logs they are given and rerun tests rather than trusting `build.md` | cooperative | decision 040 |
+| Builders do not weaken tests | cooperative | visible afterwards: the sensitive-path label |
+
+The second row is the one the rest depend on. A builder's `build.md` can say the tests pass, and orch doesn't take that as evidence. It runs the repository's checks itself and ties the result to the commit it ran them on. An agent's report is a claim. The check results orch relies on are the ones it produced.
+
+Some things code can't judge, and the two rows about sensitive changes show where the line falls. orch can force a review summary and a PR body to name every sensitive file the diff touches, and it refuses until they do. It can't force the reviewer to be right about what they're looking at. The record for that rule says so: "a reviewer reading the diff is the control, the CLI just makes sure the diff is on the table."
+
+Every "enforced" in that table has the same limit, and [decision 040](https://github.com/jonborchardt/orch/blob/main/docs/decisions/040-what-stays-cooperative.md) is where it's written:
+
+> The CLI cannot stop a process from writing into any directory or the database file. It can only decline to treat such writes as progress.
+
+So enforced never means the operating system stops an agent. It means orch's commands won't count the work.
+
+## Put the check where every route has to pass
+
+One of orch's rules is "Only approved commits leave the machine". A job has four commands that deliver its code, and I call them doors: push, PR creation, completing its `pr` stage and completing its `ci` stage.
+
+The obvious place for the approval check is the two doors that send code to GitHub. That leaves the rule enforced at two doors of four. A plain `git push` during the `ci` stage, or one extra commit after the approval, and the job completes with a commit the approver never saw, using nothing but supported commands and ordinary Git.
+
+<Figure caption="The approval check at two doors, and the same check in one function all four doors call. In orch the four doors reach requireDeliverable through a thin wrapper, deliveryGate.">
+  <VizFigure
+    name="Four delivery doors, with and without one shared predicate"
+    summary="If only push and PR creation check that HEAD is the approved commit, a route through the two stage-completion doors reaches completed with an unapproved HEAD. In orch all four doors call requireDeliverable, so what may leave the machine and what counts as delivered are decided in one place."
+  >
+    <FourDoorsViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+So orch keeps the check in one place, and [the record](https://github.com/jonborchardt/orch/blob/main/docs/decisions/2026-11-14-delivery-gate-binds-the-approval.md) says where:
+
+> **The approval check lives inside `requireDeliverable`.** Push, PR creation, `pr` completion, and `ci` completion all call it, so what may leave the machine and what counts as delivered are the same predicate.
+
+A predicate is a function that answers yes or no. This one answers the same question at all four doors: is HEAD the approved commit? The record's list of rejected options includes "A second copy of the approval check in `completeCi`."
+
+These are the first two lines of that function's body, from [`src/ops/gates.ts`](https://github.com/jonborchardt/orch/blob/main/src/ops/gates.ts). The work must be committed, and HEAD must be the approved commit.
+
+```ts
+requireClean(tree, `${what} must describe a committed state.`);
+if (!preReview) requireApproved(store, job, tree, what);
+```
+
+A new check is one more line in that function, and it holds at all four doors the day it's written.
+
+So does the one exception, which is the `preReview` flag. To get an early CI verdict before reviewers spend any time, a first pass pushes commits that orch has verified but nobody has reviewed to a draft PR. Nothing merges from it, and marking the PR ready and completing the job still require HEAD to be the approved commit. So "only approved commits leave the machine" has a recorded exception, and it's one flag in one function, where I can find it.
+
+## A refusal is a sentence that says what to do next
+
+When a gate refuses, the refusal is written into the job's own history. Without that, a session that was refused could still claim it registered the artifact, and nothing in the job's history would contradict it.
+
+Here's one as a job's event log holds it, grammar included. A builder's report described an older commit than the one on its branch:
+
+```text
+HEAD is 020139b but build.md describe 033d9b4; the implementation changed since that evidence was collected. Record it again.
+```
+
+Ten days of jobs produced 78 refusals, on a quarter of the jobs.
+
+<Figure caption="Recorded gate refusals by kind, over ten days of jobs. The highlighted bar is the kind quoted above.">
+  <VizFigure
+    name="Recorded gate refusals by kind"
+    summary="Of 78 recorded refusals, 24 are a sensitive change not named in an artifact and 18 are a stage completed before its artifact was registered. Only 5 are a HEAD that moved after evidence was recorded, and 3 are a verification policy change no person had accepted."
+    data={{
+      caption:
+        "Recorded gate refusals by kind, over ten days of jobs (78 refusals, on a quarter of the jobs)",
+      columns: ["Kind", "Refusals"],
+      rows: [
+        ["Sensitive changes not named in the artifact", 24],
+        ["Completing pr with no pr.md registered", 9],
+        ["Completing review with no consolidated.md registered", 9],
+        ["Blocking findings not answered one by one", 7],
+        ["Review file not found when recording a verdict", 6],
+        ["Artifact missing a required section", 6],
+        ["HEAD moved since the evidence was recorded", 5],
+        ["Verification policy changed, no person accepted it", 3],
+        ["build.md lacks accessibility checks for a UI diff", 3],
+        ["Verdict recorded outside the review stage", 3],
+        ["Other", 3],
+      ],
+    }}
+  >
+    <RefusalsChart class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+Most of that is clerical. The gates spend their days telling an agent to name a file or register a document, and the agent complies in seconds. The rare serious refusal looks the same from the agent's side: exit code 1 and a sentence that ends with the fix.
+
+The count covers three commands (`artifact add`, `review record`, `transition complete`), so a refusal at push, at PR creation or at `orch gh ci` isn't in it. And it measures the enforced side only. Nothing counts how often a cooperative rule is broken, because nothing sees it.
+
+## Some steps wait for a person
+
+Some steps orch's own loop won't take. It stops and waits for me.
+
+Unattended merge is off for every repository until I turn it on in my user config, and "no file inside a repository is consulted", so nothing a job commits can switch it on. A PR that changes `.github/workflows/` is merged only from the dashboard, opted in or not, which "keeps the judge out of the defendant's hands without blocking any other change." A job that edits the policy is refused until I accept the change on the dashboard.
+
+What's enforced in each case is the stop. orch has no way to know whose hand answers, and its records say so. The merge opt-in is a command anyone on the machine can run: "the opt-in separates repositories, not people."
+
+## What stays a request
+
+"Builders do not weaken tests" is prose. So is "Reviewers read the logs they are given and rerun tests", and so is a subagent staying inside its worktree. Other records add their own: "Code cannot prove the challenger ran as a separate subagent." Decision 040 gives the reason for writing these down: they're listed "so nobody mistakes them for enforced".
+
+Sometimes prose is the right tool. A reviewer can return its review in the reply and never write the file, because the harness it runs under discourages report files nobody asked for. The gate holds: no file, no verdict. But each miss costs an extra round trip to correct. So every reviewer agent carries two sentences, starting "The review file is the deliverable", and the test that keeps the agent files consistent has one assertion for them:
+
+```ts
+expect(text).toContain('The review file is the deliverable');
+```
+
+That is everything a test can enforce about prose: that it's still there. Reviewers still skip the file now and then: six of the 78 refusals above are a verdict recorded with no review file where it was expected.
+
+If you run agents on anything you care about, go through the file that instructs them and ask of each "never" and "always": would any code stop the agent if it ignored this? Where the answer is no and you're counting on the rule, make a command refuse, with code that runs and exits non-zero. Don't settle for the agent's report that it complied, or for a second agent asked to confirm. Then list every command that can ship the work, because a check on one of them does nothing if another skips it. Put the check in one function and make them all call it.
+
+orch's own checks are in [the orch repository on GitHub](https://github.com/jonborchardt/orch), and you can find out more about orch on [the orch project page](/projects/orch/).

@@ -1,0 +1,290 @@
+---
+import FeatureRow from "@/components/projects/FeatureRow.astro";
+import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Shots from "@/components/projects/Shots.astro";
+import { Image } from "astro:assets";
+import { href } from "@/lib/url";
+import dressHat from "@/assets/projects/limner/dress-hat.png";
+import dressHome from "@/assets/projects/limner/dress-home.png";
+import dressSuit from "@/assets/projects/limner/dress-suit.png";
+import dwarf from "@/assets/projects/limner/dwarf.png";
+import lightNoir from "@/assets/projects/limner/light-noir.png";
+import robotDeadpan from "@/assets/projects/limner/robot-deadpan.png";
+import robotGrin from "@/assets/projects/limner/robot-grin.png";
+import robotSquint from "@/assets/projects/limner/robot-squint.png";
+import shape2 from "@/assets/projects/limner/shape-2.png";
+import shape5 from "@/assets/projects/limner/shape-5.png";
+import shape9 from "@/assets/projects/limner/shape-9.png";
+import stanceFrontal from "@/assets/projects/limner/stance-directFrontal.png";
+import stanceHandsUp from "@/assets/projects/limner/stance-handsUp.png";
+import stanceSwagger from "@/assets/projects/limner/stance-swaggerLean.png";
+import statures from "@/assets/projects/limner/statures.png";
+
+// A tab of the running limner page; the hash names the tab.
+const demo = (tab: string) => `https://jonborchardt.github.io/strudel-bench/limner.html#${tab}`;
+
+// Every face on this page is limner's own output: regenerate with scripts/limner-art.mjs.
+const call = "person({ cast: 'dwarves', seed: 7 })";
+const looks = [
+  { src: dressHome, label: "At home" },
+  { src: dressSuit, label: "Grin, black suit" },
+  { src: dressHat, label: "Deadpan, bucket hat" },
+];
+const races = [
+  ["Halfling", "0.52"],
+  ["Dwarf", "0.78"],
+  ["Human", "1"],
+  ["Dragonborn", "1.13"],
+];
+const beards = [
+  { src: shape2, label: "0.2" },
+  { src: shape5, label: "0.5" },
+  { src: shape9, label: "0.9" },
+];
+const stances = [
+  { src: stanceFrontal, label: "directFrontal" },
+  { src: stanceSwagger, label: "swaggerLean" },
+  { src: stanceHandsUp, label: "handsUp" },
+];
+const robots = [
+  { src: robotDeadpan, label: "Deadpan" },
+  { src: robotGrin, label: "Grin" },
+  { src: robotSquint, label: "Squint" },
+];
+const lights = [
+  { src: dressHome, label: "As drawn" },
+  { src: lightNoir, label: "lighting: 'noir'" },
+];
+const queries = [
+  "parts('top', { any: ['everyday'] })",
+  "parts('top', { any: ['era:fantasy'] })",
+  "parts('makeup', { any: ['only:undead'] })",
+  "tag(kind, name, ...tags)",
+];
+// The first ops of that same dwarf, paths shortened.
+const ops = [
+  "{ k: 'clip', d: 'M -100.79 900 L ...' }",
+  "{ k: 'path', d: 'M 108.7 160 C ...', fill: '#6a3c2c' }",
+  "{ k: 'unclip' }",
+  "... a few hundred more",
+];
+---
+
+<ProjectPage
+  id="limner"
+  headline="Parameters in, a portrait out."
+  lede="limner is a small JavaScript library that draws one person. Hand it parameters, or just a seed and a kind of person, and it hands back a posed portrait as SVG or painted on a canvas. No dependencies and no build step."
+  ctaTitle="Start with a face"
+>
+  <FeatureRow eyebrow="Invent" title="A seed is a person">
+    <p>
+      Ask for <code>person(&#123; cast: 'dwarves', seed: 7 &#125;)</code> and you get a dwarf. Ask again
+      and you get the same dwarf. Every generated person is a pure function of its seed.
+    </p>
+    <p>
+      Need a crowd? Feed the generators one seeded random stream that you own, and the whole crowd
+      is repeatable together. Saved reference outputs in the tests catch a face that changes by
+      accident.
+    </p>
+    <p>
+      <a href={demo("crowd")} target="_blank" rel="noopener" class="btn-outline"
+        >See a crowd of seeds</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <p class="code-card">{call}</p>
+      <Shots
+        items={["First run", "Every run after"].map((label) => ({ src: dwarf, label }))}
+        class="mt-3"
+      />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Dress" title="One face, many outfits" flip>
+    <p>
+      An identity is a person plus the wardrobe they own. <code>dress()</code> puts them in a costume,
+      a hat, an expression or a lighting look, and the face underneath stays the same.
+    </p>
+    <p>
+      That's what keeps a recurring character recognizable from one picture to the next. There are
+      plenty of expressions and costume families to choose from.
+    </p>
+    <p>
+      <a href={demo("costumes")} target="_blank" rel="noopener" class="btn-outline"
+        >Try the costumes</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <Shots items={looks} />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Cast" title="Many kinds of people">
+    <p>
+      limner calls a kind of people a cast: dwarves, elves, robots, punks, the undead and many more.
+      Each has traits every member shares, like an elf's ears or a dragonborn's muzzle, and its own
+      palettes.
+    </p>
+    <p>
+      A race has a stature too. A halfling stands at 0.52 of a human and a dragonborn at 1.13, and{
+        " "
+      }
+      <code>renderFigure</code> draws the whole body with every pair of feet on the same floor line.
+    </p>
+    <p>
+      <a href={demo("peoples")} target="_blank" rel="noopener" class="btn-outline"
+        >Meet every cast</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <Image src={statures} width={1000} alt="" class="h-auto w-full rounded-lg" />
+      <div class="grid grid-cols-4 text-center text-sm">
+        {
+          races.map(([race, stature]) => (
+            <p class="mt-2">
+              <span class="block font-semibold">{race}</span>
+              {stature}
+            </p>
+          ))
+        }
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Draw" title="One list of ops, two ways to paint" flip>
+    <p>
+      <code>portraitOps()</code> does the one computation and returns a flat list of a few hundred drawing
+      commands. <code>toSvg</code> turns that list into a string, and <code>drawOn</code> paints it on
+      a canvas.
+    </p>
+    <p>
+      It runs in Node, in a browser and inside a Worker. For animation, compute the ops once per
+      frame and paint them, with no SVG string to rasterize. A second entry point exports the same
+      drawing primitives, so you can draw your own scenery in the figure's style.
+    </p>
+    <p>
+      <a href={demo("ops")} target="_blank" rel="noopener" class="btn-outline">See the op list</a>
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">{ops.map((op) => <p>{op}</p>)}</div>
+      <Shots
+        items={["toSvg(ops)", "drawOn(ctx, ops)"].map((label) => ({ src: dwarf, label }))}
+        mono
+        class="mt-3"
+      />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Shape" title="Or set every feature by hand">
+    <p>
+      A person is one nested object of parameters: face, eyes, nose, mouth, hair, build, pose, light
+      and many more groups. Everything has a default, so you pass only what you mean.
+    </p>
+    <p>
+      The dials are fine enough to steer a face a little at a time. Here one generated person keeps
+      everything but the beard, whose density goes from 0.2 to 0.9.
+    </p>
+    <p>
+      <a href={demo("editor")} target="_blank" rel="noopener" class="btn-outline"
+        >Open the editor and move a slider</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <p class="code-card">{"facialHair: { style: 'fullBeard', density }"}</p>
+      <Shots items={beards} mono class="mt-3" />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Pose" title="A stance is how one body stands" flip>
+    <p>
+      A stance is a ready-made pose: a tilt of the head, a turn off the torso, a dropped shoulder,
+      the hands a person puts up. limner comes with a whole set of them. Apply one to anybody
+      through <code>dress()</code>.
+    </p>
+    <p>
+      A stance says nothing about where the figure sits in your picture. limner draws one person,
+      and <code>eyeY</code> and <code>feetY</code> tell you where the eyes and the feet landed, so your
+      own code can line up a group.
+    </p>
+    <p>
+      <a href={demo("poses")} target="_blank" rel="noopener" class="btn-outline">Try the poses</a>
+    </p>
+    <Fragment slot="graphic">
+      <Shots items={stances} mono />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Machines" title="A robot still smiles">
+    <p>
+      A robot isn't a mask over a face. Its eyes, mouth, ears and nose are machine modes of the
+      features themselves: a lens, LED or visor for an eye, a grille, slot or speaker for a mouth.
+    </p>
+    <p>
+      The same expression dials drive them, so a robot still squints and smiles. This one is
+      deadpan, then grins, then squints.
+    </p>
+    <p>
+      <a href={demo("faces")} target="_blank" rel="noopener" class="btn-outline"
+        >Try the expressions</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <Shots items={robots} />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Light" title="Put anybody in noir" flip>
+    <p>
+      A lighting look is separate from a kind of people. <code>dress()</code> with{" "}
+      <code>lighting: 'noir'</code> gives anyone hard light and color graded toward gray. It's the look
+      the noir cast wears by default.
+    </p>
+    <p>
+      You can also set the light yourself: contrast is one more parameter, like the tilt of the head
+      or the direction of the gaze.
+    </p>
+    <Fragment slot="graphic">
+      <Shots items={lights} />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Wardrobe" title="Every part has a name and tags">
+    <p>
+      Tops, jackets, hats, hairstyles, makeup, marks and props register themselves by name and carry
+      tags. A tag like <code>everyday</code> or <code>era:fantasy</code> says what a part is, and every
+      generator picks through a query.
+    </p>
+    <p>
+      A part tagged <code>only:undead</code> comes back only when a query asks for it by name. That's
+      how every cast shares one wardrobe without a zombie's rot reaching an ordinary face. Register your
+      own parts the same way.
+    </p>
+    <p>
+      <a href={demo("parts")} target="_blank" rel="noopener" class="btn-outline">Browse the parts</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">{queries.map((query) => <p>{query}</p>)}</div>
+    </Fragment>
+  </FeatureRow>
+
+  <section class="max-w-prose">
+    <h2 class="text-title font-semibold">How to get it</h2>
+    <p class="text-muted-foreground mt-2">
+      limner isn't on npm yet. It's a folder in the{" "}
+      <a href={href("/projects/strudel-bench/")} class="text-link">strudel-bench</a>{" "}
+      repository. Import <code>limner/index.mjs</code> by path from a clone: it's pure ESM, so there's
+      nothing to compile. It's pre-1.0 and some exported names will go, so pin the commit you import from.
+    </p>
+  </section>
+
+  <p slot="cta">
+    <a
+      href="https://jonborchardt.github.io/strudel-bench/limner.html"
+      target="_blank"
+      rel="noopener"
+      class="text-link">The limner explorer</a
+    > has a control for every parameter. Pick a cast, drag a few sliders, and the URL is a link to the
+    face you made.
+  </p>
+</ProjectPage>

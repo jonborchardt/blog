@@ -20,6 +20,10 @@ export function postMarkdown(post: PostLike): string {
     "",
     `Published ${isoDate(post.data.publishedAt)} · ${canonical}`,
     "",
+    // The page's hero is the player; markdown has none, so link the video.
+    ...(post.data.heroVideo
+      ? [`Video: https://www.youtube.com/watch?v=${post.data.heroVideo.youtube}`, ""]
+      : []),
     (post.body ?? "").trim(),
     "",
   ].join("\n");

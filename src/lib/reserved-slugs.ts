@@ -19,4 +19,5 @@ export const RESERVED_SLUGS_LIST = [
   "robots.txt",
   "sitemap-index.xml",
   "museum",
+  "projects",
 ];

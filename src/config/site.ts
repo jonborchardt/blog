@@ -12,6 +12,7 @@ export const site: SiteConfig = {
   nav: [
     { label: "All Posts", href: "/all-posts/" },
     { label: "Series", href: "/series/" },
+    { label: "Projects", href: "/projects/" },
     { label: "About", href: "/about/" },
   ],
 };

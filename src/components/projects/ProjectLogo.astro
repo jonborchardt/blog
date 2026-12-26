@@ -1,0 +1,42 @@
+---
+/**
+ * The one place a project logo is rendered. With a `logo` in the registry: the supplied light and
+ * dark files, unedited, one shown per theme. Without: the project's name in the site's type.
+ * Logos are sized by `height` so lockups of different proportions sit level in a row of cards;
+ * keep it at 64 or more, where every lockup is at or above its brand's minimum width (orch 104,
+ * worldlock 160, limner 180, strudel-bench and strudel-pack 192).
+ */
+import { projectLogo, type Project } from "@/lib/projects";
+
+interface Props {
+  project: Project;
+  /** Rendered height in px of a supplied logo. */
+  height?: number;
+}
+const { project, height = 80 } = Astro.props;
+const logo = projectLogo(project);
+const width = logo ? Math.round((height * logo.width) / logo.height) : 0;
+---
+
+{
+  logo ? (
+    <span class="inline-block max-w-full">
+      <img
+        src={logo.light.src}
+        width={width}
+        height={height}
+        alt={project.name}
+        class="block h-auto max-w-full dark:hidden"
+      />
+      <img
+        src={logo.dark.src}
+        width={width}
+        height={height}
+        alt={project.name}
+        class="hidden h-auto max-w-full dark:block"
+      />
+    </span>
+  ) : (
+    <span class="text-featured inline-block font-semibold">{project.name}</span>
+  )
+}

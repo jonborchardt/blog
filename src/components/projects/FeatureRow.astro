@@ -1,0 +1,33 @@
+---
+/**
+ * One claim of a project page: a heading, a few sentences (default slot) and a drawn graphic
+ * (`graphic` slot) on a card. Rows alternate sides on wide screens via `flip` and stack on narrow.
+ * Pass the graphic as `<Fragment slot="graphic"><Svg /></Fragment>`: `slot` set on an SVG
+ * component leaks into the HTML and fails the markup gate.
+ * The graphic is decorative: the text beside it must carry the claim on its own.
+ */
+interface Props {
+  title: string;
+  /** Small label above the title (a step name, a number). */
+  eyebrow: string;
+  /** Put the graphic on the left at wide widths. */
+  flip?: boolean;
+}
+const { title, eyebrow, flip = false } = Astro.props;
+---
+
+<section class="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
+  <div class:list={[flip && "md:order-2"]}>
+    <p class="text-primary eyebrow">{eyebrow}</p>
+    <h2 class="text-featured mt-1 font-semibold">{title}</h2>
+    <div class="text-muted-foreground mt-3 space-y-3 text-lg">
+      <slot />
+    </div>
+  </div>
+  <div
+    class="bg-card rounded-xl border p-4 [&>svg]:mx-auto [&>svg]:h-auto [&>svg]:w-full"
+    aria-hidden="true"
+  >
+    <slot name="graphic" />
+  </div>
+</section>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="656" viewBox="0 0 360 656" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the window the base can move in -->
+  <rect x="40" y="222" width="314" height="158" rx="8" fill="#f0b35a" fill-opacity="0.16" stroke="#f0b35a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="346" y="242" fill="currentColor" text-anchor="end" font-weight="600">the base branch can still move in here</text>
+
+  <!-- spine -->
+  <line x1="22" y1="28" x2="22" y2="556" stroke="#006a90" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- stations -->
+  <g fill="#deeef5" stroke="#006a90" stroke-width="1.5">
+    <circle cx="22" cy="28" r="12"/>
+    <circle cx="22" cy="84" r="12"/>
+    <circle cx="22" cy="152" r="12"/>
+    <circle cx="22" cy="272" r="12"/>
+    <circle cx="22" cy="356" r="12"/>
+    <circle cx="22" cy="414" r="12"/>
+    <circle cx="22" cy="470" r="12"/>
+    <circle cx="22" cy="556" r="12"/>
+  </g>
+  <g fill="#11171d" text-anchor="middle" font-weight="600">
+    <text x="22" y="32.5">1</text>
+    <text x="22" y="88.5">2</text>
+    <text x="22" y="156.5">3</text>
+    <text x="22" y="276.5">4</text>
+    <text x="22" y="360.5">5</text>
+    <text x="22" y="418.5">6</text>
+    <text x="22" y="474.5">7</text>
+    <text x="22" y="560.5">8</text>
+  </g>
+
+  <!-- labels -->
+  <g fill="currentColor" font-weight="600">
+    <text x="48" y="26">GitHub's required checks pass on head H</text>
+    <text x="48" y="82">orch reads the PR</text>
+    <text x="48" y="150">orch reads GitHub's compare of the</text>
+    <text x="48" y="167">base and H</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <text x="48" y="270">gh pr merge --merge</text>
+      <text x="64" y="287">--match-head-commit H</text>
+    </g>
+    <text x="48" y="360.5">GitHub creates merge commit M</text>
+    <text x="48" y="412">orch reads the PR again</text>
+    <text x="48" y="468">orch compares the tree of H with the</text>
+    <text x="48" y="485">tree of M</text>
+    <text x="48" y="554">orch reads the base branch's rules</text>
+    <text x="48" y="571">and labels the merge</text>
+  </g>
+  <g fill="currentColor" fill-opacity="0.85">
+    <text x="48" y="43">the tree of H is what was checked</text>
+    <text x="48" y="99">the head must still be H, or the merge</text>
+    <text x="48" y="116">stops: head-changed</text>
+    <text x="48" y="184">H must contain the base's tip, or CI</text>
+    <text x="48" y="201">runs again: base-moved</text>
+    <text x="48" y="304">GitHub refuses if the head isn't H;</text>
+    <text x="48" y="321">nothing here pins the base</text>
+    <text x="48" y="429">the merge counts only if GitHub says MERGED</text>
+    <text x="48" y="502">equal: verified. Not equal: unverified,</text>
+    <text x="48" y="519">and the ticket stays open</text>
+    <text x="48" y="588">prevented: an up-to-date rule on the base</text>
+    <text x="48" y="605">would have refused a moved base</text>
+    <text x="48" y="622">detected: no such rule, so step 7 was</text>
+    <text x="48" y="639">the only check</text>
+  </g>
+</svg>

@@ -1,0 +1,321 @@
+---
+import FeatureRow from "@/components/projects/FeatureRow.astro";
+import ProjectPage from "@/components/projects/ProjectPage.astro";
+import Arrange from "@/assets/projects/strudel-bench/arrange.svg";
+import Measure from "@/assets/projects/strudel-bench/measure.svg";
+import Knobs from "@/assets/projects/strudel-bench/knobs.svg";
+import Stage from "@/assets/projects/strudel-bench/stage.svg";
+import Verify from "@/assets/projects/strudel-bench/verify.svg";
+import Words from "@/assets/projects/strudel-bench/words.svg";
+
+// Command and source lines as the strudel-bench README writes them.
+const harmony = [
+  "section('drop', 8, { role: 'climax',",
+  "  key: 'Eb:major', progression: 'I V vi IV', ... })",
+  "npm run resolve -- songs/x.strudel drop '*' \"relative major, pop\"",
+];
+const checks = [
+  "npm run check -- songs/x.strudel",
+  "npm run lint -- songs/x.strudel",
+  "npm run dump -- songs/x.strudel",
+];
+const packs = [
+  "samples/user/my-pack/",
+  '  kick/*.wav        s("kick:2")',
+  '  loop.wav          s("loop")',
+  "  pack.json         license, deploy",
+
+  "song({ ..., packs: ['my-pack'] })",
+];
+const starts = [
+  "npm run form -- --mood=ominous --bars=64 --seed=5",
+  "#arrival.strudel/contact",
+  "?play=1&section=contact#arrival.strudel",
+];
+const notes = [
+  "npm run note -- songs/x.strudel",
+  '  --ask "..."',
+  '  --change "drop.melody.brightness .5>.7 raised because ..."',
+];
+// The intro of the demo song and what `npm run dump` prints for its drums.
+const source = [
+  "// strudel-bench: what you write",
+  "section('intro', 4, { role: 'establish',",
+  "  drums: { density: .3, space: .6 },",
+  "  pad:   { space: .8, articulation: .2, brightness: .35 },",
+  "}),",
+].join("\n");
+const drums = [
+  "const intro_drums = stack(",
+  '  s("bd")',
+  '    .struct("x ~ ~ ~ x ~ ~ ~ x ~ ~ ~ x ~ ~ ~")',
+  '    .bank("RolandTR909")',
+  "    .pan(0.5),",
+  '  s("sd")',
+  '    .struct("~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~")',
+  '    .bank("RolandTR909")',
+  "    .pan(0.5)",
+  ")",
+  "  .room(0.08)",
+  "  .size(0.4)",
+  "  .orbit(1)",
+  "",
+];
+const pad = [
+  'const intro_pad = n("<0 5>")',
+  '  .scale("C4:minor")',
+  "  .add(note(0))",
+  '  .add(note("<0 0>"))',
+  '  .add(note("<[0,3,7] [0,4,7]>"))',
+  '  .s("sawtooth")',
+  "  .lpf(1200)",
+  "  .attack(0.15)",
+  "  .release(0.6)",
+  "  .room(0.3)",
+  "  .size(0.6)",
+  "  .gain(0.45)",
+  "  .pan(sine.slow(8).range(0.4, 0.6))",
+  "  .vib(0.4)",
+  "  .vibmod(0.15)",
+  "  .clip(1.12)",
+  "  .attack(0.42)",
+  "  .release(1.44)",
+  "  .lpf(701.029)",
+  "  .room(0.66)",
+  "  .size(0.81)",
+  "  .orbit(2)",
+];
+const end = ["", "stack(intro_drums, intro_pad)"];
+// The page shows the pad shortened; the button opens the whole dump in strudel.cc.
+const expanded = [
+  "// Strudel: what it expands to",
+  ...drums,
+  ...pad.slice(0, 2),
+  "  // ...and the rest of the pad",
+  ...end,
+].join("\n");
+const hear = `https://strudel.cc/#${encodeURIComponent(
+  btoa(["setcps(0.5)", "", ...drums, ...pad, ...end].join("\n")),
+)}`;
+---
+
+<ProjectPage
+  id="strudel-bench"
+  headline="Edit a song by saying what you want."
+  ctaTitle="Open a song and say one word"
+>
+  <Fragment slot="lede">
+    strudel-bench is a small language and a browser editor on top of{" "}
+    <a href="https://strudel.cc" target="_blank" rel="noopener" class="text-link">Strudel</a>, the
+    live-coding music tool. A song is sections, parts and numbers. You change it with plain words or
+    with sliders, and it always reduces to plain Strudel.
+  </Fragment>
+  <FeatureRow eyebrow="Say it" title="Plain words that edit a song">
+    <p>
+      Every part of a song has twelve axes, such as brightness, density and space, each a number
+      from 0 to 1. A word is a set of moves on those numbers: <code>darker</code> takes 0.30 off brightness
+      and 0.10 off register.
+    </p>
+    <p>
+      Words are relative, so you don't need to know the current value to ask for less of it. Only
+      the numbers land in the file. The vocabulary is a JSON table you can read, not a model that
+      guesses.
+    </p>
+    <Fragment slot="graphic"><Words /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Expand it" title="It all becomes plain Strudel" flip>
+    <p>
+      A section is a few lines: a role, its parts and their numbers. strudel-bench expands those
+      lines into ordinary Strudel calls, and that expansion is what plays.
+    </p>
+    <p>
+      You can always read it. The editor shows the expanded code beside your source as you type, and <code
+        >npm run dump</code
+      > prints it for a whole song, ready to paste into Strudel.
+    </p>
+    <p>
+      <a href={hear} target="_blank" rel="noopener" class="btn-primary">Hear this in Strudel</a>
+    </p>
+    <Fragment slot="graphic">
+      <div class="space-y-3">
+        <pre class="code-card bg-accent border whitespace-pre-wrap">{source}</pre>
+        <pre class="code-card whitespace-pre-wrap">{expanded}</pre>
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Turn it" title="Knobs in the code">
+    <p>
+      The editor can show a slider after every axis value in the source, and a Mix card holds the
+      same controls as a desk. Drag one and the text changes. If the song is playing, you hear it
+      land.
+    </p>
+    <p>
+      Typing, dragging and words all go into one file through one undo stack. Beside it, a second
+      pane shows the plain Strudel your song reduces to, updated as you type.
+    </p>
+    <Fragment slot="graphic"><Knobs /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Check it" title="It measures what it changed" flip>
+    <p>
+      Verify renders the section, applies your words, renders it again and measures both. Say{" "}
+      <code>much darker</code> and it reports the spectral centroid before and after, in hertz.
+    </p>
+    <p>
+      You get one row per axis you asked for, with before, after and whether the number moved your
+      way. When it can't confirm a change, it says so, and both renders sit on play buttons so your
+      ear gets the last word.
+    </p>
+    <Fragment slot="graphic"><Verify /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Watch it" title="Every song comes with a video">
+    <p>
+      Under the transport is a stage. A visual world gets the same events the parts sound, on the
+      same clock, and draws them, so what you see is what is playing. There are dozens of worlds,
+      and a song picks its own.
+    </p>
+    <p>
+      Export Video renders the song and its world in the browser at 1920 by 1080 and 30 frames a
+      second. Export MP3 works the same way, and Export Strudel gives you code to paste into the
+      strudel.cc editor.
+    </p>
+    <Fragment slot="graphic"><Stage /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Arrange it" title="The whole song as a strip of blocks" flip>
+    <p>
+      The Mix card draws a block per section and a row per part, shaded by density. Click a block to
+      jump there, pin it to loop it, or reorder, duplicate, rename and remove it.
+    </p>
+    <p>
+      Arrangement verbs work on a section: breakdown, lift, strip, halftime and sidechain. Under
+      each block you pick how it hands over to the next one: a riser or a hit going in, a dropout or
+      a filter sweep going out.
+    </p>
+    <Fragment slot="graphic"><Arrange /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Harmonize it" title="Chords take words too">
+    <p>
+      Each section has a key and a progression in roman numerals. The pad voices the chord, the bass
+      follows its root and the melody stays in key.
+    </p>
+    <p>
+      Words set them: <code>tense</code>, <code>resolved</code>, <code>pop</code> and <code
+        >epic</code
+      > are progressions, <code>dorian</code> and <code>lydian</code> are modes, and{" "}
+      <code>relative</code> moves to the relative key. The checker prints the chords you actually got,
+      so{" "}
+      <code>I</code> in C minor reads Cm.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {harmony.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Balance it" title="A mix question answered in decibels" flip>
+    <p>
+      Measure renders the section you're on, then every part alone, and writes a dB readout next to
+      each level slider. It warns when the mix has no headroom or a part is silent.
+    </p>
+    <p>
+      A/B plays the song as it was before your last change. Solo, mute and A/B change only what you
+      hear, never the file.
+    </p>
+    <Fragment slot="graphic"><Measure /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Lint it" title="A checker that knows music">
+    <p>
+      <code>npm run check</code> plays a song with no browser and fails on a syntax error or a sound that
+      isn't in your packs. A missing sound is never swapped for another one.
+    </p>
+    <p>
+      <code>npm run lint</code> applies musical rules on top: a climax exists and is the most energetic
+      section, no two neighboring sections are identical, and every melody and bass writes its notes.
+      A typo in a key is a build error, not silence.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {checks.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Remember it" title="Every change keeps its reason" flip>
+    <p>
+      Pause where something bothers you and pin a note to that bar. Run locally, the page gathers
+      your notes, the section map and the source around each spot into one request you can paste to
+      a coding agent.
+    </p>
+    <p>
+      Each change is recorded next to the song with its section, part, axis, old and new value, and
+      why. A card lists those decisions per section, so months later the song can still tell you why
+      it sounds this way.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {notes.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Bring your sounds" title="A sample pack is a folder">
+    <p>
+      Drop your own recordings in a folder and it's a pack. A song declares the packs it uses, and
+      the checker refuses any sound the song didn't declare.
+    </p>
+    <p>
+      Import a file onto a part, then set its region, slices and breaks on the waveform. A pack
+      ships with the hosted page only when its <code>pack.json</code> says so and names a license.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {packs.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Start it, share it" title="From a mood to a link" flip>
+    <p>
+      New song asks for a name, a mood, a length and a seed, and writes a skeleton: six sections
+      with roles, a key, a tempo and progressions chosen by the mood.
+    </p>
+    <p>
+      Link copies a URL that carries the song itself and opens anywhere. A deep link lands on one
+      section, and an embedded page can start playing on the exact bars the text around it is about.
+    </p>
+    <Fragment slot="graphic">
+      <div class="code-card">
+        {starts.map((line) => <p>{line}</p>)}
+      </div>
+    </Fragment>
+  </FeatureRow>
+
+  <section class="max-w-prose">
+    <h2 class="text-title font-semibold">Where it fits</h2>
+    <p class="text-muted-foreground mt-2">
+      It's for writing a whole piece in code: named sections, an arrangement, a mix. You can also
+      run it locally and edit songs in the same editor, each one kept as a file on your disk. The
+      repository includes a skill that walks a coding agent through editing a song with the same
+      words. If you don't know{" "}
+      <a href="https://strudel.cc" target="_blank" rel="noopener" class="text-link">Strudel</a>{" "}
+      yet, start there: this is a layer on top of it.
+    </p>
+  </section>
+
+  <p slot="cta">
+    There's nothing to install for a first try: <a
+      href="https://jonborchardt.github.io/strudel-bench/"
+      target="_blank"
+      rel="noopener"
+      class="text-link">the Compose page</a
+    > runs in your browser. Pick a song, press play, type <code>darker</code> in the phrase row and press
+    Verify. To keep songs as files on your disk, clone the repository and run it locally.
+  </p>
+</ProjectPage>

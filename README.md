@@ -13,20 +13,20 @@ Personal site of Jonathan Borchardt: technical blog, plus a museum of preserved 
 
 ## Commands
 
-| Command               | What it does                                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| `npm install`         | install dependencies                                                                              |
-| `npm run dev`         | dev server at <http://localhost:4321/blog/> (drafts and `/admin/` on)                             |
-| `npm run build`       | production build to `dist/` (offline: `SKIP_EXTERNAL_LINKS=1 npm run build`)                      |
-| `npm run preview`     | serve `dist/` locally                                                                             |
-| `npm run typecheck`   | `astro check` (strict TypeScript across `.astro`/`.ts`/`.tsx`)                                    |
-| `npm run lint`        | ESLint                                                                                            |
-| `npm run format`      | Prettier (write) — `format:check` to verify                                                       |
-| `npm test`            | Vitest unit tests                                                                                 |
-| `npm run test:e2e`    | Playwright + axe against a production build on port 4322 (`npx playwright install chromium` once) |
-| `npm run new-post`    | scaffold a draft post: `npm run new-post -- <slug> [--title "…"] [--series <id>] [--tags a,b]`    |
-| `npm run render-hero` | render a hero: `npm run render-hero -- <slug>` or `-- series/<id>` (`hero.svg` to 1500x600 PNG)   |
-| `npm run validate`    | typecheck + lint + format:check + unit tests                                                      |
+| Command               | What it does                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `npm install`         | install dependencies                                                                                                |
+| `npm run dev`         | dev server at <http://localhost:4321/blog/> (drafts and `/admin/` on)                                               |
+| `npm run build`       | production build to `dist/` (offline: `SKIP_EXTERNAL_LINKS=1 npm run build`)                                        |
+| `npm run preview`     | serve `dist/` locally                                                                                               |
+| `npm run typecheck`   | `astro check` (strict TypeScript across `.astro`/`.ts`/`.tsx`)                                                      |
+| `npm run lint`        | ESLint                                                                                                              |
+| `npm run format`      | Prettier (write) — `format:check` to verify                                                                         |
+| `npm test`            | Vitest unit tests                                                                                                   |
+| `npm run test:e2e`    | Playwright + axe against a production build on port 4322 (`npx playwright install chromium` once)                   |
+| `npm run new-post`    | scaffold a draft post: `npm run new-post -- <slug> [--title "…"] [--series <id>] [--tags a,b]`                      |
+| `npm run render-hero` | render a hero: `npm run render-hero -- <slug>`, `-- series/<id>` or `-- projects/<id>` (`hero.svg` to 1500x600 PNG) |
+| `npm run validate`    | typecheck + lint + format:check + unit tests                                                                        |
 
 ## Branding
 
@@ -44,16 +44,17 @@ Every post without a bespoke `ogImage` gets a generated 1200×630 card at `/og/<
 - **React 19** is used only for interactive islands (`client:*` directives), including components embedded in MDX.
 - **MDX** for posts. **Tailwind 4 + shadcn/ui (Radix)** for styling; light/dark/system theme with a persisted override.
 - **Content**: `src/content/posts/<slug>/index.mdx` with colocated assets and components. Frontmatter is validated by the schema in `src/content.config.ts` against typed registries in `src/config/series.ts` and `src/config/tags.ts`. Cross-post checks (duplicate/reserved slugs, duplicate series order) fail the build.
+- **Projects**: `/projects/` and one hand-built ad page per project (`src/pages/projects/<id>.astro`), driven by the typed registry `src/config/projects.ts` (checks in `src/lib/projects.ts`; an invalid registry fails the build). Series pages name their related projects in one line.
 - **Drafts** (`draft: true`) render only in `npm run dev`.
-- **Routes**: `/`, `/all-posts/`, `/<slug>/`, `/<slug>/index.md`, `/series/`, `/series/<id>/`, `/about/`, `/legal/`, `/museum/` (static, from `public/museum/`), `/llms.txt`, `/rss.xml`, `/robots.txt`, `/sitemap-index.xml`, `/search-index.json`, `/og/<slug>.png`, custom 404; `/admin/` exists in dev only.
+- **Routes**: `/`, `/all-posts/`, `/<slug>/`, `/<slug>/index.md`, `/series/`, `/series/<id>/`, `/projects/`, `/projects/<id>/`, `/about/`, `/legal/`, `/museum/` (static, from `public/museum/`), `/llms.txt`, `/rss.xml`, `/robots.txt`, `/sitemap-index.xml`, `/search-index.json`, `/og/<slug>.png`, custom 404; `/admin/` exists in dev only.
 - **Base path**: `astro.config.mjs` sets `site` and `base: "/blog"`; links are built with `href()` from `src/lib/url.ts` so nothing hardcodes `/blog/`.
 
 ```
 src/
-  assets/        logo, portrait, hero placeholder, series heroes, diagrams, OG card fonts
-  config/        site, author, series, tags (typed registries)
+  assets/        logo, portrait, hero placeholder, series heroes, project art (projects/), diagrams, OG card fonts
+  config/        site, author, series, tags, projects (typed registries)
   content/posts/ one directory per post
-  components/    blog/ (shared MDX primitives), ui/ (shadcn), site chrome
+  components/    blog/ (shared MDX primitives), projects/ (project page blocks), ui/ (shadcn), site chrome
   dev/           dev-only admin (config writer + Vite plugin); never imported by pages
   integrations/  check-dist (runs the dist checks after astro build)
   layouts/       BaseLayout (head/meta/JSON-LD/theme), PageLayout (MDX pages)
@@ -64,7 +65,7 @@ public/museum/   preserved 2001-2018 demos, served verbatim (lobby: index.html)
 e2e/             Playwright specs: smoke, article, primitives, seo, archive, budget, keyboard, museum
 .claude/skills/  agent workflows: write-post, create-series, create-hero, create-visual, review-post,
                  publish-post, wrapup
-scripts/         new-post, config regeneration, hero and SVG rendering (render-hero, svg-shot)
+scripts/         new-post, config regeneration, hero and SVG rendering (render-hero, svg-shot), limner-art
 ```
 
 ## Validation

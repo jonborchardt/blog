@@ -24,6 +24,12 @@ describe("postMarkdown", () => {
     expect(md).toContain("Published 2026-01-05");
     expect(md).toContain("https://jonborchardt.github.io/my-post/");
     expect(md).toContain("Hello **world**.");
+    expect(md).not.toContain("Video:");
+  });
+
+  it("links the video when the hero is a player", () => {
+    const md = postMarkdown(post({ heroVideo: { youtube: "abcdefghijk", title: "t" } }));
+    expect(md).toContain("Video: https://www.youtube.com/watch?v=abcdefghijk");
   });
 });
 

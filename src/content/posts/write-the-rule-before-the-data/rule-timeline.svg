@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="906" viewBox="0 0 400 906" font-family="system-ui, sans-serif" font-size="14">
+  <!-- legend -->
+  <rect x="20" y="12" width="18" height="14" rx="3" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="46" y="24" fill="currentColor">a rule, written down</text>
+  <rect x="210" y="12" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="236" y="24" fill="currentColor">data starts</text>
+  <rect x="20" y="36" width="18" height="14" rx="3" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="46" y="48" fill="currentColor">a decision from the data</text>
+
+  <!-- spine -->
+  <line x1="30" y1="72" x2="30" y2="886" stroke="currentColor" stroke-opacity="0.6" stroke-width="2"/>
+
+  <!-- step 1 -->
+  <circle cx="30" cy="79" r="5" fill="currentColor"/>
+  <text x="48" y="84" fill="currentColor" font-weight="600">Step 1</text>
+  <rect x="48" y="92" width="332" height="50" rx="4" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="60" y="112" fill="#11171d">The lock: verification runs one</text>
+  <text x="60" y="130" fill="#11171d">at a time per machine</text>
+
+  <!-- step 2 -->
+  <circle cx="30" cy="163" r="5" fill="currentColor"/>
+  <text x="48" y="168" fill="currentColor" font-weight="600">Step 2</text>
+  <rect x="48" y="176" width="332" height="50" rx="4" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="60" y="196" fill="#11171d">Throughput becomes a criterion: a claim</text>
+  <text x="60" y="214" fill="#11171d">needs a measurement, before and after</text>
+
+  <!-- step 3 -->
+  <circle cx="30" cy="247" r="5" fill="currentColor"/>
+  <text x="48" y="252" fill="currentColor" font-weight="600">Step 3</text>
+  <rect x="48" y="260" width="332" height="50" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="60" y="280" fill="currentColor">Lock wait and CPU load start</text>
+  <text x="60" y="298" fill="currentColor">being recorded</text>
+
+  <!-- step 4 -->
+  <circle cx="30" cy="331" r="5" fill="currentColor"/>
+  <text x="48" y="336" fill="currentColor" font-weight="600">Step 4</text>
+  <rect x="48" y="344" width="332" height="68" rx="4" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="60" y="364" fill="#11171d">Rule 1 committed: one measure, seven</text>
+  <text x="60" y="382" fill="#11171d">things counted against it, no gain</text>
+  <text x="60" y="400" fill="#11171d">predicted</text>
+
+  <!-- step 5 -->
+  <circle cx="30" cy="433" r="5" fill="currentColor"/>
+  <text x="48" y="438" fill="currentColor" font-weight="600">Step 5</text>
+  <rect x="48" y="446" width="332" height="50" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="60" y="466" fill="currentColor">CI overlap becomes switchable,</text>
+  <text x="60" y="484" fill="currentColor">off by default</text>
+
+  <!-- step 6 -->
+  <circle cx="30" cy="517" r="7" fill="#f0b35a" stroke="currentColor" stroke-width="1.5"/>
+  <text x="48" y="522" fill="currentColor" font-weight="600">Step 6</text>
+  <rect x="48" y="530" width="332" height="50" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="60" y="550" fill="currentColor">First controller run with two jobs</text>
+  <text x="60" y="568" fill="currentColor">in flight, after rule 1</text>
+
+  <!-- step 7 -->
+  <circle cx="30" cy="601" r="5" fill="currentColor"/>
+  <text x="48" y="606" fill="currentColor" font-weight="600">Step 7</text>
+  <rect x="48" y="614" width="332" height="68" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="60" y="634" fill="currentColor">Lock report: 0.50% of build time.</text>
+  <text x="60" y="652" fill="currentColor">The lock stays strict, and what would</text>
+  <text x="60" y="670" fill="currentColor">reopen it is written down</text>
+
+  <!-- step 8 -->
+  <circle cx="30" cy="703" r="5" fill="currentColor"/>
+  <text x="48" y="708" fill="currentColor" font-weight="600">Step 8</text>
+  <rect x="48" y="716" width="332" height="68" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="60" y="736" fill="currentColor">Overlap report: 0.74 against 0.50.</text>
+  <text x="60" y="754" fill="currentColor">Rule 1 says the gain is not accepted,</text>
+  <text x="60" y="772" fill="currentColor">and the mode stays opt-in</text>
+
+  <!-- step 9 -->
+  <circle cx="30" cy="805" r="5" fill="currentColor"/>
+  <text x="48" y="810" fill="currentColor" font-weight="600">Step 9</text>
+  <rect x="48" y="818" width="332" height="68" rx="4" fill="#deeef5" stroke="#006a90" stroke-width="1.5"/>
+  <text x="60" y="838" fill="#11171d">Rule 2: at least 20 in each group,</text>
+  <text x="60" y="856" fill="#11171d">and a difference of 3 events or fewer</text>
+  <text x="60" y="874" fill="#11171d">reads "not shown"</text>
+</svg>
