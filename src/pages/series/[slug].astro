@@ -3,7 +3,14 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import DraftBadge from "@/components/DraftBadge.astro";
 import { series, type SeriesId } from "@/config/series";
 import { Image } from "astro:assets";
-import { getSeriesHero, getSeriesIds, getSeriesPosts, postPath, seriesPath } from "@/lib/posts";
+import {
+  getSeriesHero,
+  getSeriesIds,
+  getSeriesPosts,
+  postPath,
+  seriesListing,
+  seriesPath,
+} from "@/lib/posts";
 import { formatDate, isoDate } from "@/lib/dates";
 import { readingTime } from "@/lib/reading-time";
 import { href } from "@/lib/url";
@@ -64,7 +71,7 @@ const related = projectsForSeries(id);
       {
         posts.length ? (
           <ol class="divide-y">
-            {posts.map((post, i) => (
+            {seriesListing(id, posts).map(({ post, part }) => (
               <li class="grid-cols-thumb grid gap-x-4 py-5 first:pt-0 last:pb-0">
                 <a href={href(postPath(post))} tabindex="-1" aria-hidden="true">
                   <Image
@@ -76,7 +83,7 @@ const related = projectsForSeries(id);
                   />
                 </a>
                 <div>
-                  <p class="text-primary eyebrow">Part {i + 1}</p>
+                  <p class="text-primary eyebrow">Part {part}</p>
                   <h2 class="text-title font-semibold">
                     <a href={href(postPath(post))} class="title-link">
                       {post.data.title}

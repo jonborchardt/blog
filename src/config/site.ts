@@ -8,7 +8,7 @@ export const site: SiteConfig = {
   disclaimer: "Views are my own and do not represent my employer.",
   url: "https://jonborchardt.github.io",
   locale: "en-US",
-  featuredPost: "an-agent-built-this-blog",
+  featuredPost: "give-claude-code-a-backlog",
   nav: [
     { label: "All Posts", href: "/all-posts/" },
     { label: "Series", href: "/series/" },

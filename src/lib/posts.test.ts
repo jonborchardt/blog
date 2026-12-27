@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { getRelatedPost, validatePosts } from "./posts";
+import { getRelatedPost, seriesListing, validatePosts } from "./posts";
 
 const post = (id: string, data: Record<string, unknown> = {}) =>
   ({
@@ -71,5 +71,31 @@ describe("getRelatedPost", () => {
   it("breaks full ties by slug for deterministic builds", () => {
     const posts = [me, post("zzz", { tags: ["a"] }), post("aaa", { tags: ["a"] })];
     expect(getRelatedPost(me, posts)).toBe(posts[2]);
+  });
+});
+
+describe("seriesListing", () => {
+  const three = [post("p1"), post("p2"), post("p3")];
+  const view = (id: string, posts: unknown[]) =>
+    seriesListing(id, posts as { id: string }[]).map(({ post, part }) => [post.id, part]);
+
+  it("lists music newest first, keeping each post's real part number", () => {
+    expect(view("music", three)).toEqual([
+      ["p3", 3],
+      ["p2", 2],
+      ["p1", 1],
+    ]);
+  });
+
+  it("puts a new music part (seriesOrder max + 1) at the top with no other edit", () => {
+    expect(view("music", [...three, post("p4")])[0]).toEqual(["p4", 4]);
+  });
+
+  it("lists every other series in ascending order from Part 1", () => {
+    expect(view("worldlock", three)).toEqual([
+      ["p1", 1],
+      ["p2", 2],
+      ["p3", 3],
+    ]);
   });
 });
