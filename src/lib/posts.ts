@@ -38,6 +38,18 @@ export async function getSeriesPosts(id: SeriesId): Promise<Post[]> {
     .sort((a, b) => (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity));
 }
 
+/** Series whose page lists the latest part first. ponytail: a constant, a series.ts field if more need it. */
+const NEWEST_FIRST_SERIES = new Set<string>(["music"]);
+
+/**
+ * A series page's list: each post with its real part number (1-based position in series order),
+ * reversed for newest-first series so the part numbers stay with their posts.
+ */
+export function seriesListing<T>(id: string, posts: T[]): { post: T; part: number }[] {
+  const parts = posts.map((post, i) => ({ post, part: i + 1 }));
+  return NEWEST_FIRST_SERIES.has(id) ? parts.reverse() : parts;
+}
+
 /** Series with a post in this build: a series whose posts are all drafts shows in dev only. */
 export async function getSeriesIds(): Promise<SeriesId[]> {
   const used = new Set((await getPosts()).map((p) => p.data.series));
