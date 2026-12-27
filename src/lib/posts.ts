@@ -38,6 +38,15 @@ export async function getSeriesPosts(id: SeriesId): Promise<Post[]> {
     .sort((a, b) => (a.data.seriesOrder ?? Infinity) - (b.data.seriesOrder ?? Infinity));
 }
 
+/**
+ * Series-page entries from posts in ascending series order: `part` is the 1-based ascending
+ * position, and the music series lists newest first without renumbering.
+ */
+export function seriesListing<T>(id: string, posts: T[]): { post: T; part: number }[] {
+  const entries = posts.map((post, i) => ({ post, part: i + 1 }));
+  return id === "music" ? entries.reverse() : entries;
+}
+
 /** Series with a post in this build: a series whose posts are all drafts shows in dev only. */
 export async function getSeriesIds(): Promise<SeriesId[]> {
   const used = new Set((await getPosts()).map((p) => p.data.series));
