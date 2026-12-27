@@ -13,6 +13,7 @@ function pngSize(buf: Buffer): { width: number; height: number } {
 }
 
 test("every sitemap page has complete, consistent SEO metadata", async ({ page, request }) => {
+  test.slow(); // one test visits every page, so its time grows with the site
   const urls = await sitemapUrls(request);
   const titles = new Set<string>();
   for (const url of urls) {

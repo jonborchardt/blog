@@ -151,8 +151,9 @@ const undo = [forbid(Math, "random"), forbid(Date, "now"), forbid(performance, "
 With those three replaced by functions that throw, the test runs a short song through the world in
 Node and draws it onto a fake canvas that only counts calls. A world that reaches for the wall clock
 or for `Math.random` fails on the spot, and the error says which one it reached for. The one
-exception is monolith, a world ray-traced in 3D. It reads a clock during live playback, on a line
-that needs a graphics card and so never runs in Node, and only to decide how sharp the picture is.
+exception is monolith, a world [ray-traced in 3D](/a-music-video-ray-traced-from-the-song/). It reads
+a clock during live playback, on a line that needs a graphics card and so never runs in Node, and
+only to decide how sharp the picture is.
 
 A second test runs the same song twice and compares the two states as JSON strings, which must be
 equal. It runs once more with a different seed, and that state must differ. Then it sends the state
