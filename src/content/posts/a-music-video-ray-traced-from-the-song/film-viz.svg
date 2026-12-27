@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="587" viewBox="0 0 360 587" font-family="system-ui, sans-serif" font-size="13">
+  <text x="52" y="18" font-size="12" fill="currentColor" fill-opacity="0.8">energy</text>
+  <rect x="52" y="32.0" width="8.4" height="66.4" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="100.4" x2="144" y2="100.4" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="48.0" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">0:00</tspan><tspan dx="8" font-weight="600">acquisition</tspan></text>
+  <text x="156" y="65.0" font-size="12" fill="currentColor" fill-opacity="0.85">An empty desert.</text>
+  <text x="156" y="81.0" font-size="12" fill="currentColor" fill-opacity="0.85">Halfway in, the slab is there.</text>
+  <rect x="52" y="102.4" width="26.6" height="66.4" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="170.8" x2="144" y2="170.8" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="118.4" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">0:32</tspan><tspan dx="8" font-weight="600">flight-plan</tspan></text>
+  <text x="156" y="135.4" font-size="12" fill="currentColor" fill-opacity="0.85">Creatures find it: one scene,</text>
+  <text x="156" y="151.4" font-size="12" fill="currentColor" fill-opacity="0.85">seen from five places.</text>
+  <rect x="52" y="172.8" width="43.4" height="66.4" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="241.2" x2="144" y2="241.2" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="188.8" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">1:04</tspan><tspan dx="8" font-weight="600">wire</tspan></text>
+  <text x="156" y="205.8" font-size="12" fill="currentColor" fill-opacity="0.85">Match cuts: a new world</text>
+  <text x="156" y="221.8" font-size="12" fill="currentColor" fill-opacity="0.85">on every bar.</text>
+  <rect x="52" y="243.2" width="16.2" height="66.4" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="311.6" x2="144" y2="311.6" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="259.2" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">1:36</tspan><tspan dx="8" font-weight="600">loss-of-signal</tspan></text>
+  <text x="156" y="276.2" font-size="12" fill="currentColor" fill-opacity="0.85">Two long looks, at ice</text>
+  <text x="156" y="292.2" font-size="12" fill="currentColor" fill-opacity="0.85">and then at ocean.</text>
+  <rect x="52" y="313.6" width="57.3" height="66.4" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="382.0" x2="144" y2="382.0" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="329.6" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">2:08</tspan><tspan dx="8" font-weight="600">far-side</tspan></text>
+  <text x="156" y="346.6" font-size="12" fill="currentColor" fill-opacity="0.85">More match cuts, then the</text>
+  <text x="156" y="362.6" font-size="12" fill="currentColor" fill-opacity="0.85">slow approach to the slab.</text>
+  <rect x="52" y="384.0" width="72.5" height="101.6" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="487.6" x2="144" y2="487.6" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="400.0" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">2:40</tspan><tspan dx="8" font-weight="600">burn</tspan></text>
+  <text x="156" y="417.0" font-size="12" fill="currentColor" fill-opacity="0.85">Through it. Drums change the</text>
+  <text x="156" y="433.0" font-size="12" fill="currentColor" fill-opacity="0.85">layout and the color.</text>
+  <rect x="52" y="489.6" width="76.0" height="42.0" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="533.6" x2="144" y2="533.6" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="505.6" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">3:28</tspan><tspan dx="8" font-weight="600">lock</tspan></text>
+  <text x="156" y="522.6" font-size="12" fill="currentColor" fill-opacity="0.85">The end of the passage.</text>
+  <rect x="52" y="535.6" width="9.8" height="42.0" fill="#deeef5" stroke="#006a90"/>
+  <line x1="36" y1="579.6" x2="144" y2="579.6" stroke="currentColor" stroke-opacity="0.6"/>
+  <text x="156" y="551.6" fill="currentColor"><tspan font-size="12" fill-opacity="0.8">3:44</tspan><tspan dx="8" font-weight="600">reacquisition</tspan></text>
+  <text x="156" y="568.6" font-size="12" fill="currentColor" fill-opacity="0.85">The moon, Earth behind it.</text>
+  <rect x="36" y="30" width="108" height="549.6" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
+  <path d="M48 30V579.6M132 30V579.6" stroke="currentColor" stroke-opacity="0.6"/>
+  <path d="M39.5 35h5v6h-5zM135.5 35h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 48h5v6h-5zM135.5 48h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 61h5v6h-5zM135.5 61h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 74h5v6h-5zM135.5 74h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 87h5v6h-5zM135.5 87h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 100h5v6h-5zM135.5 100h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 113h5v6h-5zM135.5 113h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 126h5v6h-5zM135.5 126h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 139h5v6h-5zM135.5 139h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 152h5v6h-5zM135.5 152h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 165h5v6h-5zM135.5 165h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 178h5v6h-5zM135.5 178h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 191h5v6h-5zM135.5 191h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 204h5v6h-5zM135.5 204h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 217h5v6h-5zM135.5 217h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 230h5v6h-5zM135.5 230h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 243h5v6h-5zM135.5 243h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 256h5v6h-5zM135.5 256h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 269h5v6h-5zM135.5 269h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 282h5v6h-5zM135.5 282h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 295h5v6h-5zM135.5 295h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 308h5v6h-5zM135.5 308h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 321h5v6h-5zM135.5 321h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 334h5v6h-5zM135.5 334h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 347h5v6h-5zM135.5 347h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 360h5v6h-5zM135.5 360h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 373h5v6h-5zM135.5 373h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 386h5v6h-5zM135.5 386h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 399h5v6h-5zM135.5 399h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 412h5v6h-5zM135.5 412h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 425h5v6h-5zM135.5 425h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 438h5v6h-5zM135.5 438h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 451h5v6h-5zM135.5 451h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 464h5v6h-5zM135.5 464h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 477h5v6h-5zM135.5 477h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 490h5v6h-5zM135.5 490h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 503h5v6h-5zM135.5 503h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 516h5v6h-5zM135.5 516h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 529h5v6h-5zM135.5 529h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 542h5v6h-5zM135.5 542h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 555h5v6h-5zM135.5 555h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+  <path d="M39.5 568h5v6h-5zM135.5 568h5v6h-5z" fill="currentColor" fill-opacity="0.45"/>
+</svg>

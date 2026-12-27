@@ -1,0 +1,180 @@
+---
+title: A music video ray-traced from the song
+description: "strudel-bench can film a song in 3D: the song file sets the acts, the cuts and the light, and the graphics card traces every pixel."
+publishedAt: 2026-12-27
+series: strudel-bench
+seriesOrder: 10
+tags: [live-coding, graphics, music]
+authority: "E:\\github2\\strudle"
+hero:
+  src: ./hero.png
+  alt: "A tall black slab standing in a stony desert at sunrise, its long shadow reaching toward the right"
+draft: true
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import Video from "@/components/blog/Video.astro";
+import VizFigure from "@/components/blog/VizFigure.astro";
+import FilmViz from "./film-viz.svg";
+import MarchViz from "./march-viz.svg";
+import matchCut from "./match-cut.jpg";
+
+In strudel-bench, a song is a text file, and its music video is
+[computed from that file](/the-music-video-is-computed-from-the-song/) by a small program I call a
+world. Most worlds draw on a flat canvas. The one called monolith makes a film in 3D: deserts,
+moons, oceans and deep space, all with one black slab in them. If you know the 1968 movie, you know
+the slab. There are no models, no footage and no image files. This is the video it makes for
+[onboard](/song-onboard/), a song built on Apollo 11 cockpit tape:
+
+<Video
+  youtube="OJv1o9kZUpA"
+  title="onboard: the song's music video, ray-traced by the monolith world"
+  caption="onboard, filmed by monolith. The acts, the shots and the cuts all come from the song file."
+/>
+
+## The song is the director
+
+A strudel-bench song already names its sections and says how loud each one is against the loudest.
+Monolith reads that as a script. The first section is the world before anyone finds the slab. The
+second is the finding. The loud run that ends in the climax goes through the slab and out the other
+side, and the section before it is the approach. If the song lets go after its climax, the film
+ends on the moon.
+
+<Figure caption="onboard as monolith lays it out. The bar in each frame is how loud the section is against the loudest one.">
+  <VizFigure
+    name="The film monolith lays out for onboard"
+    summary="Eight sections become a four-minute film. It opens quietly in a desert, creatures find the slab, match cuts visit other worlds, two long looks fill the quietest middle section, and the two loudest sections, burn and lock, pass through the slab. It ends on the moon."
+    data={{
+      caption: "onboard, section by section",
+      columns: ["Start", "Section", "Bars", "Energy", "What the film shows"],
+      rows: [
+        ["0:00", "acquisition", 16, 0.11, "Empty desert, then the slab"],
+        ["0:32", "flight-plan", 16, 0.35, "Creatures find it"],
+        ["1:04", "wire", 16, 0.57, "Match cuts between worlds"],
+        ["1:36", "loss-of-signal", 16, 0.21, "Ice, then ocean"],
+        ["2:08", "far-side", 16, 0.75, "Match cuts, then the approach"],
+        ["2:40", "burn", 24, 0.95, "The passage"],
+        ["3:28", "lock", 8, 1, "The end of the passage"],
+        ["3:44", "reacquisition", 8, 0.13, "The moon"],
+      ],
+    }}
+  >
+    <FilmViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+Loudness also picks the cutting style. A quiet section gets shots of about eight bars, and a kick
+drum there only lifts the exposure by 5%, like a breath. A medium one moves to a new world about
+every four bars. A loud one gets match cuts.
+
+None of this is written for onboard. Any song can ask for monolith in its header, and it gets the
+same story with its own running order, shot lengths, cuts and light. That's also the limit: it's one
+film, and a second song would be a second telling of it.
+
+## The universe changes and the slab doesn't
+
+In a match cut, one camera move runs straight through the edit while the world behind the slab is
+swapped. The camera is measured in slab lengths, so when the slab is 300 times bigger, standing over
+a gas giant, the camera is 300 times farther away and the black rectangle lands in the same place.
+
+<Figure
+  caption="One camera, six of the eight worlds a match cut can land on. The slab holds its place while the ground, the sky and the sun change."
+  width="wide"
+  zoom
+>
+  <img
+    src={matchCut.src}
+    width={matchCut.width}
+    height={matchCut.height}
+    alt="The same black slab in the same spot on six worlds: moon, ice, desert, lava, ocean and grassland"
+  />
+</Figure>
+
+This is the code that picks the world, trimmed:
+
+```js
+const cut = shot.montage
+  ? Math.floor(s.local - shot.at) + countIn(sec.kicks ?? [], shot.at, s.local)
+  : 0;
+let scene = shot.montage
+  ? WORLDS_ORDER[(cut * 3 + shot.seed) % WORLDS_ORDER.length]
+  : shot.scene;
+```
+
+`s.local` is how many bars into the section we are, so the first term is a cut on every bar. The
+second adds a cut for every kick. Those are the kicks the score predicts from the section's first
+two bars, not the ones that have sounded. If it counted live kicks, jumping into the middle of the
+song would show a different film from playing up to that point. Counting predicted ones, a jump
+lands on the same shot, the same world, the same camera and the same sun. The cost is that a one-off drum fill doesn't get its own cuts.
+
+In onboard you'll see the bars and not the kicks. Its only low hits in those sections land on bar
+lines, so the picture changes every two seconds. The drums arrive once the film is inside the
+slab, where a kick changes the layout and a snare shifts the color.
+
+## Every pixel asks what it can see
+
+The picture comes from a fragment shader, a small function the graphics card runs once for every
+pixel. Each run works out the line from the camera through its own pixel, a ray, and asks what that
+ray hits. Most of the time on the planets that means the ground, and the ground is a formula: give
+it a position and it returns a height. The shader walks along the ray, taking long steps while it's
+high above the ground and short ones when it's close. The first time it finds itself underground, it
+halves its way back to the surface.
+
+<Figure caption="How a ray finds the ground, and how it finds the slab. The steps are illustrative.">
+  <VizFigure
+    name="A ray finding the ground and the slab"
+    summary="In the top panel a ray from the camera takes many steps toward bumpy ground, shorter as it gets closer, until one step lands below the surface and the search halves back. In the bottom panel a ray reaches the slab in a single calculation with no steps."
+  >
+    <MarchViz class="mx-auto h-auto w-full max-w-sm" aria-hidden="true" />
+  </VizFigure>
+</Figure>
+
+From the point it hit, it walks again toward the sun to see whether something is in the way. That's
+the shadow. There's no bounced light, so this isn't path tracing, the slower method that follows
+light from surface to surface.
+
+The slab costs almost nothing, because where a line meets a box has an exact answer. The ground is
+what you pay for. On my GTX 1080, at 1920 by 1080 and medium quality, a shot on the moon takes about
+120 milliseconds a frame. A shot of streaking lights inside the slab takes 3.
+
+After that the frame is treated like film. Bright light spreads a little, a few composed shots get a
+shallow focus, a film curve squeezes the brightness into what a screen can show, and grain goes on
+top. The slab is left out of all of it. Its face prints as pure black, which is why it looks like a
+hole in the picture.
+
+## The one world that looks at a clock
+
+Worlds aren't allowed to read the time. The tests replace the browser's clocks with functions that
+throw, because a world that knows the time could draw one film live and another in the export.
+Monolith reads one anyway. At 120 milliseconds a frame, live playback would stutter, so when frames
+run slow it traces fewer lines, down to half, and brings them back when there's room.
+
+The tests don't catch it. They run in Node, which has no WebGL, so they never reach that line. I'm
+keeping it, because of what the clock is allowed to touch: how sharp the picture is, and never what's
+in it. The shot, the camera and the sun come from a function that sees only the song's position and
+the plan. An export switches the clock off, builds every shader before the first frame, and
+traces at the top setting however long each frame takes.
+
+## A film you can review by reading it
+
+Coding agents write these worlds, and the tests can't see a single pixel of this one. They check the
+plan: the same song gives the same film, a cut leaves the camera where it was, the sun doesn't move
+during a shot. For the rest there's a command-line tool that runs on the real graphics card. It lays
+out shots on a contact sheet for an agent to look at, times them, and moves the camera by a hair to
+find ground that shimmers. One mode needs no graphics at all. It prints the film as text (trimmed
+here):
+
+```text
+  64s  wire  16 bars  worlds / montage  e0.571
+        shot  bar   0.0 +8.0  match cuts approach
+        shot  bar   8.0 +8.0  match cuts orbit
+        cut   bar  4.00 2.00s  station sFar
+        cut   bar 10.00 0.63s  eye eArc
+```
+
+That's a shot list, and I can argue with it before anything is rendered. It's what I'd copy
+first if you're building generated video of any kind: make the plan a plain value you can print, make
+the picture a function of the plan and the position, and leave the expensive part for last.
+
+strudel-bench is [on GitHub](https://github.com/jonborchardt/strudel-bench), and the
+[project page](/projects/strudel-bench/) shows what else it does.
