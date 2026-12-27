@@ -9,7 +9,7 @@ authority: "E:\\github2\\strudle"
 hero:
   src: ./hero.png
   alt: "A tall black slab standing in a stony desert at sunrise, its long shadow reaching toward the right"
-draft: true
+draft: false
 ---
 
 import Figure from "@/components/blog/Figure.astro";
@@ -105,11 +105,12 @@ let scene = shot.montage
 second adds a cut for every kick. Those are the kicks the score predicts from the section's first
 two bars, not the ones that have sounded. If it counted live kicks, jumping into the middle of the
 song would show a different film from playing up to that point. Counting predicted ones, a jump
-lands on the same shot, the same world, the same camera and the same sun. The cost is that a one-off drum fill doesn't get its own cuts.
+lands on the same shot, the same world, the same camera and the same sun. The cost is that a one-off
+drum fill doesn't get its own cuts.
 
-In onboard you'll see the bars and not the kicks. Its only low hits in those sections land on bar
-lines, so the picture changes every two seconds. The drums arrive once the film is inside the
-slab, where a kick changes the layout and a snare shifts the color.
+In onboard you'll see the bars and not the kicks. The only low hits the score predicts in those
+sections land on bar lines, so the world changes every two seconds. The drums arrive once the film is inside the
+slab, where the kicks change the layout and a snare shifts the color.
 
 ## Every pixel asks what it can see
 
@@ -134,20 +135,19 @@ the shadow. There's no bounced light, so this isn't path tracing, the slower met
 light from surface to surface.
 
 The slab costs almost nothing, because where a line meets a box has an exact answer. The ground is
-what you pay for. On my GTX 1080, at 1920 by 1080 and medium quality, a shot on the moon takes about
-120 milliseconds a frame. A shot of streaking lights inside the slab takes 3.
+what you pay for.
 
 After that the frame is treated like film. Bright light spreads a little, a few composed shots get a
 shallow focus, a film curve squeezes the brightness into what a screen can show, and grain goes on
-top. The slab is left out of all of it. Its face prints as pure black, which is why it looks like a
+top. The slab is left out of the glow, the blur and the grain. Its face prints as pure black, which is why it looks like a
 hole in the picture.
 
 ## The one world that looks at a clock
 
 Worlds aren't allowed to read the time. The tests replace the browser's clocks with functions that
 throw, because a world that knows the time could draw one film live and another in the export.
-Monolith reads one anyway. At 120 milliseconds a frame, live playback would stutter, so when frames
-run slow it traces fewer lines, down to half, and brings them back when there's room.
+Monolith reads one anyway. On a heavy shot, live playback would stutter, so when
+frames run slow it traces fewer lines, down to half, and brings them back when there's room.
 
 The tests don't catch it. They run in Node, which has no WebGL, so they never reach that line. I'm
 keeping it, because of what the clock is allowed to touch: how sharp the picture is, and never what's
