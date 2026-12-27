@@ -1,5 +1,7 @@
 {
   "verification": {
+    "authority": "ci",
+    "preReviewChecks": ["fast"],
     "commands": [
       {
         "id": "typecheck",
@@ -26,6 +28,7 @@
         "command": "npm",
         "args": ["run", "build"]
       }
-    ]
+    ],
+    "regression": { "command": "npx", "args": ["vitest", "run"] }
   }
 }

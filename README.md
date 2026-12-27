@@ -83,9 +83,9 @@ Lighthouse (mobile preset, production preview, 2026-08-17): home, prose post, in
 
 ## Deployment
 
-`.github/workflows/deploy.yml` (job `build`) runs typecheck, lint, format check, unit tests, build, and e2e on every push to `main`, every pull request, and manual dispatch, then deploys `dist/` to GitHub Pages from `main`. In the repository settings set **Pages → Source → GitHub Actions**. No secrets required.
+CI has two workflows. `.github/workflows/fast.yml` (job `fast`) runs typecheck, lint, format check, and unit tests on every pull request, drafts included. `.github/workflows/deploy.yml` (job `build`) runs the same checks plus build and e2e on every push to `main`, manual dispatch, and pull requests that are not drafts (marking a draft ready starts it), then deploys `dist/` to GitHub Pages from `main`. In the repository settings set **Pages → Source → GitHub Actions**. No secrets required.
 
-The repository is run by orch. `factory.json` lists the checks a job must pass. `main` is protected by the "main protection" ruleset: the required status check is `build` (the CI job above), with no direct push, no force-push, and no deletion, so every change lands through a pull request.
+The repository is run by orch. `factory.json` lists the checks a job must pass and makes GitHub CI the authority: a job's pull request waits for `fast` before review and for `build` before merge. `main` is protected by the "main protection" ruleset: the required status check is `build` (the `deploy.yml` job above), with no direct push, no force-push, and no deletion, so every change lands through a pull request.
 
 ## Agents
 

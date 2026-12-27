@@ -77,13 +77,13 @@ npm only. Prefer Astro built-ins, then existing deps, then nothing. Do not add a
 
 ## Quality gates
 
-Before claiming done: `npm run validate` (typecheck + lint + format:check + unit tests) and `npm run build`. Together these are exactly the five `factory.json` checks (`typecheck`, `lint`, `format:check`, `test`, `build`); CI (`.github/workflows/deploy.yml`, job `build`) runs the same five plus `npm run test:e2e`. `format:check` covers `README.md` and `CLAUDE.md` too. Run `npm run test:e2e` when touching layout, routing, or hydration. e2e serves the production build on port 4322; dev stays on 4321.
+Before claiming done: `npm run validate` (typecheck + lint + format:check + unit tests) and `npm run build`. Together these are exactly the five `factory.json` checks (`typecheck`, `lint`, `format:check`, `test`, `build`); CI has two workflows: `.github/workflows/fast.yml` (job `fast`: typecheck, lint, format:check, unit tests) runs on every pull request, drafts included; `.github/workflows/deploy.yml` (job `build`) runs the same five plus `npm run test:e2e` on push to `main`, manual dispatch and non-draft pull requests, and deploys from `main`. `format:check` covers `README.md` and `CLAUDE.md` too. Run `npm run test:e2e` when touching layout, routing, or hydration. e2e serves the production build on port 4322; dev stays on 4321.
 
 - Unit tests are colocated `*.test.ts(x)` under `src/` and `scripts/` (`vitest.config.ts`). Visual-check helpers: `scripts/svg-shot.mjs` (one SVG, light + dark), `e2e/shots.mjs` (pages of a preview).
 
 ## Agent maintenance rules
 
-- The repo is run by orch: `factory.json` holds the checks a job must pass. `main` is protected (required CI check `build`, no direct push, no force-push): work on a branch and open a pull request. Where a skill says "push `main`" (`publish-post`, `wrapup`, `.claude/skills/README.md`), read it as "merge via pull request".
+- The repo is run by orch: `factory.json` holds the checks a job must pass and makes GitHub CI the authority (`fast` before review, `build` before merge). `main` is protected (required CI check `build`, no direct push, no force-push): work on a branch and open a pull request. Where a skill says "push `main`" (`publish-post`, `wrapup`, `.claude/skills/README.md`), read it as "merge via pull request".
 
 - Change the smallest surface that satisfies the task; keep conventions boring and deterministic.
 - New shared MDX primitives go in `src/components/blog/` as `.astro` (static) unless interactivity is required.
