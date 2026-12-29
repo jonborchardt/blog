@@ -4,6 +4,7 @@ import ProjectPage from "@/components/projects/ProjectPage.astro";
 import Arrange from "@/assets/projects/strudel-bench/arrange.svg";
 import Measure from "@/assets/projects/strudel-bench/measure.svg";
 import Knobs from "@/assets/projects/strudel-bench/knobs.svg";
+import Spatial from "@/assets/projects/strudel-bench/spatial.svg";
 import Stage from "@/assets/projects/strudel-bench/stage.svg";
 import Verify from "@/assets/projects/strudel-bench/verify.svg";
 import Words from "@/assets/projects/strudel-bench/words.svg";
@@ -185,7 +186,28 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     <Fragment slot="graphic"><Stage /></Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Arrange it" title="The whole song as a strip of blocks" flip>
+  <FeatureRow eyebrow="Step inside" title="Some worlds are in 3D" flip>
+    <p>
+      Fly down a tunnel where every kick is a hoop of light coming at you. Watch a frozen lake split
+      in sheets, a giant take a city apart, or a volcano answer the drums, all lit and drawn live on
+      your graphics card.
+    </p>
+    <p>
+      Several come both ways, flat and in depth. The same song moves both, so you can switch the
+      look and every hit still lands where it did.
+    </p>
+    <p>
+      <a
+        href="https://jonborchardt.github.io/strudel-bench/listen.html#machine.strudel&grid"
+        target="_blank"
+        rel="noopener"
+        class="btn-outline">See one song in every world</a
+      >
+    </p>
+    <Fragment slot="graphic"><Spatial /></Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Arrange it" title="The whole song as a strip of blocks">
     <p>
       The Mix card draws a block per section and a row per part, shaded by density. Click a block to
       jump there, pin it to loop it, or reorder, duplicate, rename and remove it.
@@ -198,7 +220,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     <Fragment slot="graphic"><Arrange /></Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Harmonize it" title="Chords take words too">
+  <FeatureRow eyebrow="Harmonize it" title="Chords take words too" flip>
     <p>
       Each section has a key and a progression in roman numerals. The pad voices the chord, the bass
       follows its root and the melody stays in key.
@@ -218,7 +240,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Balance it" title="A mix question answered in decibels" flip>
+  <FeatureRow eyebrow="Balance it" title="A mix question answered in decibels">
     <p>
       Measure renders the section you're on, then every part alone, and writes a dB readout next to
       each level slider. It warns when the mix has no headroom or a part is silent.
@@ -230,7 +252,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     <Fragment slot="graphic"><Measure /></Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Lint it" title="A checker that knows music">
+  <FeatureRow eyebrow="Lint it" title="A checker that knows music" flip>
     <p>
       <code>npm run check</code> plays a song with no browser and fails on a syntax error or a sound that
       isn't in your packs. A missing sound is never swapped for another one.
@@ -247,7 +269,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Remember it" title="Every change keeps its reason" flip>
+  <FeatureRow eyebrow="Remember it" title="Every change keeps its reason">
     <p>
       Pause where something bothers you and pin a note to that bar. Run locally, the page gathers
       your notes, the section map and the source around each spot into one request you can paste to
@@ -265,7 +287,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Bring your sounds" title="A sample pack is a folder">
+  <FeatureRow eyebrow="Bring your sounds" title="A sample pack is a folder" flip>
     <p>
       Drop your own recordings in a folder and it's a pack. A song declares the packs it uses, and
       the checker refuses any sound the song didn't declare.
@@ -281,7 +303,7 @@ const hear = `https://strudel.cc/#${encodeURIComponent(
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Start it, share it" title="From a mood to a link" flip>
+  <FeatureRow eyebrow="Start it, share it" title="From a mood to a link">
     <p>
       New song asks for a name, a mood, a length and a seed, and writes a skeleton: six sections
       with roles, a key, a tempo and progressions chosen by the mood.

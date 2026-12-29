@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250" font-family="system-ui, sans-serif" font-size="13">
+  <!-- the flat world: outlines on a sheet -->
+  <rect x="16" y="22" width="210" height="150" rx="10" fill="#fafcfe" stroke="#555f69" stroke-width="2"/>
+  <g fill="none" stroke="#006a90" stroke-width="2">
+    <rect x="36" y="37" width="170" height="120" opacity="0.45"/>
+    <rect x="62" y="55" width="118" height="84" opacity="0.65"/>
+    <rect x="84" y="71" width="74" height="52" opacity="0.85"/>
+    <rect x="102" y="84" width="38" height="26"/>
+  </g>
+  <rect x="62" y="55" width="118" height="84" fill="none" stroke="#f0b35a" stroke-width="4"/>
+
+  <!-- the spatial world: the same rings as a lit passage -->
+  <rect x="294" y="22" width="210" height="150" rx="10" fill="#11171d" stroke="#006a90" stroke-width="2"/>
+  <g stroke="#11171d" stroke-width="1.500">
+    <path d="M304 32 H494 L436 84 H362 Z" fill="#2b7fa0"/>
+    <path d="M494 32 V162 L436 110 V84 Z" fill="#006a90"/>
+    <path d="M494 162 H304 L362 110 H436 Z" fill="#6fb3cc"/>
+    <path d="M304 162 V32 L362 84 V110 Z" fill="#00506d"/>
+  </g>
+  <path d="M362 84 H436 V110 H362 Z" fill="#11171d"/>
+  <g fill="none" stroke="#deeef5" stroke-width="1.500" opacity="0.7">
+    <path d="M323.300 49.300 H474.700 V144.700 H323.300 Z"/>
+    <path d="M351 74 H447 V120 H351 Z"/>
+  </g>
+  <!-- the kick's hoop, its glow and its light on the floor -->
+  <path d="M325 145 H473 L494 162 H304 Z" fill="#f0b35a" opacity="0.35"/>
+  <path d="M337.300 62 H460.700 V132 H337.300 Z" fill="none" stroke="#f0b35a" stroke-width="11" opacity="0.3"/>
+  <path d="M337.300 62 H460.700 V132 H337.300 Z" fill="none" stroke="#f0b35a" stroke-width="4"/>
+
+  <!-- one kick drives both -->
+  <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.6">
+    <path d="M240 200 H121 V182"/>
+    <path d="M280 200 H399 V182"/>
+  </g>
+  <circle cx="260" cy="200" r="15" fill="#f0b35a" stroke="#11171d" stroke-width="2"/>
+  <circle cx="260" cy="200" r="5" fill="#11171d"/>
+  <g text-anchor="middle" fill="currentColor">
+    <text x="121" y="230" font-weight="600">flat</text>
+    <text x="260" y="236">one kick</text>
+    <text x="399" y="230" font-weight="600">in depth</text>
+  </g>
+</svg>
