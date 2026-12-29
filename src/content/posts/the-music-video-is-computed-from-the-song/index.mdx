@@ -16,6 +16,8 @@ import Figure from "@/components/blog/Figure.astro";
 import VizFigure from "@/components/blog/VizFigure.astro";
 import Video from "@/components/blog/Video.astro";
 import DriversViz from "./drivers-viz.svg";
+import flatWorlds from "./worlds-flat.jpg";
+import spatialWorlds from "./worlds-spatial.jpg";
 import worlds from "./worlds.jpg";
 
 strudel-bench is [my language on top of Strudel](/a-language-on-top-of-strudel/), the live-coding
@@ -150,10 +152,11 @@ const undo = [forbid(Math, "random"), forbid(Date, "now"), forbid(performance, "
 
 With those three replaced by functions that throw, the test runs a short song through the world in
 Node and draws it onto a fake canvas that only counts calls. A world that reaches for the wall clock
-or for `Math.random` fails on the spot, and the error says which one it reached for. The one
-exception is monolith, a world [ray-traced in 3D](/a-music-video-ray-traced-from-the-song/). It reads
-a clock during live playback, on a line that needs a graphics card and so never runs in Node, and
-only to decide how sharp the picture is.
+or for `Math.random` fails on the spot, and the error says which one it reached for. The
+exceptions are a few of the [3D worlds](#worlds-in-3d), such as monolith, which is
+[ray-traced](/a-music-video-ray-traced-from-the-song/). They read a clock during live playback, on
+a line that needs a graphics card and so never runs in Node, and only to decide how sharp the
+picture is.
 
 A second test runs the same song twice and compares the two states as JSON strings, which must be
 equal. It runs once more with a different seed, and that state must differ. Then it sends the state
@@ -248,6 +251,52 @@ with no window open.
 | `accretion`   | A dark universe that builds itself, every collision on a downbeat          |
 | `permafrost`  | A frozen wilderness where the music is the weather                         |
 
+Six more draw on the same flat canvas:
+
+<Figure caption="One frame from each, in the order of the table below, left to right and top to bottom." width="wide" zoom>
+  <img
+    src={flatWorlds.src}
+    width={flatWorlds.width}
+    height={flatWorlds.height}
+    alt="Six small labeled frames, one per world; the table below names and describes each"
+  />
+</Figure>
+
+| World       | What it is                                                                       |
+| ----------- | -------------------------------------------------------------------------------- |
+| `boxing`    | A boxing match in side view: the kick is a body shot, the snare a head shot      |
+| `marbles`   | A long wood and brass marble machine, every drum hit a marble landing            |
+| `kitchen`   | A cook's station from above, the knife cutting on every kick                     |
+| `ducks`     | An 8-bit duck hunt, every kick a shot and the snare the dog                      |
+| `kaiju`     | A giant wading down a city street, its club coming down on the kick              |
+| `fireworks` | A barge on dark water, each shell climbing ahead of the kick it bursts on        |
+
+### Worlds in 3D
+
+These are built as real 3D scenes on the graphics card. The five whose names end in `-spatial` are
+second versions of flat worlds: the song moves both the same way, and only the drawing is different.
+Caldera and monolith exist only in 3D.
+[The same few bars, flat and in depth](/flat-and-in-depth/) plays the pairs side by side.
+
+<Figure caption="One frame from each 3D world, in the order of the table below, left to right and top to bottom." width="wide" zoom>
+  <img
+    src={spatialWorlds.src}
+    width={spatialWorlds.width}
+    height={spatialWorlds.height}
+    alt="Seven labeled frames of lit 3D scenes, one per world; the table below names and describes each"
+  />
+</Figure>
+
+| World                | What it is                                                                          |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `tunnel-spatial`     | A paneled passage that bends, every kick a hoop of light you see coming             |
+| `permafrost-spatial` | The frozen lake with real depth, every kick splitting the ice in sheets             |
+| `accretion-spatial`  | The same universe, its planets lit by the star and shadowing each other             |
+| `fireworks-spatial`  | The display over a bay at night, seen from the crowd, a boat and the sky            |
+| `kaiju-spatial`      | The giant between two rows of lit houses, the camera circling it                    |
+| `caldera`            | A jungle around a live volcano, where the lava answers the kick                     |
+| `monolith`           | A [ray-traced film](/a-music-video-ray-traced-from-the-song/) about one black slab  |
+
 And there are more coming every week.
 
 ## On the beat and still not visibly in time
@@ -265,7 +314,7 @@ it's in the instructions an agent reads before it builds a world:
 An agent with no screen gets a tool as well. Because a world runs anywhere,
 `npm run world` can push a song through one with no window open. It writes out stills at the seconds
 you ask for, a flicker map (the pixels that change and change straight back), or how long a draw
-takes. Every still in this post came from it. The same instructions end on
+takes. Most of the stills in this post came from it. The same instructions end on
 a sentence I'd put at the bottom of any brief for visual work: "Say what you rendered and looked at,
 and what you could not judge: you cannot hear the song."
 

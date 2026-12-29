@@ -1,0 +1,171 @@
+---
+title: The same few bars, flat and in depth
+description: "Five strudel-bench music visuals, each playing side by side on a flat canvas and in real 3D, in step with the same song. Plus a volcano."
+publishedAt: 2026-12-28
+series: strudel-bench
+seriesOrder: 11
+tags: [live-coding, graphics, music]
+authority: "E:\\github2\\strudle"
+hero:
+  src: ./hero.png
+  alt: "One tunnel split down the middle: thin flat outlines on the left, glowing metal walls on the right"
+draft: false
+---
+
+import Figure from "@/components/blog/Figure.astro";
+import Video from "@/components/blog/Video.astro";
+import tunnel from "./tunnel.webm";
+import tunnelPoster from "./tunnel.jpg";
+import permafrost from "./permafrost.webm";
+import permafrostPoster from "./permafrost.jpg";
+import accretion from "./accretion.webm";
+import accretionPoster from "./accretion.jpg";
+import fireworks from "./fireworks.webm";
+import fireworksPoster from "./fireworks.jpg";
+import kaiju from "./kaiju.webm";
+import kaijuPoster from "./kaiju.jpg";
+import caldera from "./caldera.webm";
+import calderaPoster from "./caldera.jpg";
+
+In strudel-bench a song is a text file, and its video is
+[computed from that file](/the-music-video-is-computed-from-the-song/) by a small program I call a
+world. Most worlds draw on a flat canvas: lines, circles, gradients. Five of them also come in a
+second version, built in real 3D on the graphics card, and I can't stop putting the two next to each
+other.
+
+This is one chorus through both. The flat world is on the left, the spatial one on the right. Turn
+the sound on.
+
+<Figure width="wide">
+  <Video
+    src={tunnel}
+    poster={tunnelPoster.src}
+    title="machine, the chorus: the tunnel world flat and in 3D, side by side"
+    caption="machine, the chorus, through tunnel. The bass sets how wide the tunnel is, a snare buckles the wall, and the melody is the gold line."
+  />
+</Figure>
+
+The kick is my favorite part of this one. On the right each kick is a hoop of light that you see
+coming from far down the tunnel, and it passes the lens on the beat.
+
+## A crack in the ice, and ice
+
+<Figure width="wide">
+  <Video
+    src={permafrost}
+    poster={permafrostPoster.src}
+    title="arrival, its loudest section: the permafrost world flat and in 3D, side by side"
+    caption="arrival, its loudest section, through permafrost. A kick cracks the lake, a snare turns the wind, and a melody note is a shaft of light."
+  />
+</Figure>
+
+On the left, a crack is a bright line with a pale shape under it. On the right it's a sheet standing
+down into the ice, and you see it bent, the way a stick looks bent in water. It's the same crack, from
+the same kick, in the same place on the lake.
+
+The flat version paints its fog, glow and distance by hand, one transparent layer over another. In
+3D they come from where things are.
+
+## Light that lands on something
+
+<Figure width="wide">
+  <Video
+    src={accretion}
+    poster={accretionPoster.src}
+    title="ascent, the last section: the accretion world flat and in 3D, side by side"
+    caption="ascent, the last section, through accretion. A kick flares the star, and a melody note makes one body burn in its own color."
+  />
+</Figure>
+
+On the left the star glows, and the planets are shaded as if it lit them. On the right the star is
+the lamp. The planets have a lit side and a dark side, and they throw shadows on each other and on
+the disc.
+
+<Figure width="wide">
+  <Video
+    src={fireworks}
+    poster={fireworksPoster.src}
+    title="neon, the second drop: the fireworks world flat and in 3D, side by side"
+    caption="neon, the second drop, through fireworks. Shells open on the kick, and the snare is the white ring."
+  />
+</Figure>
+
+Fireworks gain the most from the move. A flat shell is a scatter of squares. A spatial one is a ball
+of hundreds of trails that fly out and fall, and the smoke, the hills and the water all catch its
+light.
+
+## The camera has to see the kick
+
+<Figure width="wide">
+  <Video
+    src={kaiju}
+    poster={kaijuPoster.src}
+    title="exit 99, the climax: the kaiju world flat and in 3D, side by side"
+    caption="exit 99, the climax, through kaiju. The kick is the club coming down, and the snare is a tank shell hitting home."
+  />
+</Figure>
+
+The flat street is a side view, so nothing is ever in the way. Put a camera down in that street and
+most places you could stand hide something, and the thing they hide may be the kick.
+
+So the rule for the camera is about sync before looks: every time the club lands, you see it. A test
+plays a song through and fails if a blow falls outside the frame or behind the monster's own back. A
+prettier angle that misses the hit doesn't ship.
+
+The flat side is still easier to read. If you only want to know what the drums are doing, watch the
+left.
+
+## Two pictures of one state
+
+These aren't two takes that roughly line up. Every world is three functions: `init` builds a state
+from the song, `step` moves it forward and applies each note as it sounds, and `draw` paints it and
+changes nothing. A spatial world borrows the flat world's `init` and `step` and brings its own
+`draw`. This is all of `step` in the 3D permafrost:
+
+```js
+step(s, dt, events, clock) {
+  flat.step(s, dt, events, clock);
+  s.fall += dt * s.ts * (0.7 + 2.4 * s.storm);
+},
+```
+
+The first line is the flat world, running unchanged. The second is the one extra thing the 3D picture
+has to remember, which is how far the snow has fallen.
+
+I can check that, too. The script that makes these clips runs both versions from the first second of
+the song and compares them at the end of the clip. Every value the flat world holds is the same in
+the spatial one, in all five.
+
+The flat worlds are still working for a living. A song can ask for either version by name, and a
+browser that can't do WebGL 2, the 3D these run on, gets the flat picture instead of an empty one.
+
+## Caldera only comes in 3D
+
+Not every spatial world has a flat twin. This one is a jungle at night around a live volcano, playing
+[held](/song-held/), a slow piece of chamber music:
+
+<Figure width="wide">
+  <Video
+    src={caldera}
+    poster={calderaPoster.src}
+    title="held, its loudest section, drawn by the caldera world"
+    caption="held, its loudest section, through caldera. A bass note swells the lava, and a melody note lights a mark on one of the stones."
+  />
+</Figure>
+
+Something old is going on down there, among standing stones and tall shadows, and the world never
+explains it. The song does the editing: quiet sections hold a shot, loud ones cut, and the cuts look
+for a strong hit to land on.
+
+[Monolith](/a-music-video-ray-traced-from-the-song/), the black slab film, is the other world that
+exists only in 3D, and it has its own post.
+
+If you have something that draws, and you think you might want to draw it better one day, keep what
+happened apart from how it looks. Then a new version is only a new way of looking, and you can put it
+next to the old one and check.
+
+The songs in these clips are [machine](/song-machine/), [arrival](/song-arrival/),
+[ascent](/song-ascent/), [neon](/song-neon/), [exit 99](/song-exit-99/) and [held](/song-held/).
+You can hear them and swap worlds yourself on
+[the listen page](https://jonborchardt.github.io/strudel-bench/listen.html#machine.strudel&grid), and
+[the strudel-bench project page](/projects/strudel-bench/) shows what else it does.
