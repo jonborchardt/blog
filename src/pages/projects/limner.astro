@@ -4,6 +4,13 @@ import ProjectPage from "@/components/projects/ProjectPage.astro";
 import Shots from "@/components/projects/Shots.astro";
 import { Image } from "astro:assets";
 import { href } from "@/lib/url";
+import guild from "@/assets/projects/limner/3d-guild.png";
+import salsaDwarf from "@/assets/projects/limner/3d-salsa-1.png";
+import salsaElf from "@/assets/projects/limner/3d-salsa-2.png";
+import salsaGiant from "@/assets/projects/limner/3d-salsa-3.png";
+import toldFront from "@/assets/projects/limner/3d-told-1.png";
+import toldSide from "@/assets/projects/limner/3d-told-2.png";
+import toldBack from "@/assets/projects/limner/3d-told-3.png";
 import dressHat from "@/assets/projects/limner/dress-hat.png";
 import dressHome from "@/assets/projects/limner/dress-home.png";
 import dressSuit from "@/assets/projects/limner/dress-suit.png";
@@ -23,7 +30,11 @@ import statures from "@/assets/projects/limner/statures.png";
 // A tab of the running limner page; the hash names the tab.
 const demo = (tab: string) => `https://jonborchardt.github.io/strudel-bench/limner.html#${tab}`;
 
-// Every face on this page is limner's own output: regenerate with scripts/limner-art.mjs.
+const demo3d = (tab: string) =>
+  `https://jonborchardt.github.io/strudel-bench/limner-spatial.html#${tab}`;
+
+// Every face on this page is limner's own output: regenerate the drawn ones with
+// scripts/limner-art.mjs and the 3D ones with scripts/limner-spatial-art.mjs.
 const call = "person({ cast: 'dwarves', seed: 7 })";
 const looks = [
   { src: dressHome, label: "At home" },
@@ -68,12 +79,41 @@ const ops = [
   "{ k: 'unclip' }",
   "... a few hundred more",
 ];
+// Part of the description the 3D woman was made from, word for word.
+const told =
+  "A woman of seventy-three, about five feet four, with a thick waist ... She has on glasses with large plastic frames, a lilac cardigan, a navy skirt and lace-up shoes.";
+const turns = [
+  { src: toldFront, label: "Front" },
+  { src: toldSide, label: "Side" },
+  { src: toldBack, label: "Back" },
+];
+const dancers = [
+  { src: salsaDwarf, label: "Dwarf" },
+  { src: salsaElf, label: "Elf" },
+  { src: salsaGiant, label: "Giant" },
+];
+const outputs = [
+  {
+    src: dwarf,
+    title: "2D: limner",
+    text: "A drawn portrait or standing figure, as SVG or painted on a canvas. It's flat artwork, for pages, print and illustration.",
+    link: demo("editor"),
+    action: "Open the 2D editor",
+  },
+  {
+    src: salsaDwarf,
+    title: "3D: limner-spatial",
+    text: "A sculpted figure with a skeleton, drawn live with WebGL 2. Turn it around, pose it, dance it or put it in a crowd.",
+    link: demo3d("editor"),
+    action: "Open the 3D editor",
+  },
+];
 ---
 
 <ProjectPage
   id="limner"
   headline="Parameters in, a portrait out."
-  lede="limner is a small JavaScript library that draws one person. Hand it parameters, or just a seed and a kind of person, and it hands back a posed portrait as SVG or painted on a canvas. No dependencies and no build step."
+  lede="limner is a small JavaScript library that draws one person. Hand it parameters, or just a seed and a kind of person, and it hands back a posed portrait as SVG or painted on a canvas. Its 3D side, limner-spatial, sculpts the whole figure, from settings or from a written description. No dependencies and no build step."
   ctaTitle="Start with a face"
 >
   <FeatureRow eyebrow="Invent" title="A seed is a person">
@@ -100,7 +140,101 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Dress" title="One face, many outfits" flip>
+  <section>
+    <p class="text-primary eyebrow">Two outputs</p>
+    <h2 class="text-featured mt-1 font-semibold">People in 2D, and people in 3D</h2>
+    <p class="text-muted-foreground mt-3 max-w-prose text-lg">
+      limner makes people two ways. Each has its own library and its own settings, so pick the one
+      your picture needs.
+    </p>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      {
+        outputs.map((o) => (
+          <div class="bg-card grid grid-cols-3 items-center gap-4 rounded-xl border p-4">
+            <Image
+              src={o.src}
+              width={400}
+              alt=""
+              aria-hidden="true"
+              class="h-auto w-full rounded-lg"
+            />
+            <div class="col-span-2">
+              <h3 class="text-title font-semibold">{o.title}</h3>
+              <p class="text-muted-foreground mt-2">{o.text}</p>
+              <p class="mt-3">
+                <a href={o.link} target="_blank" rel="noopener" class="text-link">
+                  {o.action}
+                </a>
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <FeatureRow eyebrow="In 3D" title="Describe somebody. Walk around them." flip>
+    <p>
+      limner-spatial sculpts a whole person in 3D. Write a paragraph about somebody, and your own
+      language model turns each phrase into settings: an age, a nose, the cut of a cardigan. The
+      instructions for it are included.
+    </p>
+    <p>
+      Because it all ends up as settings, nothing is locked in. Change the glasses, add twenty years
+      or fix the one thing the paragraph got wrong. What the settings can't say is listed, not
+      faked. <a href={href("/people-in-3d/")} class="text-link">See how it works</a>.
+    </p>
+    <p>
+      <a href={demo3d("described")} target="_blank" rel="noopener" class="btn-outline"
+        >Read a description, meet the person</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <p class="code-card">{told}</p>
+      <Shots items={turns} class="mt-3" />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Move" title="Teach a dwarf to salsa">
+    <p>
+      Motion capture clips of real people come with it: dances, walks, sports and mime. Any clip
+      goes on anybody. A dwarf takes the same steps as a giant, at a dwarf's size, and the feet stay
+      on the floor.
+    </p>
+    <p>
+      The face stays yours while the body dances, so a zombie walk can come with a grin. You can
+      bring a motion capture file of your own, too.
+    </p>
+    <p>
+      <a href={demo3d("dance")} target="_blank" rel="noopener" class="btn-outline"
+        >Pick a clip and a dancer</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <Shots items={dancers} />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Gather" title="A whole company from one short list" flip>
+    <p>
+      Say who's needed: a runesmith, a ranger, a giant to carry things. A seed gives each of them a
+      face, and another seed recasts the same parts with new people.
+    </p>
+    <p>
+      A starship crew, a medieval village, a tavern and more are written already. Everybody in them
+      is an ordinary person you can open, change and send off to dance.
+    </p>
+    <p>
+      <a href={demo3d("crowd")} target="_blank" rel="noopener" class="btn-outline"
+        >Meet the crowds</a
+      >
+    </p>
+    <Fragment slot="graphic">
+      <Image src={guild} width={1000} alt="" class="h-auto w-full rounded-lg" />
+    </Fragment>
+  </FeatureRow>
+
+  <FeatureRow eyebrow="Dress" title="One face, many outfits">
     <p>
       An identity is a person plus the wardrobe they own. <code>dress()</code> puts them in a costume,
       a hat, an expression or a lighting look, and the face underneath stays the same.
@@ -119,7 +253,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Cast" title="Many kinds of people">
+  <FeatureRow eyebrow="Cast" title="Many kinds of people" flip>
     <p>
       limner calls a kind of people a cast: dwarves, elves, robots, punks, the undead and many more.
       Each has traits every member shares, like an elf's ears or a dragonborn's muzzle, and its own
@@ -151,7 +285,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Draw" title="One list of ops, two ways to paint" flip>
+  <FeatureRow eyebrow="Draw" title="One list of ops, two ways to paint">
     <p>
       <code>portraitOps()</code> does the one computation and returns a flat list of a few hundred drawing
       commands. <code>toSvg</code> turns that list into a string, and <code>drawOn</code> paints it on
@@ -175,7 +309,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Shape" title="Or set every feature by hand">
+  <FeatureRow eyebrow="Shape" title="Or set every feature by hand" flip>
     <p>
       A person is one nested object of parameters: face, eyes, nose, mouth, hair, build, pose, light
       and many more groups. Everything has a default, so you pass only what you mean.
@@ -195,7 +329,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Pose" title="A stance is how one body stands" flip>
+  <FeatureRow eyebrow="Pose" title="A stance is how one body stands">
     <p>
       A stance is a ready-made pose: a tilt of the head, a turn off the torso, a dropped shoulder,
       the hands a person puts up. limner comes with a whole set of them. Apply one to anybody
@@ -214,7 +348,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Machines" title="A robot still smiles">
+  <FeatureRow eyebrow="Machines" title="A robot still smiles" flip>
     <p>
       A robot isn't a mask over a face. Its eyes, mouth, ears and nose are machine modes of the
       features themselves: a lens, LED or visor for an eye, a grille, slot or speaker for a mouth.
@@ -233,7 +367,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Light" title="Put anybody in noir" flip>
+  <FeatureRow eyebrow="Light" title="Put anybody in noir">
     <p>
       A lighting look is separate from a kind of people. <code>dress()</code> with{" "}
       <code>lighting: 'noir'</code> gives anyone hard light and color graded toward gray. It's the look
@@ -248,7 +382,7 @@ const ops = [
     </Fragment>
   </FeatureRow>
 
-  <FeatureRow eyebrow="Wardrobe" title="Every part has a name and tags">
+  <FeatureRow eyebrow="Wardrobe" title="Every part has a name and tags" flip>
     <p>
       Tops, jackets, hats, hairstyles, makeup, marks and props register themselves by name and carry
       tags. A tag like <code>everyday</code> or <code>era:fantasy</code> says what a part is, and every
@@ -273,8 +407,13 @@ const ops = [
     <p class="text-muted-foreground mt-2">
       limner isn't on npm yet. It's a folder in the{" "}
       <a href={href("/projects/strudel-bench/")} class="text-link">strudel-bench</a>{" "}
-      repository. Import <code>limner/index.mjs</code> by path from a clone: it's pure ESM, so there's
-      nothing to compile. It's pre-1.0 and some exported names will go, so pin the commit you import from.
+      repository. Import <code>limner/index.mjs</code>, or <code>limner-spatial/index.mjs</code> for 3D,
+      by path from a clone: it's pure ESM, so there's nothing to compile. It's pre-1.0 and some exported
+      names will go, so pin the commit you import from.
+    </p>
+    <p class="text-muted-foreground mt-4 text-sm">
+      Motion clips: The data used in this project was obtained from mocap.cs.cmu.edu. The database
+      was created with funding from NSF EIA-0196217.
     </p>
   </section>
 
@@ -285,6 +424,11 @@ const ops = [
       rel="noopener"
       class="text-link">The limner explorer</a
     > has a control for every parameter. Pick a cast, drag a few sliders, and the URL is a link to the
-    face you made.
+    face you made. <a
+      href="https://jonborchardt.github.io/strudel-bench/limner-spatial.html"
+      target="_blank"
+      rel="noopener"
+      class="text-link">The 3D explorer</a
+    > does the same for a whole figure.
   </p>
 </ProjectPage>

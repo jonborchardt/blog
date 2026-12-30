@@ -1,0 +1,354 @@
+---
+title: Describe somebody and get them in 3D
+description: "A paragraph of plain English becomes a 3D person you can turn around, dress, age, put in a crowd and teach to salsa. This is limner-spatial."
+publishedAt: 2026-12-30
+series: strudel-bench
+seriesOrder: 12
+tags: [graphics, engineering, llm]
+authority: "E:\\github2\\strudle"
+hero:
+  src: ./hero.png
+  alt: "Eight sculpted people of different ages and builds dancing in a row in front of a red curtain"
+draft: false
+---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/blog/Figure.astro";
+import Gallery from "@/components/blog/Gallery.astro";
+import Video from "@/components/blog/Video.astro";
+import Told from "./components/Told.astro";
+import toldWoman from "./told-woman.jpg";
+import toldSilver from "./told-silver.jpg";
+import ordinary from "./ordinary.jpg";
+import turntable from "./turntable.webm";
+import turntablePoster from "./turntable.jpg";
+import salsa from "./salsa.webm";
+import salsaPoster from "./salsa.jpg";
+import clips from "./clips.webm";
+import clipsPoster from "./clips.jpg";
+import crew from "./crew.webm";
+import crewPoster from "./crew.jpg";
+import platoon from "./crowd-military-platoon.jpg";
+import theatre from "./crowd-theatrical-company.jpg";
+import village from "./crowd-medieval-village.jpg";
+import starship from "./crowd-starship-crew.jpg";
+import guild from "./crowd-adventurers-guild.jpg";
+import assembly from "./crowd-alien-diplomatic-assembly.jpg";
+import tavern from "./crowd-fantasy-tavern-patrons.jpg";
+import underworld from "./crowd-intergalactic-criminal-underworld.jpg";
+import recastA from "./recast-21.jpg";
+import recastB from "./recast-22.jpg";
+import ages from "./ages.jpg";
+import faces from "./faces.jpg";
+
+[limner](/limner/) is my JavaScript library that draws one person. It has a sibling now,
+limner-spatial, that sculpts one: a whole figure in 3D, with a skeleton inside, that you can walk
+around. You can set every feature by hand. Or you can write a paragraph about somebody and get them.
+
+<Told
+  img={toldWoman}
+  alt="A sculpted older woman, face and whole figure, in a lilac cardigan, pink lips pressed shut"
+  words={[
+    ["A woman", "got"],
+    [" of "],
+    ["seventy-three", "got"],
+    [", about "],
+    ["five feet four", "got"],
+    [", with "],
+    ["a thick waist", "got"],
+    [", "],
+    ["a heavy bosom", "got"],
+    [" and "],
+    ["surprisingly thin ankles", "got"],
+    [". She has a "],
+    ["broad", "got"],
+    [" "],
+    ["pale face", "got"],
+    [", "],
+    ["sagging at the jaw", "got"],
+    [", with a "],
+    ["small upturned nose", "got"],
+    [", "],
+    ["light blue eyes", "got"],
+    [" and "],
+    ["thin lips", "got"],
+    [" "],
+    ["painted pink", "got"],
+    [". "],
+    ["Her cheeks are red", "got"],
+    [" with "],
+    ["fine broken veins", "got"],
+    [". Her "],
+    ["white hair", "got"],
+    [" is "],
+    ["short and set in waves", "near"],
+    [". She has on "],
+    ["glasses with large plastic frames", "near"],
+    [", a "],
+    ["lilac cardigan", "got"],
+    [", "],
+    ["a navy skirt", "got"],
+    [" and "],
+    ["lace-up shoes", "near"],
+    [". "],
+    ["She presses her lips together disapprovingly", "got"],
+    ["."],
+  ]}
+  near={[
+    ["short and set in waves", "short hair can be swept back in soft locks, but not set in regular ridges"],
+    ["glasses with large plastic frames", "rectangular frames, whose size and thickness can't be set"],
+    ["lace-up shoes", "low closed shoes, without the laces"],
+  ]}
+/>
+
+Nobody modeled her. She's invented, and that paragraph is all there was. You bring the language
+model; the instructions it needs come with the library.
+
+## The words become settings, and the settings become a person
+
+No model generates the 3D shape. A person in limner-spatial is a plain object of a few hundred
+settings: how long the legs are, how the lids hang, what the coat's collar does. A language model
+gets the paragraph, the list of settings and a page of rules, and ties each phrase to the settings
+that say it. These are some of hers:
+
+```js
+["seventy-three", { age: 73 }],
+["surprisingly thin ankles", { "build.shin": 4.6 }],
+["fine broken veins", { "mark.veins": 0.7 }],
+["small upturned nose", {
+  "nose.length": 0.75,
+  "nose.out": 0.75,
+  "nose.width": 0.75,
+  "nose.angle": 0.85,
+}],
+```
+
+From there it's ordinary code. The settings describe solids, the solids are cut into meshes, and the
+same settings always give the same woman. That's what I like about going through settings: when her
+nose is wrong, there's a number for her nose.
+
+A phrase the settings can't say has to be reported, not faked. The rules are blunt about it: no hat
+for a crown, no staff for a spear. And a phrase that can be measured is. She's five feet four in the
+text, which is 162.6 centimeters, and the finished figure stands 161.8.
+
+It works on people you've already met, too:
+
+<Told
+  img={toldSilver}
+  alt="A smiling sculpted man, face and whole figure, with one leg and a wooden crutch under his arm"
+  words={[
+    ["A "],
+    ["middle-aged", "got"],
+    [" "],
+    ["human male", "got"],
+    [", "],
+    ["tall", "got"],
+    [", "],
+    ["broad-shouldered", "got"],
+    [", and "],
+    ["physically powerful", "got"],
+    [" despite having only one leg. His "],
+    ["left leg is missing high up", "near"],
+    [", and he supports himself with a "],
+    ["wooden crutch beneath his shoulder", "got"],
+    [". He has a "],
+    ["large, plain, pale face", "got"],
+    [", with "],
+    ["shrewd, lively eyes and a charismatic expression", "near"],
+    [". His skin is "],
+    ["weathered from years at sea", "got"],
+    [". He wears "],
+    ["loose eighteenth-century sailor's clothing", "near"],
+    [", a "],
+    ["waistcoat", "got"],
+    [", "],
+    ["breeches", "got"],
+    [", a "],
+    ["neckerchief", "got"],
+    [", and a "],
+    ["single heavy shoe", "got"],
+    ["."],
+  ]}
+  near={[
+    ["left leg is missing high up", "the thigh ends at its middle, not nearer the hip"],
+    [
+      "shrewd, lively eyes and a charismatic expression",
+      "a smile, the lids a little narrowed and one brow up; charm itself isn't a setting",
+    ],
+    [
+      "loose eighteenth-century sailor's clothing",
+      "a plain short jacket, hung loose; its cut isn't of that century",
+    ],
+  ]}
+/>
+
+That's Long John Silver. The model wasn't told so, though it may well have recognized him. The
+invented people are the fairer test, since there's nobody to recognize. There are sixteen of them,
+aged six to eighty-eight:
+
+<Figure caption="All sixteen invented people in one room, at one scale. Each is one paragraph." width="wide" zoom>
+  <img
+    src={ordinary.src}
+    width={ordinary.width}
+    height={ordinary.height}
+    alt="Sixteen sculpted people in two rows, from a small boy to a tiny old woman, no two alike"
+  />
+</Figure>
+
+Their paragraphs led to 95 claims that could be measured on the finished figures, and 88 hold. The
+seven that don't stay in the record as misses. The woman in the cardigan has one: her jaw sags a
+hair less than it said it would.
+
+And they're solid all the way round:
+
+<Figure width="wide">
+  <Video
+    src={turntable}
+    poster={turntablePoster.src}
+    title="Five described people turning through a full circle"
+    caption="Five described people through a full turn. The one on the right is Captain Ahab, down to the ivory peg. No sound."
+  />
+</Figure>
+
+## Anybody can salsa
+
+There are about a hundred motion capture clips in the box: dances, walks, sports, mime. Every one of
+them goes on every person you can make.
+
+<Figure width="wide">
+  <Video
+    src={salsa}
+    poster={salsaPoster.src}
+    title="Eight kinds of people dancing the same salsa clip"
+    caption="One salsa, eight kinds of people. Back row: a giant, an orc, a visitor and a human. Front row: an elf, a goblin, a dwarf and a halfling. No sound."
+  />
+</Figure>
+
+A real person danced that, once, at one height. What carries over is how each joint turns. The
+lengths stay the dancer's own, so the halfling takes the same steps at a halfling's size, and the
+legs are worked out again for each body so that a foot on the floor stays on the floor.
+
+<Figure width="wide">
+  <Video
+    src={clips}
+    poster={clipsPoster.src}
+    title="Eight of the invented people, each doing a different motion capture clip"
+    caption="Eight clips on eight of the sixteen invented people. No sound."
+  />
+</Figure>
+
+The clip moves the body and leaves the face to you, so you can do a zombie walk with a grin. It takes
+one extra entry in the pose:
+
+```js
+const clip = await loadDance("salsa");
+const pose = {
+  ...restOf(person),
+  ...FACES.joy,
+  body: danceOf(body.rig, clip, t),
+};
+```
+
+`t` is any time in seconds. The clip loops by itself, and the same `t` always gives the same pose, so
+you can scrub, slow down or fit a loop to a beat.
+
+You can bring a motion capture file of your own as well, if it's a BVH that starts in a T-pose. The
+clips in the box come from Carnegie Mellon: the data used in this project was obtained from
+mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Hands may not quite meet
+on a body built unlike the performer's, and a long coat follows the legs only roughly.
+
+## A crowd is a cast list and a number
+
+A cast is a short list of parts: who's needed, how old, what the part has to wear. A seed fills in
+the face, and usually the skin and the hair color. There are eight casts of twelve so far:
+
+<Gallery
+  images={[
+    { img: starship, alt: "Starship crew: twelve people of eight species in red, teal, white and amber uniforms" },
+    { img: guild, alt: "Adventurers' guild: elves, dwarves, orcs, a goblin, a giant and more in leather and cloaks" },
+    { img: assembly, alt: "Alien diplomatic assembly: robed envoys of eleven species, each wearing a gold disc" },
+    { img: theatre, alt: "Theatrical company: a clown, a mime, a villain, a leading lady and eight others" },
+    { img: village, alt: "Medieval village: twelve villagers in wool, aprons and hoods" },
+    { img: tavern, alt: "Fantasy tavern patrons: twelve drinkers in browns and ambers, one with the hood up" },
+    { img: underworld, alt: "Intergalactic criminal underworld: twelve crooks of several species" },
+    { img: platoon, alt: "Military platoon: twelve soldiers in one olive uniform, among them a medic and a commander" },
+  ]}
+  description="The eight casts, twelve people each."
+/>
+
+Change the seed and the same parts are played by other people. This is the tavern twice more. The
+debt collector, the hooded stranger and the retired pirate are all still there:
+
+<Figure caption="Fantasy tavern patrons, seed 21." width="wide" zoom>
+  <img
+    src={recastA.src}
+    width={recastA.width}
+    height={recastA.height}
+    alt="The tavern cast with one set of faces: twelve patrons in browns and ambers"
+  />
+</Figure>
+
+<Figure caption="The same cast list, seed 22." width="wide" zoom>
+  <img
+    src={recastB.src}
+    width={recastB.width}
+    height={recastB.height}
+    alt="The same twelve tavern parts in the same clothes, with different faces, skin and hair"
+  />
+</Figure>
+
+Everybody in a crowd is an ordinary person underneath, so everything else works on them too. Here's
+the starship crew doing the Charleston:
+
+<Figure width="wide">
+  <Video
+    src={crew}
+    poster={crewPoster.src}
+    title="Twelve members of the starship crew dancing the Charleston in unison"
+    caption="The starship crew, off duty. One clip, twelve people, eight species. No sound."
+  />
+</Figure>
+
+## One woman, four to ninety-two
+
+Age is one number. For a child it sets the height and the proportions. From the mid-thirties on it
+folds the skin, grays the hair, narrows the shoulders and bends the back, and the waist is at its
+thickest in the fifties.
+
+<Figure caption="One person at 4, 9, 16, 30, 50, 70 and 92. Only the age differs." width="wide" zoom>
+  <img
+    src={ages.src}
+    width={ages.width}
+    height={ages.height}
+    alt="The same woman seven times, from a small child to a stooped, gray-haired old woman"
+  />
+</Figure>
+
+Faces move as one piece of skin. A smile takes the cheeks with it, an angry brow pulls the skin
+between the brows together, and a beard goes along with the jaw it's on.
+
+<Figure caption="One face, eight of the expressions." width="wide" zoom>
+  <img
+    src={faces.src}
+    width={faces.width}
+    height={faces.height}
+    alt="The same curly-haired woman with eight different expressions"
+  />
+</Figure>
+
+## Open it and move a slider
+
+The [limner-spatial explorer](https://jonborchardt.github.io/strudel-bench/limner-spatial.html) puts
+every setting on a live slider. Drag one and the person is cut again under your hand, rough while
+you move and finished when you stop. The link in the address bar is the person, so you can send
+somebody their own portrait. It needs a browser with WebGL 2, and there's nothing to
+install. [The limner project page](/projects/limner/) has the short version of all this.
+
+It has a job already. strudel-bench draws [a video for every song](/the-music-video-is-computed-from-the-song/),
+and the boxers, the dancing dead and the singers in its 3D videos are all made this way.
+
+I'd start with the
+[Described tab](https://jonborchardt.github.io/strudel-bench/limner-spatial.html#described) to see
+more paragraphs beside their people, then the
+[Motion tab](https://jonborchardt.github.io/strudel-bench/limner-spatial.html#dance), then open the
+editor and try to make somebody you know. Start with the nose.
