@@ -1,0 +1,43 @@
+---
+/**
+ * A written description beside the person made from it. Each phrase is marked by how it fared:
+ * highlighted where a setting says it (a solid underline would read as a link), dashed where the
+ * settings only come near. What "near" means is spelled out under the text, so the style is never
+ * the only signal.
+ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  words: [text: string, how?: "got" | "near"][];
+  near: [phrase: string, why: string][];
+  img: ImageMetadata;
+  alt: string;
+}
+const { words, near, img, alt } = Astro.props;
+const line = {
+  got: "bg-accent text-accent-foreground rounded-sm px-0.5",
+  near: "decoration-warning underline decoration-dashed decoration-2 underline-offset-4",
+};
+---
+
+<div class="my-8 rounded-xl border p-4 sm:p-6">
+  <Image src={img} alt={alt} width={1280} class="my-0! h-auto w-full rounded-lg" />
+  <blockquote class="mt-4 mb-0">
+    {words.map(([text, how]) => (how ? <span class={line[how]}>{text}</span> : text))}
+  </blockquote>
+  <p class="mt-4 mb-1 text-sm font-semibold">
+    <span class={line.got}>Highlighted</span>: a setting says it. <span class={line.near}
+      >Dashed</span
+    >: it only comes near.
+  </p>
+  <ul class="my-0 text-sm">
+    {
+      near.map(([phrase, why]) => (
+        <li>
+          <q>{phrase}</q>: {why}
+        </li>
+      ))
+    }
+  </ul>
+</div>

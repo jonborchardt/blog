@@ -89,7 +89,7 @@ export const projects = [
     name: "limner",
     tagline: "Parameters in, a portrait out.",
     description:
-      "limner is a small JavaScript library that draws one person: parameters or a seed in, a posed portrait out as SVG or canvas, with no dependencies.",
+      "limner is a small JavaScript library that makes people: a posed portrait from parameters or a seed, or a 3D figure from a written description.",
     logo: {
       light: "projects/limner/limner-logo-light.svg",
       dark: "projects/limner/limner-logo-dark.svg",
